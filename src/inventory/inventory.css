@@ -1,0 +1,63 @@
+/* Compact register rows with a distinct selection and a stable totals row. */
+.stock tbody tr:nth-child(even) {
+  background: #f8fbf9;
+}
+.stock tbody tr.selected,
+.stock button[aria-pressed="true"] {
+  background: #e1efe6;
+  color: var(--green-dark);
+}
+.stock td {
+  padding: 9px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stock td button {
+  color: var(--green-dark);
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 5px 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.stock td:first-child {
+  white-space: normal;
+}
+.stock td small,
+.stock .preview strong {
+  display: block;
+  margin-top: 4px;
+}
+.stock .low small {
+  color: #97500e;
+}
+.stock .history {
+  background: var(--green-pale);
+  padding: 16px;
+}
+.stock .history div,
+.stock label.contribution {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stock .history div {
+  margin-top: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.stock .preview {
+  align-self: center;
+}
+.stock input[type="checkbox"] {
+  accent-color: var(--green-dark);
+  width: 17px;
+  height: 17px;
+}
+
+/* Keep long NPR amounts within the dashboard card on narrow windows. */
+.hisabiya-card-middle strong.stock-total {
+  font-size: clamp(18px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}

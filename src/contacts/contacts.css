@@ -1,0 +1,51 @@
+/* Reuse ledger controls while keeping directory details readable on smaller windows. */
+.contacts label[hidden] {
+  display: none;
+}
+.contacts .groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.contacts .groups button {
+  padding: 10px;
+}
+.contacts [aria-pressed="true"] {
+  color: var(--green-dark);
+  background: #e1efe6;
+  border-color: #9cc3a8;
+}
+.contacts td:first-child,
+.contacts td[colspan] {
+  white-space: normal;
+  text-align: left;
+}
+.contacts .name {
+  background: transparent;
+  overflow-wrap: anywhere;
+  color: var(--green-dark);
+  border: none;
+  font-weight: 600;
+  text-align: left;
+  padding: 4px 0;
+}
+.contacts td {
+  padding: 9px 12px;
+}
+.contacts td[colspan] {
+  background: var(--surface-soft);
+}
+.contacts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+  margin: 8px;
+}
+.contacts dt {
+  color: #526859;
+  font-size: 13px;
+}
+.contacts dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
