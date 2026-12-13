@@ -1,0 +1,141 @@
+//! Trial balance and account history share the same inclusive reporting period.
+use sqlx::SqlitePool;
+
+#[derive(serde::Serialize)]
+pub(crate) struct TrialBalance {
+    rows: Vec<AccountRow>,
+    debits: String,
+    credits: String,
+}
+
+#[derive(serde::Serialize)]
+struct AccountRow {
+    code: String,
+    name: String,
+    opening: String,
+    debit: String,
+    credit: String,
+    closing: String,
+    history: Vec<(i64, String, String, String)>,
+}
+
+#[tauri::command]
+pub(crate) async fn trial_balance(
+    pool: tauri::State<'_, SqlitePool>,
+    start: String,
+    end: String,
+) -> Result<TrialBalance, String> {
+    calculate(pool.inner(), &start, &end).await.map_err(|e| {
+        log::error!("Trial balance: {e}");
+        "Could not load the trial balance. Check the date range.".into()
+    })
+}
+
+async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBalance, sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    // A blank start includes all prior activity. The end date is mandatory.
+    let valid: bool = sqlx::query_scalar(
+        "SELECT length(?2)=10 AND date(?2,'+0 days') IS ?2
+         AND (?1='' OR (length(?1)=10 AND date(?1,'+0 days') IS ?1 AND ?1<=?2))",
+    )
+    .bind(start)
+    .bind(end)
+    .fetch_one(&mut *tx)
+    .await?;
+    if !valid {
+        return Err(sqlx::Error::Protocol("Invalid period".into()));
+    }
+
+    // Keep zero-balance accounts. Fetch only the selected business's movements.
+    let accounts: Vec<(i64,String,String)> = sqlx::query_as(
+        "SELECT id,code,name FROM accounts WHERE business_id=(SELECT id FROM current_business) ORDER BY code"
+    ).fetch_all(&mut *tx).await?;
+    let movements: Vec<(i64, i64, String, String, i64)> = sqlx::query_as(
+        "SELECT l.account_id,j.id,j.posted_on,j.memo,l.movement FROM journal_lines l
+         JOIN journal_entries j ON j.id=l.entry_id
+         WHERE j.business_id=(SELECT id FROM current_business) AND j.posted_on<=?
+         ORDER BY j.posted_on,j.id",
+    )
+    .bind(end)
+    .fetch_all(&mut *tx)
+    .await?;
+    tx.commit().await?;
+
+    // Group once, then sum integer paisa using wider totals than individual postings.
+    let mut grouped = std::collections::HashMap::new();
+    for (account, id, date, memo, value) in movements {
+        grouped
+            .entry(account)
+            .or_insert_with(Vec::new)
+            .push((id, date, memo, i128::from(value)));
+    }
+    let (mut debits, mut credits) = (0i128, 0i128);
+    let mut rows = Vec::new();
+    for (id, code, name) in accounts {
+        let (mut opening, mut debit, mut credit) = (0, 0, 0);
+        let mut history = Vec::new();
+        for (entry, date, memo, value) in grouped.remove(&id).unwrap_or_default() {
+            if date.as_str() < start {
+                opening += value;
+            } else {
+                debit += value.max(0);
+                credit += (-value).max(0);
+                history.push((entry, date, memo, value.to_string()));
+            }
+        }
+        // Trial balance columns use net closing balances, not gross turnover.
+        let closing = opening + debit - credit;
+        debits += closing.max(0);
+        credits += (-closing).max(0);
+        rows.push(AccountRow {
+            code,
+            name,
+            opening: opening.to_string(),
+            debit: debit.to_string(),
+            credit: credit.to_string(),
+            closing: closing.to_string(),
+            history,
+        });
+    }
+    Ok(TrialBalance {
+        rows,
+        debits: debits.to_string(),
+        credits: credits.to_string(),
+    })
+}
+
+#[test]
+fn period_boundaries_and_net_balances() {
+    tauri::async_runtime::block_on(async {
+        let path = std::env::temp_dir().join(format!("trial-test-{}", std::process::id()));
+        std::fs::create_dir(&path).unwrap();
+        let pool = crate::database::open(&path).await.unwrap();
+        // Include both endpoints and exclude tomorrow. Cash has activity on both sides.
+        for (date, d, c, n) in [
+            ("2026-01-01", "1000", "3000", 10000),
+            ("2026-02-01", "1000", "4000", 1500),
+            ("2026-02-28", "5100", "1000", 500),
+            ("2026-03-01", "1000", "4000", 900),
+        ] {
+            sqlx::query("INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
+                SELECT d.business_id,?,'Test',d.id,c.id,? FROM accounts d, accounts c WHERE d.code=? AND c.code=?")
+                .bind(date).bind(n).bind(d).bind(c).execute(&pool).await.unwrap();
+        }
+        let report = calculate(&pool, "2026-02-01", "2026-02-28").await.unwrap();
+        let cash = &report.rows[0];
+        assert_eq!(
+            [&cash.opening, &cash.debit, &cash.credit, &cash.closing].map(String::as_str),
+            ["10000", "1500", "500", "11000"]
+        );
+        assert_eq!(cash.history.len(), 2);
+        assert_eq!(report.debits, "11500");
+        assert_eq!(report.debits, report.credits);
+        assert_eq!(
+            calculate(&pool, "", "2025-12-31").await.unwrap().debits,
+            "0"
+        );
+        assert!(calculate(&pool, "2026-03-01", "2026-02-28").await.is_err());
+        pool.close().await;
+        std::fs::remove_dir_all(path).unwrap();
+    })
+}
