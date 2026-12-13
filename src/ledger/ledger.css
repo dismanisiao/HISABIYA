@@ -1,0 +1,181 @@
+/* Local styles keep the home workspace unchanged. */
+.ledger {
+  padding-top: 24px;
+}
+.ledger :is(nav, header, .tools, .buttons) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ledger header,
+.ledger .tools {
+  margin: 22px 0 16px;
+}
+.ledger h1,
+.ledger h2 {
+  margin: 0 0 6px;
+}
+.ledger h2 {
+  font-size: 19px;
+}
+.ledger span,
+.ledger small {
+  color: #526859;
+  font-size: 13px;
+}
+.ledger :is(input, button, select) {
+  min-width: 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid #ccdcd1;
+  color: var(--text);
+  background: white;
+}
+.ledger nav button {
+  border: 0;
+  padding: 5px 0;
+  color: var(--green-dark);
+}
+.ledger button:hover {
+  background: var(--green-hover);
+}
+.ledger .primary {
+  background: var(--green-primary);
+  color: white;
+  border-color: transparent;
+}
+.ledger .primary:hover {
+  background: var(--green-dark);
+}
+.ledger button:disabled {
+  opacity: 0.6;
+}
+.ledger form,
+.ledger .empty {
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--green-pale);
+  border-radius: 12px;
+}
+.ledger form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ledger label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  min-width: 0;
+}
+.ledger .wide {
+  grid-column: 1/-1;
+}
+.ledger .buttons {
+  justify-content: flex-end;
+}
+.ledger [role="alert"] {
+  color: #a42c19;
+}
+.ledger [role="status"] {
+  color: var(--green-primary);
+}
+.ledger .tools input {
+  width: min(100%, 340px);
+}
+/* Preserve alignment of currency and dates on smaller windows. */
+.ledger .scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.ledger table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+.ledger th,
+.ledger td {
+  padding: 14px 12px;
+  overflow-wrap: anywhere;
+  min-width: 86px;
+}
+.ledger th {
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 13px;
+}
+.ledger td {
+  border-top: 1px solid var(--border);
+}
+.ledger td:first-child {
+  white-space: nowrap;
+}
+.ledger :is(td, th):last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger .kind {
+  text-transform: capitalize;
+}
+@media (max-width: 540px) {
+  .ledger form {
+    grid-template-columns: 1fr;
+  }
+}
+/* Trial balance columns stay aligned while the account history wraps. */
+.trial form {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+.trial :is(th, td):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.trial td:first-child {
+  white-space: normal;
+}
+.trial td button {
+  padding: 4px 0;
+  border: none;
+  color: var(--green-dark);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.trial .detail {
+  background: var(--surface-soft);
+}
+.trial .summary,
+.trial .movement {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.trial .movement {
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.trial .movement span:nth-child(2) {
+  flex: 1;
+  min-width: 110px;
+}
+.trial [role="status"] {
+  color: var(--green-dark);
+}
+@media (max-width: 610px) {
+  .trial form {
+    grid-template-columns: 1fr;
+  }
+}
+.ledger .expense-ref {
+  display: block;
+  margin-top: 4px;
+  color: var(--green-primary);
+}
