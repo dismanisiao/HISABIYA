@@ -1,3 +1,8 @@
+import Purchases from "./purchases/Purchases";
+import Contacts from "./contacts/Contacts";
+import Inventory, { StockValue } from "./inventory/Inventory";
+import TrialBalance from "./ledger/TrialBalance";
+import Ledger from "./ledger/Ledger";
 
 import { useMemo, useState } from "react";
 import "./App.css";
@@ -5,6 +10,7 @@ import "./App.css";
 type Page =
   | "Home"
   | "Transactions"
+  | "Purchases"
   | "Accounts"
   | "Inventory"
   | "Contacts"
@@ -25,14 +31,12 @@ const commands = [
   { title: "Create sales invoice", detail: "Start a customer invoice", category: "Sales", page: "Transactions" },
   { title: "View sales transactions", detail: "Browse your transactions", category: "Sales", page: "Transactions" },
   { title: "Check unpaid invoices", detail: "Review outstanding invoices", category: "Sales", page: "Transactions" },
-  { title: "Record purchase from supplier", detail: "Create a purchase bill", category: "Purchases", page: "Transactions" },
+  { title: "Record purchase from supplier", detail: "Create a purchase bill", category: "Purchases", page: "Purchases" },
   { title: "Show chart of accounts", detail: "View ledger accounts", category: "Accounts", page: "Accounts" },
   { title: "Create journal entry", detail: "Record a debit and credit", category: "Accounts", page: "Transactions" },
   { title: "Check inventory stock", detail: "View available products", category: "Inventory", page: "Inventory" },
   { title: "Add new product", detail: "Create an inventory item", category: "Inventory", page: "Inventory" },
   { title: "Show trial balance", detail: "Open financial reports", category: "Reports", page: "Reports" },
-  { title: "Show income statement", detail: "View profit and loss", category: "Reports", page: "Reports" },
-  { title: "Show balance sheet", detail: "View financial position", category: "Reports", page: "Reports" },
   { title: "Show NFRS statements", detail: "Open Nepal reporting views", category: "NFRS", page: "NFRS" },
   { title: "View customers and suppliers", detail: "Open contact directory", category: "Contacts", page: "Contacts" },
 ];
@@ -65,6 +69,8 @@ function NavigationIcon({ name }: { name: (typeof navigation)[number]["icon"] })
 
 function App() {
   const [page, setPage] = useState<Page>("Home");
+  const [newBill, setNewBill] = useState(false);
+  const [addingProduct, setAddingProduct] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
@@ -88,6 +94,8 @@ function App() {
   }, [prompt]);
 
   function navigate(next: Page) {
+    setAddingProduct(false);
+    setNewBill(false);
     setPage(next);
     setSuggestionsOpen(false);
     setPromptResult("");
@@ -95,6 +103,8 @@ function App() {
 
   function executeCommand(command: (typeof commands)[number]) {
     navigate(command.page as Page);
+    setAddingProduct(command.title === "Add new product");
+    setNewBill(command.page === "Purchases");
 
     setPrompt("");
     setSuggestionsOpen(false);
@@ -240,8 +250,12 @@ function App() {
                 </div>
 
                 <div className="hisabiya-card-middle">
-                  <strong>—</strong>
-                  <p>{item.description} · No records yet</p>
+                  {item.title === "Inventory value" ? <StockValue /> : (
+                    <>
+                      <strong>—</strong>
+                      <p>{item.description} · No records yet</p>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -253,6 +267,14 @@ function App() {
 
   function renderPage() {
     if (page === "Home") return renderHome();
+    if (page === "Purchases") return <Purchases navigate={navigate} newBill={newBill} />;
+    if (page === "Contacts") return <Contacts back={() => navigate("Home")} />;
+    if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
+    if (page === "Reports") return <TrialBalance navigate={navigate} />;
+    // Keep the two connected ledger screens separate from unfinished modules.
+    if (page === "Accounts" || page === "Transactions") {
+      return <Ledger key={page} page={page} navigate={navigate} />;
+    }
 
     return (
       <div className="content-page">
