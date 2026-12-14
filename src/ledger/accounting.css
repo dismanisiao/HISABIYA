@@ -1,0 +1,200 @@
+/* A shared tab strip keeps statement navigation visible while the register scrolls. */
+.book .book-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: flex-start;
+  gap: 0;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+.book .book-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--border);
+  padding: 13px 16px;
+}
+.book-tabs svg {
+  width: 16px;
+  height: 16px;
+}
+.book .book-tabs [aria-current] {
+  background: white;
+  box-shadow: inset 0 -3px var(--green-primary);
+  font-weight: 650;
+}
+.book-content {
+  width: min(1020px, 94%);
+  margin: 0 auto;
+  padding: 0 0 44px;
+}
+.book header {
+  margin: 24px 0 16px;
+}
+.book h1 {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+.book .buttons button,
+.book .book-options :is(button, input) {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.book .book-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  border-radius: 9px;
+}
+.book .book-options label {
+  font-size: 12px;
+  color: #526859;
+  flex: 1 1 130px;
+  max-width: 205px;
+}
+.book .book-options input[type="search"] {
+  flex: 1 1 170px;
+}
+.book .book-options button {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+.book-caption {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 18px 0 10px;
+  font-size: 13px;
+}
+.book-scroll {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.book .book-table {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.book-table :is(th, td):not(:first-child) {
+  text-align: right;
+  width: 19%;
+  white-space: nowrap;
+}
+.book .book-table :is(td, th) {
+  padding: 8px 14px;
+}
+.book .book-table :is(td, th):first-child {
+  text-align: left;
+  white-space: normal;
+}
+.book .book-table thead th {
+  background: white;
+  color: #526859;
+  font-size: 12px;
+  padding-block: 12px;
+}
+.book .book-group :is(th, td) {
+  background: #edf5ef;
+  border-block: 1px solid var(--border);
+  color: var(--green-dark);
+  font-weight: 650;
+}
+.book .book-table button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 1px 0;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.book .book-table button.account-link {
+  padding-left: 22px;
+  color: #285e49;
+}
+.book .account-link span {
+  font-size: 12px;
+  min-width: 40px;
+}
+.book .book-table tr:is(:hover, .focused) td {
+  background: var(--green-pale);
+}
+.book .book-table button:hover {
+  text-decoration: underline;
+}
+.book .book-table .negative {
+  color: #a32e25;
+}
+.book .book-table .earnings {
+  padding-left: 36px;
+  font-style: italic;
+}
+.book .book-table tfoot th,
+.book .book-table tfoot td {
+  border-top: 3px double #769c84;
+  font-weight: 700;
+  font-size: 14px;
+  padding-block: 14px;
+  background: var(--green-pale);
+}
+.book .posting-detail {
+  background: #f7faf8;
+}
+.posting-detail div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 15px;
+  padding: 6px 0;
+}
+.posting-detail div + div {
+  border-top: 1px solid var(--border);
+}
+.posting-detail div + div span:nth-child(2) {
+  flex: 1 1 130px;
+}
+@media (max-width: 870px) {
+  .book .book-tabs button {
+    font-size: 12px;
+    padding: 12px 9px;
+    gap: 5px;
+  }
+  .book .book-table :is(td, th) {
+    padding: 8px;
+  }
+}
+@media (max-width: 650px) {
+  .book .book-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .book .book-tabs button {
+    white-space: normal;
+    text-align: left;
+  }
+  .book .book-table button.account-link {
+    padding-left: 4px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .book .book-options label {
+    max-width: none;
+  }
+  .book .book-table {
+    min-width: 350px;
+  }
+}
