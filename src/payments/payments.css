@@ -1,0 +1,71 @@
+.payment-tabs,
+.payment-total,
+.allocation,
+.payments .allocation-history div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.payment-total,
+.payments .allocation-history div {
+  justify-content: space-between;
+  padding: 6px 0;
+}
+.payment-tabs button[aria-pressed="true"] {
+  background: var(--green-primary);
+  color: white;
+}
+.payments td {
+  padding: 10px 12px;
+}
+.payments td small,
+.sales td small,
+.purchases td small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.payments td:first-child {
+  white-space: normal;
+}
+.payments td button,
+.sales .receive,
+.purchases .receipt .pay {
+  color: var(--green-dark);
+  background: var(--green-hover);
+  font-weight: 600;
+  padding: 7px 12px;
+}
+.payments .reference {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.payments td.allocation-history {
+  background: var(--green-pale);
+  text-align: left;
+  white-space: normal;
+}
+.payments .scroll {
+  min-width: 0;
+  background: white;
+}
+.payments :is(th, td):nth-child(4),
+.payments .settlement :is(th, td):nth-child(2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.payments .allocation {
+  justify-content: flex-end;
+}
+.payments .allocation input {
+  width: 120px;
+  text-align: right;
+}
+.settlement :disabled {
+  opacity: 1;
+  color: var(--text);
+}

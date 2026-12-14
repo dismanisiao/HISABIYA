@@ -50,6 +50,8 @@ function ContactRow({
               </div>
               {c.customer && (
                 <div>
+                  <dt>Credit sales due</dt>
+                  <dd>NPR {money(c.receivable)}</dd>
                   <dt>Credit limit</dt>
                   <dd>
                     {c.credit_limit ? "NPR " + c.credit_limit : "Not set"}

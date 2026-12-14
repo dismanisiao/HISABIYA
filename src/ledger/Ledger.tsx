@@ -14,7 +14,9 @@ const labels = {
 export default function Ledger({
   navigate,
 }: {
-  navigate: (page: "Accounts" | "Home" | "Reports" | "Purchases") => void;
+  navigate: (
+    page: "Accounts" | "Home" | "Reports" | "Purchases" | "Sales" | "Payments",
+  ) => void;
 }) {
   const [data, setData] = useState<Snapshot>();
   const [editing, setEditing] = useState<Editor | null>(null);
@@ -110,7 +112,9 @@ export default function Ledger({
         </div>
         {data && !editing && (
           <div className="buttons">
+            <button onClick={() => navigate("Sales")}>Sales</button>
             <button onClick={() => navigate("Purchases")}>Purchases</button>
+            <button onClick={() => navigate("Payments")}>Payments</button>
             {actions.map((editor) => (
               <button
                 key={editor}

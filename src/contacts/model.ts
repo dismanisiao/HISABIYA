@@ -10,6 +10,7 @@ export type Contact = {
   credit_limit: string;
   terms: string;
   payable: string;
+  receivable: string;
 };
 export type Role = "Customer" | "Supplier" | "Both";
 export function roleOf(c: Contact): Role {

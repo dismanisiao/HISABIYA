@@ -3,6 +3,8 @@ import "./sidebar.css";
 export type Page =
   | "Home"
   | "Transactions"
+  | "Payments"
+  | "Sales"
   | "Purchases"
   | "Accounts"
   | "Inventory"
@@ -15,6 +17,8 @@ export type Page =
 
 const paths = {
   home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+  payments: "M3 6h18v12H3zM3 10h18M7 14h3",
+  sales: "M3 4h3l3 12h10l2-8H7M11 20h.01M18 20h.01",
   purchases: "M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6",
   settings: "M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6h4V4zM14 14v6h4v-6z",
   transactions: "M4 5h16M4 10h16M4 15h10M4 20h7",
@@ -49,11 +53,13 @@ const sections = [
     links: [
       ["Accounts", "accounts"],
       ["Transactions", "transactions"],
+      ["Payments", "payments"],
     ],
   },
   {
     title: "Business",
     links: [
+      ["Sales", "sales"],
       ["Purchases", "purchases"],
       ["Inventory", "inventory"],
       ["Contacts", "contacts"],

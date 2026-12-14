@@ -1,3 +1,7 @@
+import Payments from "./payments/Payments";
+import type { Target } from "./payments/model";
+import { useSalesSummary } from "./sales/useSalesSummary";
+import Sales from "./sales/Sales";
 import { Sidebar, type Page } from "./workspace/Sidebar";
 import Purchases from "./purchases/Purchases";
 import Contacts from "./contacts/Contacts";
@@ -10,9 +14,11 @@ import { useMemo, useRef, useState } from "react";
 import "./App.css";
 
 const commands = [
-  { title: "Create sales invoice", detail: "Start a customer invoice", category: "Sales", page: "Transactions" },
-  { title: "View sales transactions", detail: "Browse your transactions", category: "Sales", page: "Transactions" },
-  { title: "Check unpaid invoices", detail: "Review outstanding invoices", category: "Sales", page: "Transactions" },
+  { title: "Receive customer payment", detail: "Collect against invoices", category: "Payments", page: "Payments" },
+  { title: "Pay supplier", detail: "Settle purchase bills", category: "Payments", page: "Payments" },
+  { title: "Create sales invoice", detail: "Start a customer invoice", category: "Sales", page: "Sales" },
+  { title: "View sales transactions", detail: "Browse your transactions", category: "Sales", page: "Sales" },
+  { title: "Check unpaid invoices", detail: "Review outstanding invoices", category: "Sales", page: "Sales" },
   { title: "Record purchase from supplier", detail: "Create a purchase bill", category: "Purchases", page: "Purchases" },
   { title: "Show chart of accounts", detail: "View ledger accounts", category: "Accounts", page: "Accounts" },
   { title: "Create journal entry", detail: "Record a debit and credit", category: "Accounts", page: "Transactions" },
@@ -30,6 +36,9 @@ function App() {
   const discard = useRef<HTMLDialogElement>(null);
   const [destination, setDestination] = useState<Page>("Home");
   const [page, setPage] = useState<Page>("Home");
+  const salesSummary = useSalesSummary(page === "Home");
+  const [paymentTarget, setPaymentTarget] = useState<Target>({direction:"receipt"});
+  const [salesView, setSalesView] = useState<"new" | "credit" | "all">("all");
   const [newBill, setNewBill] = useState(false);
   const [addingProduct, setAddingProduct] = useState(false);
   const [prompt, setPrompt] = useState("");
@@ -70,14 +79,24 @@ function App() {
   function switchPage(next: Page) {
     setAddingProduct(false);
     setNewBill(false);
+    setPaymentTarget({direction:"receipt"});
+    setSalesView("all");
     setPage(next);
     setSuggestionsOpen(false);
     setPromptResult("");
   }
 
+  // Jump directly to the selected outstanding invoice or bill.
+  function settle(target: Target) {
+    navigate("Payments");
+    setPaymentTarget(target);
+  }
+
   function executeCommand(command: (typeof commands)[number]) {
     navigate(command.page as Page);
+    if (command.title === "Pay supplier") setPaymentTarget({direction:"payment"});
     setAddingProduct(command.title === "Add new product");
+    if (command.page === "Sales") setSalesView(command.title === "Create sales invoice" ? "new" : command.title === "Check unpaid invoices" ? "credit" : "all");
     setNewBill(command.page === "Purchases");
 
     setPrompt("");
@@ -159,7 +178,7 @@ function App() {
           {promptResult && <div className="demo-notice">{promptResult}</div>}
           <div className="prompt-chips">
             {["Record a sale", "Check inventory", "Monthly profit"].map((item) => (
-              <button key={item} onClick={() => setPrompt(item)}>{item}</button>
+              <button key={item} onClick={() => { if (item === "Record a sale") { navigate("Sales"); setSalesView("new"); } else setPrompt(item); }}>{item}</button>
             ))}
           </div>
         </section>
@@ -182,7 +201,8 @@ function App() {
               {
                 title: "Sales",
                 icon: "↗",
-                description: "Total revenue",
+                description: "This month · excluding VAT",
+                amount: salesSummary?.[0] ?? "—",
               },
               {
                 title: "Expenses",
@@ -197,7 +217,8 @@ function App() {
               {
                 title: "Receivables",
                 icon: "◎",
-                description: "Customer balances",
+                description: "All outstanding credit sales",
+                amount: salesSummary?.[1] ?? "—",
               },
             ].map((item) => (
               <div className="hisabiya-overview-card" key={item.title}>
@@ -211,8 +232,8 @@ function App() {
                 <div className="hisabiya-card-middle">
                   {item.title === "Inventory value" ? <StockValue /> : (
                     <>
-                      <strong>—</strong>
-                      <p>{item.description} · No records yet</p>
+                      <strong className="stock-total">{item.amount ?? "—"}</strong>
+                      <p>{item.description}{item.amount ? "" : " · No records yet"}</p>
                     </>
                   )}
                 </div>
@@ -226,7 +247,9 @@ function App() {
 
   function renderPage() {
     if (page === "Home") return renderHome();
-    if (page === "Purchases") return <Purchases navigate={navigate} newBill={newBill} />;
+    if (page === "Payments") return <Payments initial={paymentTarget} />;
+    if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
+    if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;
     if (page === "Contacts") return <Contacts back={() => navigate("Home")} />;
     if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
     if (isBookPage(page)) return <Accounting page={page} navigate={navigate} />;

@@ -1,0 +1,89 @@
+.sales .invoice-link {
+  color: var(--green-dark);
+  font-weight: 600;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.sales .invoice-link:hover {
+  text-decoration: underline;
+}
+.sales [aria-pressed="true"] {
+  background: var(--green-hover);
+  border-color: var(--green-medium);
+}
+.invoice {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 32px);
+  overflow-wrap: anywhere;
+}
+.invoice header {
+  margin-top: 0;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--green-primary);
+}
+.invoice header strong {
+  font-size: 20px;
+}
+.invoice header p {
+  margin: 6px 0 0;
+}
+.invoice .buyer {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 24px;
+}
+.invoice :is(td, th):not(:first-child),
+.invoice tfoot th {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.invoice td:first-child {
+  white-space: normal;
+}
+.invoice tfoot th {
+  background: none;
+  color: var(--text);
+}
+.invoice tfoot :is(th, td) {
+  padding-block: 8px;
+}
+.invoice tfoot tr:last-child :is(th, td) {
+  font-size: 16px;
+  background: var(--green-pale);
+  font-weight: 700;
+}
+.margin-summary {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+@media print {
+  body:has(.invoice)
+    :is(
+      .workspace-sidebar,
+      .sales > nav,
+      .sales > header,
+      .sales > .tools,
+      .margin-summary
+    ) {
+    display: none;
+  }
+  body:has(.invoice) :is(.app-shell, .app-main, .sales, .invoice, .scroll) {
+    display: block;
+    overflow: visible;
+    height: auto;
+    width: 100%;
+    padding: 0;
+    border: none;
+  }
+  .invoice tr {
+    break-inside: avoid;
+  }
+  .invoice tfoot {
+    display: table-row-group;
+  }
+}

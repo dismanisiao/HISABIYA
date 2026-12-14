@@ -1,13 +1,21 @@
+import { paymentStatus } from "../payments/model";
 import { useState, useEffect } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import type { Contact } from "../contacts/model";
 import { money } from "../ledger/format";
-import BillForm from "./BillForm";
-import type { Product, Receipt } from "./model";
+import TradeForm from "../trade/TradeForm";
+import type { Product } from "../trade/model";
+import type { Receipt } from "./model";
 import "../ledger/ledger.css";
 import "./purchases.css";
 
-function ReceiptRow({ bill }: { bill: Receipt }) {
+function ReceiptRow({
+  bill,
+  pay,
+}: {
+  bill: Receipt;
+  pay: (id: number) => void;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -20,7 +28,8 @@ function ReceiptRow({ bill }: { bill: Receipt }) {
         </td>
         <td>{bill.supplier}</td>
         <td>
-          {bill.payment === "Credit" ? "On credit" : "Paid · " + bill.payment}
+          {paymentStatus(bill)}
+          {bill.due !== "0" && <small>Due {money(bill.due)}</small>}
         </td>
         <td>{money(bill.total)}</td>
       </tr>
@@ -41,6 +50,16 @@ function ReceiptRow({ bill }: { bill: Receipt }) {
               <span>Recoverable VAT</span>
               <strong>{money(bill.vat)}</strong>
             </div>
+            {bill.payment === "Credit" && (
+              <div>
+                <strong>Balance due · NPR {money(bill.due)}</strong>
+                {bill.due !== "0" && (
+                  <button className="pay" onClick={() => pay(bill.id)}>
+                    Pay supplier
+                  </button>
+                )}
+              </div>
+            )}
             {bill.notes && <p>{bill.notes}</p>}
           </td>
         </tr>
@@ -57,9 +76,10 @@ type Directory = {
 type Props = {
   navigate: (page: "Home" | "Inventory" | "Contacts" | "Transactions") => void;
   newBill: boolean;
+  pay: (id: number) => void;
 };
 
-export default function Purchases({ navigate, newBill }: Props) {
+export default function Purchases({ navigate, newBill, pay }: Props) {
   const [data, setData] = useState<Directory>();
   const [editing, setEditing] = useState(newBill);
   const [busy, setBusy] = useState(false);
@@ -167,9 +187,10 @@ export default function Purchases({ navigate, newBill }: Props) {
           </div>
         </div>
       ) : editing ? (
-        <BillForm
+        <TradeForm
+          mode="purchase"
           products={data.products}
-          suppliers={data.suppliers}
+          contacts={data.suppliers}
           busy={busy}
           setBusy={setBusy}
           cancel={() => setEditing(false)}
@@ -209,7 +230,7 @@ export default function Purchases({ navigate, newBill }: Props) {
                 </thead>
                 <tbody>
                   {visible.map((bill) => (
-                    <ReceiptRow key={bill.id} bill={bill} />
+                    <ReceiptRow pay={pay} key={bill.id} bill={bill} />
                   ))}
                 </tbody>
               </table>

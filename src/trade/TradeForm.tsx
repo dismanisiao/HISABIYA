@@ -1,3 +1,4 @@
+import "./trade.css";
 import { useState, type FormEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { localDate, money } from "../ledger/format";
@@ -6,7 +7,8 @@ import { preview, type Product } from "./model";
 
 type Props = {
   products: Product[];
-  suppliers: Contact[];
+  mode: "sale" | "purchase";
+  contacts: Contact[];
   busy: boolean;
   setBusy: (value: boolean) => void;
   saved: (id: number) => void;
@@ -15,14 +17,19 @@ type Props = {
 const blank = { product: "", quantity: "1", cost: "" };
 const pricePattern = "[0-9]{1,12}([.][0-9]{1,2})?";
 
-export default function BillForm({
+export default function TradeForm({
   products,
-  suppliers,
+  contacts,
+  mode,
   busy,
   setBusy,
   saved,
   cancel,
 }: Props) {
+  const sale = mode === "sale";
+  const [discount, setDiscount] = useState("");
+  // A single form instance keeps the same ID if confirmation is retried.
+  const [requestId] = useState(() => (sale ? crypto.randomUUID() : ""));
   const [items, setItems] = useState([blank]);
   const [vat, setVat] = useState("");
   const [review, setReview] = useState(false);
@@ -33,7 +40,7 @@ export default function BillForm({
       preview(i.cost) * BigInt(/^\d{1,9}$/.test(i.quantity) ? i.quantity : "0"),
   );
   const subtotal = amounts.reduce((sum, n) => sum + n, 0n);
-  const total = subtotal + preview(vat);
+  const total = subtotal - preview(discount) + preview(vat);
   function update(index: number, field: keyof typeof blank, value: string) {
     setItems(
       items.map((item, i) =>
@@ -50,21 +57,38 @@ export default function BillForm({
     setError("");
     if (!review) {
       const values = Object.fromEntries(new FormData(event.currentTarget));
-      if (!String(values.reference).trim())
+      if (!sale && !String(values.reference).trim())
         return setError("Enter the supplier’s bill reference.");
+      if (sale && preview(discount) >= subtotal)
+        return setError("The discount must be below the subtotal.");
+      if (
+        sale &&
+        items.some(
+          (i) =>
+            Number(i.quantity) >
+            (products.find((p) => p.id === Number(i.product))?.quantity ?? 0),
+        )
+      )
+        return setError("A quantity exceeds available stock.");
       if (amounts.some((n) => n <= 0n) || total > 99999999999999n)
         return setError("Check quantities, unit prices and the bill total.");
       if (new Set(items.map((i) => i.product)).size !== items.length)
         return setError("Combine duplicate products into one row.");
       setDraft({
         ...values,
-        supplier: Number(values.supplier),
+        ...(sale
+          ? {
+              customer: Number(values.contact),
+              discount: discount || "0",
+              request_id: requestId,
+            }
+          : { supplier: Number(values.contact) }),
         payment,
         vat: vat || "0",
         items: items.map((i) => ({
           product: Number(i.product),
           quantity: Number(i.quantity),
-          cost: i.cost,
+          ...(sale ? { price: i.cost } : { cost: i.cost }),
         })),
       });
       setReview(true);
@@ -72,7 +96,9 @@ export default function BillForm({
     }
     setBusy(true);
     try {
-      const id = await invoke<number>("post_purchase", { bill: draft });
+      const id = sale
+        ? await invoke<number>("post_sale", { invoice: draft })
+        : await invoke<number>("post_purchase", { bill: draft });
       saved(id);
     } catch (reason) {
       setReview(false);
@@ -85,26 +111,47 @@ export default function BillForm({
   return (
     <form data-editor="" className="bill" onSubmit={submit}>
       <fieldset disabled={review || busy} className="wide">
-        <legend>{review ? "Review supplier bill" : "New purchase"}</legend>
+        <legend>
+          {sale
+            ? review
+              ? "Review sales invoice"
+              : "New sales invoice"
+            : review
+              ? "Review supplier bill"
+              : "New purchase"}
+        </legend>
         <label>
-          Supplier
-          <select name="supplier" required defaultValue="">
+          {sale ? "Customer" : "Supplier"}
+          <select name="contact" required defaultValue="">
             <option value="" disabled>
-              Select supplier
+              Select {sale ? "customer" : "supplier"}
             </option>
-            {suppliers.map((c) => (
+            {contacts.map((c) => (
               <option key={c.id} value={c.id!}>
                 {c.name} · #{c.id}
               </option>
             ))}
           </select>
         </label>
+        {sale ? (
+          <label>
+            Discount (NPR)
+            <input
+              inputMode="decimal"
+              pattern={pricePattern}
+              placeholder="0.00"
+              value={discount}
+              onChange={(e) => setDiscount(e.target.value)}
+            />
+          </label>
+        ) : (
+          <label>
+            Bill reference
+            <input required name="reference" maxLength={60} />
+          </label>
+        )}
         <label>
-          Bill reference
-          <input required name="reference" maxLength={60} />
-        </label>
-        <label>
-          Purchase date
+          {sale ? "Invoice" : "Purchase"} date
           <input
             required
             name="date"
@@ -142,8 +189,13 @@ export default function BillForm({
                     Select product
                   </option>
                   {products.map((p) => (
-                    <option key={p.id} value={p.id}>
+                    <option
+                      key={p.id}
+                      value={p.id}
+                      disabled={sale && p.quantity <= 0}
+                    >
                       {p.sku} · {p.name} ({p.unit})
+                      {sale ? " · " + p.quantity + " available" : ""}
                     </option>
                   ))}
                 </select>
@@ -160,7 +212,7 @@ export default function BillForm({
                 />
               </label>
               <label>
-                Unit cost (NPR)
+                Unit {sale ? "price" : "cost"} (NPR)
                 <input
                   required
                   inputMode="decimal"
@@ -193,7 +245,7 @@ export default function BillForm({
           )}
         </div>
         <label>
-          Recoverable VAT (NPR)
+          {sale ? "Output VAT" : "Recoverable VAT"} (NPR)
           <input
             inputMode="decimal"
             pattern={pricePattern}
@@ -207,21 +259,28 @@ export default function BillForm({
           <input name="notes" maxLength={500} />
         </label>
         <small className="wide">
-          Exclude recoverable VAT from unit costs. Enter the recoverable amount
-          from the bill only once.
+          {sale
+            ? "Enter unit prices before VAT. The discount and VAT amounts apply once to the whole invoice."
+            : "Exclude recoverable VAT from unit costs. Enter the recoverable amount from the bill only once."}
         </small>
       </fieldset>
       <div className="wide totals">
         <span>Goods {money(String(subtotal))}</span>
+        {sale && <span>Discount −{money(String(preview(discount)))}</span>}
         <span>VAT {money(String(preview(vat)))}</span>
-        <strong>Total NPR {money(String(total))}</strong>
+        <strong>Total NPR {total < 0n ? "—" : money(String(total))}</strong>
       </div>
       {review && (
         <p className="wide">
-          Posting permanently adds these goods to Main Store and{" "}
-          {payment === "Credit"
-            ? "increases the supplier balance."
-            : "reduces the " + payment + " balance."}
+          {sale
+            ? "Posting permanently deducts stock and " +
+              (payment === "Credit"
+                ? "increases customer receivables."
+                : "records payment by " + payment + ".")
+            : "Posting permanently adds stock and " +
+              (payment === "Credit"
+                ? "increases the supplier balance."
+                : "reduces the " + payment + " balance.")}
         </p>
       )}
       {error && (
@@ -235,10 +294,16 @@ export default function BillForm({
           disabled={busy}
           onClick={() => (review ? setReview(false) : cancel())}
         >
-          {review ? "Edit bill" : "Cancel"}
+          {review ? (sale ? "Edit invoice" : "Edit bill") : "Cancel"}
         </button>
         <button className="primary" disabled={busy}>
-          {busy ? "Posting…" : review ? "Confirm and post" : "Review purchase"}
+          {busy
+            ? "Posting…"
+            : review
+              ? "Confirm and post"
+              : sale
+                ? "Review invoice"
+                : "Review purchase"}
         </button>
       </div>
     </form>

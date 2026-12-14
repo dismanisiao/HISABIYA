@@ -98,9 +98,12 @@ function RegisterRow({ item }: { item: Product }) {
                     {source} · {store}
                   </span>
                   <b>
-                    +{qty} {item.unit}
+                    {qty > 0 ? "+" : ""}
+                    {qty} {item.unit}
                   </b>
-                  <b>NPR {money(value)}</b>
+                  <b>
+                    {value.startsWith("-") ? "−" : ""}NPR {money(value)}
+                  </b>
                 </div>
               ))
             )}

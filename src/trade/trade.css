@@ -1,0 +1,87 @@
+/* Compact bill editor, with row totals aligned on wide screens. */
+.bill fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.bill legend {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.bill-line {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 2fr) minmax(86px, 1fr) minmax(120px, 1fr)
+    auto 34px;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bill-line button {
+  padding: 10px 6px;
+}
+.bill-line output {
+  padding-bottom: 10px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.bill :disabled:is(select, input) {
+  background: #fff;
+  color: var(--text);
+  opacity: 1;
+}
+.bill .totals,
+.purchases .receipt div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.bill .totals {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 720px) {
+  .bill-line {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .bill-line label:first-child {
+    grid-column: 1/-1;
+  }
+  .bill-line output {
+    text-align: left;
+  }
+}
+@media (max-width: 500px) {
+  .bill fieldset {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respond to available form space when the sidebar is expanded. */
+.bill {
+  container-type: inline-size;
+}
+@container (max-width:610px) {
+  .bill-line {
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .bill-line label:first-child {
+    grid-column: 1/-1;
+  }
+  .bill-line output {
+    text-align: left;
+  }
+}
