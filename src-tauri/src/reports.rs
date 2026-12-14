@@ -1,4 +1,4 @@
-//! Trial balance and account history share the same inclusive reporting period.
+//! All four accounting views use the same ledger snapshot and integer paisa.
 use sqlx::SqlitePool;
 
 #[derive(serde::Serialize)]
@@ -6,12 +6,28 @@ pub(crate) struct TrialBalance {
     rows: Vec<AccountRow>,
     debits: String,
     credits: String,
+    groups: std::collections::BTreeMap<String, Group>,
+    profit: String,
+    unclosed_earnings: String,
+    equity: String,
+    liabilities_and_equity: String,
+}
+
+#[derive(Default, serde::Serialize)]
+struct Group<T = String> {
+    closing: T,
+    activity: T,
+    debit: T,
+    credit: T,
 }
 
 #[derive(serde::Serialize)]
 struct AccountRow {
     code: String,
     name: String,
+    kind: String,
+    activity: String,
+    normal_balance: String,
     opening: String,
     debit: String,
     credit: String,
@@ -27,7 +43,7 @@ pub(crate) async fn trial_balance(
 ) -> Result<TrialBalance, String> {
     calculate(pool.inner(), &start, &end).await.map_err(|e| {
         log::error!("Trial balance: {e}");
-        "Could not load the trial balance. Check the date range.".into()
+        "Could not load account balances. Check the date range.".into()
     })
 }
 
@@ -47,8 +63,8 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
     }
 
     // Keep zero-balance accounts. Fetch only the selected business's movements.
-    let accounts: Vec<(i64,String,String)> = sqlx::query_as(
-        "SELECT id,code,name FROM accounts WHERE business_id=(SELECT id FROM current_business) ORDER BY code"
+    let accounts: Vec<(i64,String,String,String)> = sqlx::query_as(
+        "SELECT id,code,name,kind FROM accounts WHERE business_id=(SELECT id FROM current_business) ORDER BY code"
     ).fetch_all(&mut *tx).await?;
     let movements: Vec<(i64, i64, String, String, i64)> = sqlx::query_as(
         "SELECT l.account_id,j.id,j.posted_on,j.memo,l.movement FROM journal_lines l
@@ -71,7 +87,13 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
     }
     let (mut debits, mut credits) = (0i128, 0i128);
     let mut rows = Vec::new();
-    for (id, code, name) in accounts {
+    // Credit-normal accounts are positive in statements, while the trial balance
+    // keeps the original debit-positive convention even for contra accounts.
+    let mut groups = std::collections::BTreeMap::new();
+    for kind in ["asset", "liability", "equity", "income", "expense"] {
+        groups.insert(kind.to_owned(), Group::<i128>::default());
+    }
+    for (id, code, name, kind) in accounts {
         let (mut opening, mut debit, mut credit) = (0, 0, 0);
         let mut history = Vec::new();
         for (entry, date, memo, value) in grouped.remove(&id).unwrap_or_default() {
@@ -87,7 +109,24 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
         let closing = opening + debit - credit;
         debits += closing.max(0);
         credits += (-closing).max(0);
+        let direction = if matches!(kind.as_str(), "asset" | "expense") {
+            1
+        } else {
+            -1
+        };
+        let normal = closing * direction;
+        let activity = (debit - credit) * direction;
+        let group = groups
+            .get_mut(&kind)
+            .ok_or_else(|| sqlx::Error::Protocol("Unknown account type".into()))?;
+        group.closing += normal;
+        group.activity += activity;
+        group.debit += closing.max(0);
+        group.credit += (-closing).max(0);
         rows.push(AccountRow {
+            kind,
+            normal_balance: normal.to_string(),
+            activity: activity.to_string(),
             code,
             name,
             opening: opening.to_string(),
@@ -97,7 +136,41 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
             history,
         });
     }
+    // A period result excludes earlier activity. The balance sheet includes
+    // all income and expenses still open at the cutoff, including prior periods.
+    let profit = groups["income"].activity - groups["expense"].activity;
+    let earnings = groups["income"].closing - groups["expense"].closing;
+    let equity = groups["equity"].closing + earnings;
+    let right = groups["liability"].closing + equity;
     Ok(TrialBalance {
+        profit: profit.to_string(),
+        unclosed_earnings: earnings.to_string(),
+        equity: equity.to_string(),
+        liabilities_and_equity: right.to_string(),
+        groups: groups
+            .into_iter()
+            .map(
+                |(
+                    kind,
+                    Group {
+                        closing,
+                        activity,
+                        debit,
+                        credit,
+                    },
+                )| {
+                    (
+                        kind,
+                        Group {
+                            closing: closing.to_string(),
+                            activity: activity.to_string(),
+                            debit: debit.to_string(),
+                            credit: credit.to_string(),
+                        },
+                    )
+                },
+            )
+            .collect(),
         rows,
         debits: debits.to_string(),
         credits: credits.to_string(),
@@ -128,6 +201,18 @@ fn period_boundaries_and_net_balances() {
             ["10000", "1500", "500", "11000"]
         );
         assert_eq!(cash.history.len(), 2);
+        assert_eq!(report.profit, "1000");
+        assert_eq!(
+            report.groups["asset"].closing,
+            report.liabilities_and_equity
+        );
+        // A one-day loss does not erase previously earned income.
+        let loss = calculate(&pool, "2026-02-28", "2026-02-28").await.unwrap();
+        assert_eq!(loss.profit, "-500");
+        assert_eq!(loss.unclosed_earnings, "1000");
+        assert_eq!(loss.equity, "11000");
+        assert_eq!(loss.groups["income"].activity, "0");
+        assert_eq!(loss.groups["expense"].debit, "500");
         assert_eq!(report.debits, "11500");
         assert_eq!(report.debits, report.credits);
         assert_eq!(
