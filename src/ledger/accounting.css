@@ -1,3 +1,8 @@
+/* Size the accounting views against the space left by the collapsible sidebar. */
+.ledger.book {
+  container: accounting / inline-size;
+  padding-top: 0;
+}
 /* A shared tab strip keeps statement navigation visible while the register scrolls. */
 .book .book-tabs {
   position: sticky;
@@ -30,8 +35,7 @@
   font-weight: 650;
 }
 .book-content {
-  width: min(1020px, 94%);
-  margin: 0 auto;
+  margin-inline: clamp(12px, 2.5cqi, 44px);
   padding: 0 0 44px;
 }
 .book header {
@@ -62,7 +66,8 @@
   flex: 1 1 130px;
   max-width: 205px;
 }
-.book .book-options input[type="search"] {
+.book .book-options .account-search {
+  max-width: none;
   flex: 1 1 170px;
 }
 .book .book-options button {
@@ -167,7 +172,18 @@
 .posting-detail div + div span:nth-child(2) {
   flex: 1 1 130px;
 }
-@media (max-width: 870px) {
+/* Match the sidebar row height when the workspace has room. */
+@container accounting (min-width: 1100px) {
+  .book .book-table,
+  .book .book-table button,
+  .book .book-options :is(input, button) {
+    font-size: 14px;
+  }
+  .book .book-table :is(td, th) {
+    padding: 10px 16px;
+  }
+}
+@container accounting (max-width: 870px) {
   .book .book-tabs button {
     font-size: 12px;
     padding: 12px 9px;
@@ -177,7 +193,7 @@
     padding: 8px;
   }
 }
-@media (max-width: 650px) {
+@container accounting (max-width: 650px) {
   .book .book-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -190,6 +206,9 @@
     padding-left: 4px;
     flex-wrap: wrap;
     gap: 4px;
+  }
+  .book .book-options .account-search {
+    flex-basis: 100%;
   }
   .book .book-options label {
     max-width: none;

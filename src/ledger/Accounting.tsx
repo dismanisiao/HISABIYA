@@ -193,13 +193,15 @@ export default function Accounting({ page, navigate }: Props) {
         />
         <form className="book-options" key={"options-" + page} onSubmit={apply}>
           {accounts && (
-            <input
-              type="search"
-              aria-label="Search accounts"
-              placeholder="Search name, type or code"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <label className="account-search">
+              Search accounts
+              <input
+                type="search"
+                placeholder="Search name, type or code"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </label>
           )}
           {range && (
             <label>
