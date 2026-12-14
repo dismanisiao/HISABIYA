@@ -5,7 +5,7 @@ use sqlx::{
 };
 use std::path::Path;
 
-const SCHEMA_VERSION: i64 = 7;
+const SCHEMA_VERSION: i64 = 9;
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     // Use the app's data directory so upgrades leave the user's records intact.
@@ -64,6 +64,16 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     }
     if version < 7 {
         sqlx::raw_sql(include_str!("../migrations/007_purchases.sql"))
+            .execute(&mut *tx)
+            .await?;
+    }
+    if version < 8 {
+        sqlx::raw_sql(include_str!("../migrations/008_sales.sql"))
+            .execute(&mut *tx)
+            .await?;
+    }
+    if version < 9 {
+        sqlx::raw_sql(include_str!("../migrations/009_payments.sql"))
             .execute(&mut *tx)
             .await?;
     }

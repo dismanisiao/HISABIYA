@@ -3,8 +3,10 @@ mod database;
 mod expenses;
 mod inventory;
 mod ledger;
+mod payments;
 mod purchases;
 mod reports;
+mod sales;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -12,6 +14,11 @@ pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             ledger::ledger,
+            payments::payment_register,
+            payments::post_payment,
+            sales::post_sale,
+            sales::sales_summary,
+            sales::sales_history,
             purchases::post_purchase,
             purchases::purchase_history,
             contacts::list_contacts,

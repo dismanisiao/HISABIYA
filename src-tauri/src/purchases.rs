@@ -25,7 +25,7 @@ pub(crate) async fn post_purchase(pool: State<'_, SqlitePool>, bill: Bill) -> Re
     post(pool.inner(), bill).await
 }
 
-async fn post(pool: &SqlitePool, bill: Bill) -> Result<i64, String> {
+pub(crate) async fn post(pool: &SqlitePool, bill: Bill) -> Result<i64, String> {
     let reference = bill.reference.trim();
     let credit = match bill.payment.as_str() {
         "Cash" => "1000",
@@ -147,6 +147,13 @@ async fn post(pool: &SqlitePool, bill: Bill) -> Result<i64, String> {
         }else{error(e)}
     })?.last_insert_rowid();
     for (product, (qty, cost)) in lines {
+        // A historical receipt must not silently change previously posted sale costs.
+        if sqlx::query_scalar::<_,bool>(
+            "SELECT EXISTS(SELECT 1 FROM sale_items i JOIN sale_register s ON s.id=i.sale_id
+             WHERE i.product_id=? AND s.posted_on>? AND s.business_id=(SELECT id FROM current_business))"
+        ).bind(product).bind(&bill.date).fetch_one(&mut *tx).await.map_err(error)? {
+            return Err("A product has a later sale. Use a purchase date on or after that sale.".into());
+        }
         sqlx::query(
             "INSERT INTO purchase_items(business_id,purchase_id,product_id,quantity,unit_paisa)
             VALUES ((SELECT id FROM current_business),?,?,?,?)",
@@ -172,6 +179,7 @@ pub(crate) struct Receipt {
     payment: String,
     notes: String,
     total: String,
+    due: String,
     vat: String,
     lines: Vec<(String, String, i64, String)>,
 }
@@ -184,7 +192,7 @@ pub(crate) async fn purchase_history(pool: State<'_, SqlitePool>) -> Result<Vec<
 async fn history(pool: &SqlitePool) -> Result<Vec<Receipt>, sqlx::Error> {
     let rows=sqlx::query(
         "SELECT b.*,c.name AS supplier,p.sku||' · '||p.name AS product,p.unit,i.quantity,i.unit_paisa
-         FROM purchase_register b JOIN contacts c ON c.id=b.supplier_id
+         FROM purchase_balances b JOIN contacts c ON c.id=b.supplier_id
          JOIN purchase_items i ON i.purchase_id=b.id JOIN products p ON p.id=i.product_id
          WHERE b.business_id=(SELECT id FROM current_business)
          ORDER BY b.posted_on DESC,b.id DESC,p.sku"
@@ -201,6 +209,7 @@ async fn history(pool: &SqlitePool) -> Result<Vec<Receipt>, sqlx::Error> {
                 payment: r.try_get("payment")?,
                 notes: r.try_get("notes")?,
                 total: r.try_get::<i64, _>("total")?.to_string(),
+                due: r.try_get::<i64, _>("due")?.to_string(),
                 vat: r.try_get::<i64, _>("vat")?.to_string(),
                 lines: vec![],
             });
@@ -280,4 +289,36 @@ fn purchase_flow() {
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     })
+}
+
+#[cfg(test)]
+pub(crate) async fn test_receipt(
+    pool: &SqlitePool,
+    reference: &str,
+    price: &str,
+) -> Result<i64, String> {
+    post(
+        pool,
+        Bill {
+            supplier: 1,
+            date: "2025-01-01".into(),
+            payment: "Cash".into(),
+            reference: reference.into(),
+            vat: "0".into(),
+            notes: String::new(),
+            items: vec![
+                Item {
+                    product: 1,
+                    quantity: 10,
+                    cost: price.into(),
+                },
+                Item {
+                    product: 2,
+                    quantity: 1,
+                    cost: "10".into(),
+                },
+            ],
+        },
+    )
+    .await
 }

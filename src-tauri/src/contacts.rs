@@ -16,6 +16,8 @@ pub(crate) struct Contact {
     terms: String,
     #[serde(default)]
     pub(crate) payable: String,
+    #[serde(default)]
+    pub(crate) receivable: String,
 }
 
 #[tauri::command]
@@ -28,7 +30,9 @@ pub(crate) async fn list_contacts(
 pub(crate) async fn list(pool: &SqlitePool) -> Result<Vec<Contact>, sqlx::Error> {
     let rows = sqlx::query(
         "SELECT id,name,customer,supplier,phone,email,address,coalesce(tax_number,'') AS tax,
-                credit_paisa,terms,coalesce((SELECT sum(total) FROM purchase_register WHERE supplier_id=contacts.id AND payment='Credit'),0) AS payable FROM contacts WHERE business_id=(SELECT id FROM current_business)
+                credit_paisa,terms,
+                coalesce((SELECT sum(due) FROM sale_balances WHERE customer_id=contacts.id AND payment='Credit'),0) AS receivable,
+                coalesce((SELECT sum(due) FROM purchase_balances WHERE supplier_id=contacts.id AND payment='Credit'),0) AS payable FROM contacts WHERE business_id=(SELECT id FROM current_business)
          ORDER BY name COLLATE NOCASE,id",
     )
     .fetch_all(pool)
@@ -50,6 +54,7 @@ pub(crate) async fn list(pool: &SqlitePool) -> Result<Vec<Contact>, sqlx::Error>
                     .map(|n| format!("{}.{:02}", n / 100, n % 100))
                     .unwrap_or_default(),
                 terms: r.try_get("terms")?,
+                receivable: r.try_get::<i64, _>("receivable")?.to_string(),
                 payable: r.try_get::<i64, _>("payable")?.to_string(),
             })
         })
@@ -66,6 +71,10 @@ pub(crate) async fn save_contact(
 
 async fn save(pool: &SqlitePool, c: Contact) -> Result<i64, String> {
     if let Some(id) = c.id {
+        if !c.customer && sqlx::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM sales WHERE customer_id=? AND business_id=(SELECT id FROM current_business))")
+            .bind(id).fetch_one(pool).await.map_err(error)? {
+            return Err("Keep the customer role for contacts with sales history.".into());
+        }
         if !c.supplier && sqlx::query_scalar::<_,bool>("SELECT EXISTS(SELECT 1 FROM purchases WHERE supplier_id=? AND business_id=(SELECT id FROM current_business))").bind(id).fetch_one(pool).await.map_err(error)?{return Err("Keep the supplier role for contacts with purchase history.".into());}
     }
     if !c.customer && !c.supplier {
