@@ -56,7 +56,7 @@ export default function ProductForm({
   }
 
   return (
-    <form onSubmit={submit}>
+    <form data-editor="" onSubmit={submit}>
       <h2 className="wide">New product</h2>
       <label>
         Product name

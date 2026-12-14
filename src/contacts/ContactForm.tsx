@@ -45,7 +45,7 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={submit}>
+    <form data-editor="" onSubmit={submit}>
       <h2 className="wide">{contact ? "Edit contact" : "New contact"}</h2>
       <label>
         Business or personal name

@@ -83,7 +83,7 @@ export default function BillForm({
   }
 
   return (
-    <form className="bill" onSubmit={submit}>
+    <form data-editor="" className="bill" onSubmit={submit}>
       <fieldset disabled={review || busy} className="wide">
         <legend>{review ? "Review supplier bill" : "New purchase"}</legend>
         <label>

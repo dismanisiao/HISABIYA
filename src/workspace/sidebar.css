@@ -1,0 +1,121 @@
+/* Scroll the sidebar and the active register independently. */
+.workspace-sidebar {
+  flex: 0 0 208px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f5f9f6;
+  border-right: 1px solid var(--border);
+}
+.workspace-sidebar button,
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--green-dark);
+}
+.workspace-sidebar button {
+  width: 100%;
+  padding: 0 11px;
+  min-height: 39px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  text-align: left;
+  flex-shrink: 0;
+}
+.workspace-sidebar button:hover {
+  background: #e3eee6;
+}
+.workspace-sidebar button[aria-current] {
+  background: var(--green-primary);
+  color: white;
+  font-weight: 600;
+}
+.workspace-sidebar svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.sidebar-brand {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.sidebar-brand button {
+  width: 39px;
+  padding: 0;
+  justify-content: center;
+}
+.workspace-sidebar h2 {
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 1.3px;
+  margin: 19px 11px 6px;
+  color: #577462;
+}
+.sidebar-end {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.workspace-sidebar.compact {
+  flex-basis: 64px;
+}
+.workspace-sidebar.compact :is(strong, h2, span) {
+  display: none;
+}
+.workspace-sidebar.compact :is(button, .sidebar-brand) {
+  justify-content: center;
+  padding: 0;
+}
+.workspace-sidebar.compact section {
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  margin-top: 4px;
+}
+/* The dialog is shared by all forms that can write to the ledger or directory. */
+.discard-dialog {
+  max-width: min(390px, 90vw);
+  padding: 24px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.discard-dialog::backdrop {
+  background: #132b2059;
+}
+.discard-dialog h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.discard-dialog div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.discard-dialog button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--green-dark);
+}
+.discard-dialog button:first-child {
+  background: var(--green-primary);
+  color: white;
+}
+@media (max-width: 600px) {
+  .workspace-sidebar:not(.compact) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(240px, 80vw);
+    box-shadow: 5px 0 22px #1e42222b;
+  }
+}
