@@ -2,7 +2,8 @@ import { Sidebar, type Page } from "./workspace/Sidebar";
 import Purchases from "./purchases/Purchases";
 import Contacts from "./contacts/Contacts";
 import Inventory, { StockValue } from "./inventory/Inventory";
-import TrialBalance from "./ledger/TrialBalance";
+import Accounting from "./ledger/Accounting";
+import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
 
 import { useMemo, useRef, useState } from "react";
@@ -17,6 +18,8 @@ const commands = [
   { title: "Create journal entry", detail: "Record a debit and credit", category: "Accounts", page: "Transactions" },
   { title: "Check inventory stock", detail: "View available products", category: "Inventory", page: "Inventory" },
   { title: "Add new product", detail: "Create an inventory item", category: "Inventory", page: "Inventory" },
+  { title: "Show balance sheet", detail: "Assets, liabilities and equity", category: "Reports", page: "Balance Sheet" },
+  { title: "Show income statement", detail: "Revenue, expenses and profit", category: "Reports", page: "Income Statement" },
   { title: "Show trial balance", detail: "Open financial reports", category: "Reports", page: "Reports" },
   { title: "Show NFRS statements", detail: "Open Nepal reporting views", category: "NFRS", page: "NFRS" },
   { title: "View customers and suppliers", detail: "Open contact directory", category: "Contacts", page: "Contacts" },
@@ -226,11 +229,8 @@ function App() {
     if (page === "Purchases") return <Purchases navigate={navigate} newBill={newBill} />;
     if (page === "Contacts") return <Contacts back={() => navigate("Home")} />;
     if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
-    if (page === "Reports") return <TrialBalance navigate={navigate} />;
-    // Keep the two connected ledger screens separate from unfinished modules.
-    if (page === "Accounts" || page === "Transactions") {
-      return <Ledger key={page} page={page} navigate={navigate} />;
-    }
+    if (isBookPage(page)) return <Accounting page={page} navigate={navigate} />;
+    if (page === "Transactions") return <Ledger navigate={navigate} />;
 
     return (
       <div className="content-page">
@@ -265,7 +265,7 @@ function App() {
   return (
     <div className="app-shell">
       <Sidebar page={page} navigate={navigate} />
-      <main ref={main} className="app-main" key={page} aria-label={page}>
+      <main ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
         {renderPage()}
       </main>
       <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">

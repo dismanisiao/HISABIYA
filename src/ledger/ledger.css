@@ -119,58 +119,8 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ledger .kind {
-  text-transform: capitalize;
-}
 @media (max-width: 540px) {
   .ledger form {
-    grid-template-columns: 1fr;
-  }
-}
-/* Trial balance columns stay aligned while the account history wraps. */
-.trial form {
-  grid-template-columns: 1fr 1fr auto;
-  align-items: end;
-}
-.trial :is(th, td):not(:first-child) {
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.trial td:first-child {
-  white-space: normal;
-}
-.trial td button {
-  padding: 4px 0;
-  border: none;
-  color: var(--green-dark);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.trial .detail {
-  background: var(--surface-soft);
-}
-.trial .summary,
-.trial .movement {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-.trial .movement {
-  padding-top: 10px;
-  margin-top: 10px;
-  border-top: 1px solid var(--border);
-}
-.trial .movement span:nth-child(2) {
-  flex: 1;
-  min-width: 110px;
-}
-.trial [role="status"] {
-  color: var(--green-dark);
-}
-@media (max-width: 610px) {
-  .trial form {
     grid-template-columns: 1fr;
   }
 }
