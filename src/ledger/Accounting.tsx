@@ -4,6 +4,7 @@ import { NavigationIcon } from "../workspace/Sidebar";
 import { AccountFields } from "./Fields";
 import { localDate } from "./format";
 import { tabs, title, type BookPage, type Report } from "./statements";
+import SmeStatements from "./SmeStatements";
 import StatementTable from "./StatementTable";
 import "./ledger.css";
 import "./accounting.css";
@@ -149,19 +150,31 @@ function BookHeader({
 }
 
 export default function Accounting({ page, navigate }: Props) {
-  // Preserve the applied reporting period and account search across the four tabs.
+  // Preserve the applied reporting period and account search across the tabs.
   const [period, setPeriod] = useState(() => ({ start: "", end: localDate() }));
   const [search, setSearch] = useState("");
 
   const [revision, setRevision] = useState(0);
   const accounts = page === "Accounts";
-  const range = page === "Reports" || page === "Income Statement";
+  const sme = page === "NFRS";
+  const [comparison, setComparison] = useState({
+    priorStart: "",
+    priorEnd: "",
+  });
+  const [compare, setCompare] = useState(false);
+  const range = sme || page === "Reports" || page === "Income Statement";
   const start = range ? period.start : "";
   function apply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const end = String(data.get("end"));
     const from = range ? String(data.get("start")) : period.start;
+    if (sme) {
+      setComparison({
+        priorStart: String(data.get("priorStart") ?? ""),
+        priorEnd: String(data.get("priorEnd") ?? ""),
+      });
+    }
     setPeriod({ start: from > end ? "" : from, end });
     setRevision((n) => n + 1);
   }
@@ -175,7 +188,13 @@ export default function Accounting({ page, navigate }: Props) {
             onClick={() => navigate(tab)}
           >
             <NavigationIcon
-              name={tab === "Accounts" ? "accounts" : "reports"}
+              name={
+                tab === "Accounts"
+                  ? "accounts"
+                  : tab === "NFRS"
+                    ? "nfrs"
+                    : "reports"
+              }
             />
             {title(tab)}
           </button>
@@ -208,6 +227,7 @@ export default function Accounting({ page, navigate }: Props) {
               From
               <input
                 name="start"
+                required={sme && compare}
                 type="date"
                 defaultValue={period.start}
                 onChange={(event) => {
@@ -229,15 +249,56 @@ export default function Accounting({ page, navigate }: Props) {
               defaultValue={period.end}
             />
           </label>
+          {sme && (
+            <label className="sme-compare">
+              <input
+                type="checkbox"
+                checked={compare}
+                onChange={(e) => setCompare(e.target.checked)}
+              />
+              Compare periods
+            </label>
+          )}
+          {sme && compare && (
+            <>
+              <label>
+                Prior from
+                <input
+                  type="date"
+                  name="priorStart"
+                  required
+                  defaultValue={comparison.priorStart}
+                />
+              </label>
+              <label>
+                Prior through
+                <input
+                  type="date"
+                  name="priorEnd"
+                  required
+                  defaultValue={comparison.priorEnd}
+                />
+              </label>
+            </>
+          )}
           <button>Apply</button>
         </form>
-        <Results
-          key={start + period.end + revision}
-          page={page}
-          start={start}
-          end={period.end}
-          search={search}
-        />
+        {sme ? (
+          <SmeStatements
+            start={start}
+            end={period.end}
+            revision={revision}
+            {...comparison}
+          />
+        ) : (
+          <Results
+            key={start + period.end + revision}
+            page={page}
+            start={start}
+            end={period.end}
+            search={search}
+          />
+        )}
       </div>
     </div>
   );

@@ -260,15 +260,8 @@ function App() {
         <button className="back-btn" onClick={() => navigate("Home")}>
           ← Back to workspace
         </button>
-        <h1>{page === "NFRS" ? "NFRS Statements" : page}</h1>
+        <h1>{page}</h1>
         <p className="page-description">A clean workspace for your {page.toLowerCase()} data.</p>
-
-        {page !== "Settings" && (
-          <section className="page-empty">
-            <strong>No {page.toLowerCase()} yet</strong>
-            <p>This area is ready for the interface. Data entry will be added later.</p>
-          </section>
-        )}
 
         {page === "Settings" && (
           <div className="settings-form">
