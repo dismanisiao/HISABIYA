@@ -1,57 +1,68 @@
 /* Compact register rows with a distinct selection and a stable totals row. */
 .stock tbody tr:nth-child(even) {
-  background: #f8fbf9;
+  background-color: rgb(var(--color-bg-tertiary));
 }
+
 .stock tbody tr.selected,
 .stock button[aria-pressed="true"] {
-  background: #e1efe6;
-  color: var(--green-dark);
+  background-color: rgb(var(--color-bg-tertiary));
+  color: rgb(var(--color-primary-text));
 }
+
 .stock td {
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
   font-variant-numeric: tabular-nums;
 }
+
 .stock td button {
-  color: var(--green-dark);
-  font-weight: 600;
+  color: rgb(var(--color-primary-text));
+  font-weight: var(--font-weight-semibold);
   background: none;
   border: none;
-  padding: 5px 0;
+  padding: var(--space-1) 0;
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
 }
+
 .stock td:first-child {
   white-space: normal;
 }
+
 .stock td small,
 .stock .preview strong {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
+
 .stock .low small {
-  color: #97500e;
+  color: rgb(var(--color-warning));
 }
+
 .stock .history {
-  background: var(--green-pale);
-  padding: 16px;
+  background-color: rgb(var(--color-primary-light));
+  padding: var(--space-4);
 }
+
 .stock .history div,
 .stock label.contribution {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
 }
+
 .stock .history div {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   justify-content: space-between;
   flex-wrap: wrap;
 }
+
 .stock .preview {
   align-self: center;
 }
+
 .stock input[type="checkbox"] {
-  accent-color: var(--green-dark);
+  accent-color: rgb(var(--color-primary));
   width: 17px;
   height: 17px;
 }

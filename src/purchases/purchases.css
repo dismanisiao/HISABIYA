@@ -1,16 +1,18 @@
 .purchases .receipt div {
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgb(var(--color-border));
 }
+
 .purchases td.receipt {
   text-align: left;
   white-space: normal;
-  background: var(--green-pale);
+  background-color: rgb(var(--color-primary-light));
 }
+
 .purchases td button {
   border: none;
-  color: var(--green-dark);
-  font-weight: 600;
+  color: rgb(var(--color-primary-text));
+  font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
 }

@@ -2,50 +2,60 @@
 .contacts label[hidden] {
   display: none;
 }
+
 .contacts .groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-1);
 }
+
 .contacts .groups button {
-  padding: 10px;
+  padding: var(--space-2);
 }
+
 .contacts [aria-pressed="true"] {
-  color: var(--green-dark);
-  background: #e1efe6;
-  border-color: #9cc3a8;
+  color: rgb(var(--color-primary-text));
+  background-color: rgb(var(--color-bg-tertiary));
+  border-color: rgb(var(--color-border-hover));
 }
+
 .contacts td:first-child,
 .contacts td[colspan] {
   white-space: normal;
   text-align: left;
 }
+
 .contacts .name {
   background: transparent;
   overflow-wrap: anywhere;
-  color: var(--green-dark);
+  color: rgb(var(--color-primary-text));
   border: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-align: left;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
 }
+
 .contacts td {
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
 }
+
 .contacts td[colspan] {
-  background: var(--surface-soft);
+  background-color: rgb(var(--color-bg-secondary));
 }
+
 .contacts dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 15px;
-  margin: 8px;
+  gap: var(--space-4);
+  margin: var(--space-2);
 }
+
 .contacts dt {
-  color: #526859;
-  font-size: 13px;
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--text-xs);
 }
+
 .contacts dd {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   overflow-wrap: anywhere;
 }
