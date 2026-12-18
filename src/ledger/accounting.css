@@ -298,3 +298,8 @@
  box-sizing: border-box;
  padding: var(--space-1) var(--space-2);
 }
+.draft-inputs {margin:12px 0;padding:12px;background:#eef6f3;color:#164b40;border-radius:8px}
+.draft-inputs summary {font-weight:600}
+.draft-inputs fieldset {border:1px solid #c1d7d0;margin:10px 0;padding:12px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
+.draft-inputs label {display:flex;flex-direction:column;justify-content:end}
+.book .draft-inputs input {width:100%;box-sizing:border-box;padding:6px}
