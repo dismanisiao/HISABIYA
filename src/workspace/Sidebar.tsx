@@ -13,7 +13,8 @@ export type Page =
   | "Income Statement"
   | "Reports"
   | "NFRS"
-  | "Settings";
+  | "Settings"
+  | "About";
 
 const paths = {
   home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
@@ -27,6 +28,7 @@ const paths = {
   contacts: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
   reports: "M5 19V9M12 19V5M19 19v-7",
   nfrs: "M6 3h9l3 3v15H6zM9 11h6M9 15h6M9 7h3",
+  about: "M12 2L2 7l10 5 10-5L12 2zm0 22l-10-5 10-5 10 5L12 22z",
 } as const;
 
 export function NavigationIcon({ name }: { name: keyof typeof paths }) {
@@ -71,6 +73,10 @@ const sections = [
       ["Reports", "reports"],
       ["NFRS", "nfrs"],
     ],
+  },
+  {
+    title: "About",
+    links: [["About", "about"]],
   },
 ] as const;
 
