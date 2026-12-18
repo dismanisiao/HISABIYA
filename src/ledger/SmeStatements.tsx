@@ -10,12 +10,7 @@ type Line = {
   note: string | null;
   formula: string | null;
 };
-type Period = {
-  values: Record<string, string>;
-  equity: Record<string, string[]>;
-  sources: Record<string, [string, string][]>;
-  warnings: string[];
-};
+import { adjust, paisa, type Entries, type Period } from "./adjustments";
 type Report = {
   business: string;
   lines: Line[];
@@ -236,6 +231,38 @@ function ReadStatements({
     );
   if (error) return <p role="alert">{error}</p>;
   if (!report) return <p>Preparing statements…</p>;
+  return <StatementView base={report} dates={dates} selected={selected} choose={choose} />;
+}
+
+const fields = {
+  C02: "OCI never reclassified, net of tax",
+  C03: "OCI potentially reclassified, net of tax",
+  "E02.0": "Opening correction · capital",
+  "E02.1": "Opening correction · reserves",
+  "E02.2": "Opening correction · retained earnings",
+  E07: "Dividends declared",
+  capital: "Transfer from retained earnings to capital",
+  reserves: "Transfer from retained earnings to reserves",
+  F03: "Depreciation and amortisation add-back",
+  F04: "Other noncash adjustments",
+  F10: "Other net investing flows",
+  F15: "Dividends paid",
+  F16: "Other net financing flows",
+  F19: "Exchange effect on cash",
+};
+
+export function StatementView({base, dates, selected, choose}: {
+  base: Report; dates: Dates; selected: string; choose: (key:string)=>void;
+}) {
+  const [draft, setDraft] = useState<Record<string,Entries>>({current:{},prior:{}});
+  const periods = base.prior ? ["current","prior"] : ["current"];
+  const invalid = periods.some(p=>Object.entries(draft[p]).some(([k,v])=>
+    paisa(v) === null || (["E07","F15"].includes(k) && v.startsWith("-"))));
+  const report = {
+    ...base,
+    current: adjust(base.current,base.lines,draft.current),
+    prior: base.prior && adjust(base.prior,base.lines,draft.prior),
+  };
   const options = new Map(report.lines.map((l) => [l.statement, l.title]));
   return (
     <section className="sme-report">
@@ -256,11 +283,20 @@ function ReadStatements({
           ))}
         </select>
       </header>
-      <p>
-        Review rows use zero until separately assessed. Confirm tax, impairment,
-        noncash adjustments and disclosures before use. Expand rows for formulas
-        or current account balances.
-      </p>
+      <details className="draft-inputs">
+        <summary>Statement adjustments · NPR {Object.values(draft).some(d=>Object.values(d).some(Boolean)) && " · Edited"}</summary>
+        <p>Enter dividends as positive amounts and other changes with their sign. Blank fields use the ledger defaults. These changes only affect this view and reset when you leave or refresh the report.</p>
+        {periods.map(p=><fieldset key={p}>
+          <legend>{p==="current" ? "Current period" : "Prior period"}</legend>
+          {Object.entries(fields).map(([k,label])=><label key={k}>{label}
+            <input inputMode="decimal" placeholder="0.00" value={draft[p][k] || ""}
+              onChange={e=>setDraft({...draft,[p]:{...draft[p],[k]:e.target.value}})} />
+          </label>)}
+          <button type="button" onClick={()=>setDraft({...draft,[p]:{}})}>Reset period</button>
+        </fieldset>)}
+      </details>
+      {invalid ? <p role="alert">Use up to 15 digits and two decimal places. Dividends must be positive or zero. Totals are hidden until corrected.</p> : <>
+      <p>Expand rows for formulas and balances. Review tax, impairment and disclosures separately.</p>
       {[report.current, report.prior].map(
         (period, i) =>
           period &&
@@ -279,6 +315,7 @@ function ReadStatements({
           ),
       )}
       <Schedule report={report} selected={selected} dates={dates} />
+      </>}
     </section>
   );
 }
@@ -287,7 +324,7 @@ export default function SmeStatements(dates: Dates) {
   const [selected, choose] = useState("financial_position");
   return (
     <ReadStatements
-      key={dates.revision}
+      key={JSON.stringify(dates)}
       dates={dates}
       selected={selected}
       choose={choose}
