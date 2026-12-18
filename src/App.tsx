@@ -9,6 +9,7 @@ import Inventory, { StockValue } from "./inventory/Inventory";
 import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
+import About from "./about/About";
 
 import { useMemo, useRef, useState } from "react";
 import "./App.css";
@@ -29,6 +30,7 @@ const commands = [
   { title: "Show trial balance", detail: "Open financial reports", category: "Reports", page: "Reports" },
   { title: "Show NFRS statements", detail: "Open Nepal reporting views", category: "NFRS", page: "NFRS" },
   { title: "View customers and suppliers", detail: "Open contact directory", category: "Contacts", page: "Contacts" },
+  { title: "About HISABIYA", detail: "Learn about the app", category: "Settings", page: "About" },
 ];
 
 function App() {
@@ -285,6 +287,7 @@ function App() {
             <p>These settings are temporary and reset when the app reloads.</p>
           </div>
         )}
+        {page === "About" && <About />}
       </div>
     );
   }
