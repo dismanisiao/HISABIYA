@@ -1,121 +1,172 @@
-/* Scroll the sidebar and the active register independently. */
 .workspace-sidebar {
-  flex: 0 0 208px;
+  flex: 0 0 var(--sidebar-width);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 14px 10px;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-2);
   overflow-y: auto;
   overflow-x: hidden;
-  background: #f5f9f6;
-  border-right: 1px solid var(--border);
+  background-color: rgb(var(--color-bg-elevated));
+  border-right: 1px solid rgb(var(--color-border));
+  flex-shrink: 0;
 }
+
+.workspace-sidebar.compact {
+  flex-basis: var(--sidebar-compact-width);
+}
+
 .workspace-sidebar button,
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: var(--green-dark);
+  gap: var(--space-3);
+  color: rgb(var(--color-text-secondary));
 }
+
 .workspace-sidebar button {
   width: 100%;
-  padding: 0 11px;
-  min-height: 39px;
+  padding: var(--space-2) var(--space-3);
+  min-height: 40px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
-  font-size: 14px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
   text-align: left;
   flex-shrink: 0;
+  transition: all var(--transition-fast);
 }
+
 .workspace-sidebar button:hover {
-  background: #e3eee6;
+  background-color: rgb(var(--color-bg-tertiary));
+  color: rgb(var(--color-text-primary));
 }
+
 .workspace-sidebar button[aria-current] {
-  background: var(--green-primary);
-  color: white;
-  font-weight: 600;
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-text-inverse));
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sm);
+  border-left: 3px solid rgb(var(--color-primary-text));
 }
+
 .workspace-sidebar svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   flex: none;
+  color: inherit;
 }
+
 .sidebar-brand {
   justify-content: space-between;
-  margin-bottom: 12px;
-  padding-left: 10px;
-  font-size: 21px;
-  letter-spacing: -0.6px;
+  margin-bottom: var(--space-5);
+  padding-left: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
 }
+
 .sidebar-brand button {
-  width: 39px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: rgb(var(--color-bg-tertiary));
 }
+
+.sidebar-brand button:hover {
+  background-color: rgb(var(--color-border));
+}
+
 .workspace-sidebar h2 {
   text-transform: uppercase;
-  font-size: 10.5px;
-  letter-spacing: 1.3px;
-  margin: 19px 11px 6px;
-  color: #577462;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  margin: var(--space-6) var(--space-2) var(--space-2);
+  color: rgb(var(--color-text-muted));
+  font-weight: var(--font-weight-semibold);
 }
+
 .sidebar-end {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: var(--space-4);
 }
-.workspace-sidebar.compact {
-  flex-basis: 64px;
-}
+
 .workspace-sidebar.compact :is(strong, h2, span) {
   display: none;
 }
+
 .workspace-sidebar.compact :is(button, .sidebar-brand) {
   justify-content: center;
   padding: 0;
 }
+
 .workspace-sidebar.compact section {
-  border-top: 1px solid var(--border);
-  padding-top: 7px;
-  margin-top: 4px;
+  border-top: 1px solid rgb(var(--color-border));
+  padding-top: var(--space-2);
+  margin-top: var(--space-1);
 }
-/* The dialog is shared by all forms that can write to the ledger or directory. */
+
+/* ── Discard dialog ───────────────────────────────────────────────── */
 .discard-dialog {
-  max-width: min(390px, 90vw);
-  padding: 24px;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 15px;
+  max-width: min(420px, 90vw);
+  padding: var(--space-6);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-lg);
+  background-color: rgb(var(--color-bg-elevated));
+  box-shadow: var(--shadow-lg);
 }
+
 .discard-dialog::backdrop {
-  background: #132b2059;
+  background: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(4px);
 }
+
 .discard-dialog h2 {
-  font-size: 20px;
-  margin: 0;
+  font-size: var(--text-xl);
+  margin: 0 0 var(--space-2);
+  color: rgb(var(--color-text-primary));
 }
-.discard-dialog div {
+
+.discard-dialog p {
+  margin-bottom: var(--space-5);
+  color: rgb(var(--color-text-secondary));
+}
+
+.discard-dialog > div {
   display: flex;
-  gap: 12px;
+  gap: var(--space-2);
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
+
 .discard-dialog button {
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 8px;
-  padding: 10px 14px;
-  color: var(--green-dark);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-elevated));
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
 }
+
 .discard-dialog button:first-child {
-  background: var(--green-primary);
-  color: white;
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-text-inverse));
+  border-color: transparent;
 }
-@media (max-width: 600px) {
+
+.discard-dialog button:first-child:hover {
+  background-color: rgb(var(--color-primary-hover));
+}
+
+@media (max-width: 768px) {
   .workspace-sidebar:not(.compact) {
     position: absolute;
     inset: 0 auto 0 0;
     z-index: 20;
-    width: min(240px, 80vw);
-    box-shadow: 5px 0 22px #1e42222b;
+    width: min(280px, 80vw);
+    box-shadow: var(--shadow-lg);
   }
 }

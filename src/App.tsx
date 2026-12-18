@@ -9,9 +9,8 @@ import Inventory, { StockValue } from "./inventory/Inventory";
 import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
-import About from "./about/About";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import "./App.css";
 
 const commands = [
@@ -30,7 +29,6 @@ const commands = [
   { title: "Show trial balance", detail: "Open financial reports", category: "Reports", page: "Reports" },
   { title: "Show NFRS statements", detail: "Open Nepal reporting views", category: "NFRS", page: "NFRS" },
   { title: "View customers and suppliers", detail: "Open contact directory", category: "Contacts", page: "Contacts" },
-  { title: "About HISABIYA", detail: "Learn about the app", category: "Settings", page: "About" },
 ];
 
 function App() {
@@ -47,6 +45,45 @@ function App() {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
   const [businessName, setBusinessName] = useState("Kathmandu Mini Mart");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
+
+  // Apply theme to <html> data-theme attribute and persist to localStorage.
+  useEffect(() => {
+    const html = document.documentElement;
+    let resolved: "light" | "dark";
+
+    if (theme === "system") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    } else {
+      resolved = theme;
+    }
+
+    if (resolved === "dark") {
+      html.setAttribute("data-theme", "dark");
+    } else {
+      html.removeAttribute("data-theme");
+    }
+
+    try {
+      localStorage.setItem("hisabiya-theme", theme);
+    } catch {
+      // localStorage may be disabled in some environments.
+    }
+  }, [theme]);
+
+  // Restore saved theme on first mount.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("hisabiya-theme");
+      if (saved === "light" || saved === "dark" || saved === "system") {
+        setTheme(saved);
+      }
+    } catch {
+      // Ignore localStorage errors.
+    }
+  }, []);
 
   const matches = useMemo(() => {
     const query = prompt.trim().toLowerCase();
@@ -64,6 +101,49 @@ function App() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 6);
   }, [prompt]);
+
+  // Keyboard shortcuts: Ctrl+K / ⌘K opens command search, Esc closes dialogs/dropdowns.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const isMac = navigator.platform.includes("Mac");
+      const ctrlOrCmd = isMac ? event.metaKey : event.ctrlKey;
+
+      if (ctrlOrCmd && event.key === "k") {
+        event.preventDefault();
+        setSuggestionsOpen(true);
+      }
+
+      if (event.key === "Escape") {
+        if (discard.current?.open) {
+          discard.current.close();
+        }
+        if (suggestionsOpen) {
+          setSuggestionsOpen(false);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [suggestionsOpen]);
+
+  // Dialog focus management: return focus to sidebar active button when closed.
+  useEffect(() => {
+    const dialog = discard.current;
+    if (!dialog) return;
+
+    function onClose() {
+      const active = document.activeElement;
+      if (dialog.contains(active)) {
+        const sidebarButton = document.querySelector<HTMLButtonElement>(
+          ".workspace-sidebar button[aria-current='page']"
+        );
+        sidebarButton?.focus();
+      }
+    }
+
+    dialog.addEventListener("close", onClose);
+    return () => dialog.removeEventListener("close", onClose);
+  }, []);
 
   // Protect data-entry forms when switching modules from either navigation area.
   function navigate(next: Page) {
@@ -262,15 +342,8 @@ function App() {
         <button className="back-btn" onClick={() => navigate("Home")}>
           ← Back to workspace
         </button>
-        <h1>{page === "NFRS" ? "NFRS Statements" : page}</h1>
+        <h1>{page}</h1>
         <p className="page-description">A clean workspace for your {page.toLowerCase()} data.</p>
-
-        {page !== "Settings" && (
-          <section className="page-empty">
-            <strong>No {page.toLowerCase()} yet</strong>
-            <p>This area is ready for the interface. Data entry will be added later.</p>
-          </section>
-        )}
 
         {page === "Settings" && (
           <div className="settings-form">
@@ -280,32 +353,42 @@ function App() {
             <input value="NPR — Nepalese Rupee" readOnly />
             <label>Application</label>
             <input value="HISABIYA Workspace" readOnly />
+            <label>Theme</label>
+            <select value={theme} onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}>
+              <option value="system">System default</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
             <p>These settings are temporary and reset when the app reloads.</p>
           </div>
         )}
-        {page === "About" && <About />}
       </div>
     );
   }
 
   return (
-    <div className="app-shell">
-      <Sidebar page={page} navigate={navigate} />
-      <main ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
-        {renderPage()}
-      </main>
-      <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
-        <h2 id="discard-title">Leave {page}?</h2>
-        <p>Unsaved changes in this form will be lost.</p>
-        <div>
-          <button autoFocus onClick={() => discard.current?.close()}>Keep editing</button>
-          <button onClick={() => {
-            discard.current?.close();
-            switchPage(destination);
-          }}>Discard and leave</button>
-        </div>
-      </dialog>
-    </div>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
+      <div className="app-shell">
+        <Sidebar page={page} navigate={navigate} />
+        <main id="main" ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
+          {renderPage()}
+        </main>
+        <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
+          <h2 id="discard-title">Leave {page}?</h2>
+          <p>Unsaved changes in this form will be lost.</p>
+          <div>
+            <button autoFocus onClick={() => discard.current?.close()}>Keep editing</button>
+            <button onClick={() => {
+              discard.current?.close();
+              switchPage(destination);
+            }}>Discard and leave</button>
+          </div>
+        </dialog>
+      </div>
+    </>
   );
 }
 

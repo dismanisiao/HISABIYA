@@ -1,66 +1,81 @@
 .sales .invoice-link {
-  color: var(--green-dark);
-  font-weight: 600;
+  color: rgb(var(--color-primary-text));
+  font-weight: var(--font-weight-semibold);
   padding: 0;
   background: none;
   border: none;
 }
+
 .sales .invoice-link:hover {
   text-decoration: underline;
 }
+
 .sales [aria-pressed="true"] {
-  background: var(--green-hover);
-  border-color: var(--green-medium);
+  background-color: rgb(var(--color-bg-tertiary));
+  border-color: rgb(var(--color-border-hover));
 }
+
 .invoice {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: clamp(12px, 3vw, 32px);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-3), 3vw, var(--space-8));
   overflow-wrap: anywhere;
+  background-color: rgb(var(--color-bg-elevated));
 }
+
 .invoice header {
   margin-top: 0;
-  padding-bottom: 16px;
-  border-bottom: 2px solid var(--green-primary);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid rgb(var(--color-primary));
 }
+
 .invoice header strong {
-  font-size: 20px;
+  font-size: var(--text-lg);
 }
+
 .invoice header p {
-  margin: 6px 0 0;
+  margin: var(--space-1) 0 0;
 }
+
 .invoice .buyer {
   display: grid;
-  gap: 5px;
-  margin-bottom: 24px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
 }
+
 .invoice :is(td, th):not(:first-child),
 .invoice tfoot th {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
 .invoice td:first-child {
   white-space: normal;
 }
+
 .invoice tfoot th {
   background: none;
-  color: var(--text);
+  color: rgb(var(--color-text-primary));
 }
+
 .invoice tfoot :is(th, td) {
-  padding-block: 8px;
+  padding-block: var(--space-2);
 }
+
 .invoice tfoot tr:last-child :is(th, td) {
-  font-size: 16px;
-  background: var(--green-pale);
-  font-weight: 700;
+  font-size: var(--text-lg);
+  background-color: rgb(var(--color-primary-light));
+  font-weight: var(--font-weight-bold);
 }
+
 .margin-summary {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
   justify-content: space-between;
-  margin: 18px 0;
+  margin: var(--space-4) 0;
 }
+
 @media print {
   body:has(.invoice)
     :is(
