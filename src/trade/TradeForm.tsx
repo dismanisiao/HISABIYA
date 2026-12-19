@@ -120,6 +120,10 @@ export default function TradeForm({
               ? "Review supplier bill"
               : "New purchase"}
         </legend>
+        <div className="wide bill-section">
+          <h3>Who and when</h3>
+          <p>{sale ? "Choose the customer and invoice details." : "Choose the supplier and enter the bill details."}</p>
+        </div>
         <label>
           {sale ? "Customer" : "Supplier"}
           <select name="contact" required defaultValue="">
@@ -160,7 +164,11 @@ export default function TradeForm({
             max={localDate()}
           />
         </label>
-        <label>
+        <div className="wide bill-section">
+          <h3>Payment</h3>
+          <p>Choose whether this is paid now or recorded as credit.</p>
+        </div>
+        <label className="wide">
           Payment
           <select
             required
@@ -175,7 +183,11 @@ export default function TradeForm({
             <option value="Credit">On credit · Pay later</option>
           </select>
         </label>
-        <div className="wide">
+        <div className="wide bill-section">
+          <h3>Items</h3>
+          <p>Add each product once; quantity and unit price determine each line total.</p>
+        </div>
+        <div className="wide bill-items">
           {items.map((item, index) => (
             <div className="bill-line" key={index}>
               <label>
@@ -244,6 +256,10 @@ export default function TradeForm({
             </button>
           )}
         </div>
+        <div className="wide bill-section">
+          <h3>Tax and notes</h3>
+          <p>{sale ? "Enter VAT and any optional note for the invoice." : "Enter recoverable VAT and any optional note from the bill."}</p>
+        </div>
         <label>
           {sale ? "Output VAT" : "Recoverable VAT"} (NPR)
           <input
@@ -264,8 +280,12 @@ export default function TradeForm({
             : "Exclude recoverable VAT from unit costs. Enter the recoverable amount from the bill only once."}
         </small>
       </fieldset>
-      <div className="wide totals">
-        <span>Goods {money(String(subtotal))}</span>
+        <div className="wide bill-section">
+          <h3>Invoice total</h3>
+          <p>Review the amounts before continuing.</p>
+        </div>
+        <div className="wide totals">
+          <span>Goods {money(String(subtotal))}</span>
         {sale && <span>Discount −{money(String(preview(discount)))}</span>}
         <span>VAT {money(String(preview(vat)))}</span>
         <strong>Total NPR {total < 0n ? "—" : money(String(total))}</strong>

@@ -79,14 +79,6 @@ export default function Sales({ initial, navigate, receive }: Props) {
   );
   return (
     <div className="content-page ledger sales">
-      <nav>
-        <button disabled={busy} onClick={() => navigate("Transactions")}>
-          ← Transactions
-        </button>
-        <button disabled={busy} onClick={() => navigate("Inventory")}>
-          Inventory →
-        </button>
-      </nav>
       <header>
         <div>
           <h1>Sales</h1>

@@ -114,13 +114,7 @@ function RegisterRow({ item }: { item: Product }) {
   );
 }
 
-export default function Inventory({
-  navigate,
-  add,
-}: {
-  navigate: (page: "Home" | "Transactions") => void;
-  add: boolean;
-}) {
+export default function Inventory({ add }: { add: boolean }) {
   const [items, setItems] = useState<Product[]>();
   const [filter, setFilter] = useState("");
   const [low, setLow] = useState(false);
@@ -168,14 +162,6 @@ export default function Inventory({
     visible?.reduce((sum, item) => sum + BigInt(item.value), 0n) ?? 0n;
   return (
     <div className="content-page ledger stock">
-      <nav>
-        <button disabled={busy} onClick={() => navigate("Home")}>
-          ← Workspace
-        </button>
-        <button disabled={busy} onClick={() => navigate("Transactions")}>
-          Transactions →
-        </button>
-      </nav>
       <header>
         <div>
           <h1>Inventory</h1>

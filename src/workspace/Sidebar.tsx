@@ -48,37 +48,63 @@ export function NavigationIcon({ name }: { name: keyof typeof paths }) {
   );
 }
 
-// Keep the same destination names as homepage search and the module routes.
-const sections = [
+type NavLink = {
+  target: Page;
+  icon: keyof typeof paths;
+  label: string;
+  status?: string;
+};
+
+type NavSection = {
+  title: string;
+  links?: NavLink[];
+  subsections?: { title: string; links: NavLink[] }[];
+};
+
+const sections: NavSection[] = [
   {
-    title: "Accounting",
+    title: "Overview",
+    links: [{ target: "Home", icon: "home", label: "Dashboard" }],
+  },
+  {
+    title: "Daily work",
     links: [
-      ["Accounts", "accounts"],
-      ["Transactions", "transactions"],
-      ["Payments", "payments"],
+      { target: "Sales", icon: "sales", label: "Sales invoices" },
+      { target: "Purchases", icon: "purchases", label: "Purchase bills" },
+      { target: "Payments", icon: "payments", label: "Payments" },
     ],
   },
   {
-    title: "Business",
+    title: "Business records",
     links: [
-      ["Sales", "sales"],
-      ["Purchases", "purchases"],
-      ["Inventory", "inventory"],
-      ["Contacts", "contacts"],
+      { target: "Inventory", icon: "inventory", label: "Products & inventory" },
+      { target: "Contacts", icon: "contacts", label: "Customers & suppliers" },
     ],
   },
   {
-    title: "Reporting",
+    title: "Bookkeeping",
     links: [
-      ["Reports", "reports"],
-      ["NFRS", "nfrs"],
+      { target: "Transactions", icon: "transactions", label: "Journal" },
+      { target: "Accounts", icon: "accounts", label: "Chart of accounts" },
     ],
   },
   {
-    title: "About",
-    links: [["About", "about"]],
+    title: "Reports",
+    links: [
+      { target: "Reports", icon: "reports", label: "Trial balance" },
+      { target: "Income Statement", icon: "reports", label: "Income statement" },
+      { target: "Balance Sheet", icon: "reports", label: "Balance sheet" },
+    ],
+    subsections: [
+      {
+        title: "Nepal reporting",
+        links: [
+          { target: "NFRS", icon: "nfrs", label: "NFRS statements", status: "In progress" },
+        ],
+      },
+    ],
   },
-] as const;
+];
 
 export function Sidebar({
   page,
@@ -89,17 +115,14 @@ export function Sidebar({
 }) {
   // Keep the full labels visible on normal desktop windows; compact below 768px.
   const [compact, setCompact] = useState(() => window.innerWidth < 768);
-  function link(target: Page, icon: keyof typeof paths) {
-    const title = target;
-    const active =
-      page === target ||
-      (target === "Reports" &&
-        (page === "Balance Sheet" || page === "Income Statement"));
+  function link({ target, icon, label, status }: NavLink) {
+    const active = page === target;
+    const accessibleLabel = status ? `${label}, ${status}` : label;
     return (
       <button
         key={target}
-        aria-label={title}
-        title={title}
+        aria-label={accessibleLabel}
+        title={accessibleLabel}
         aria-current={active ? "page" : undefined}
         onClick={() => {
           if (window.innerWidth <= 600) setCompact(true);
@@ -107,7 +130,8 @@ export function Sidebar({
         }}
       >
         <NavigationIcon name={icon} />
-        <span>{title}</span>
+        <span>{label}</span>
+        {status && <small className="nav-status">{status}</small>}
       </button>
     );
   }
@@ -138,14 +162,22 @@ export function Sidebar({
           </svg>
         </button>
       </div>
-      {link("Home", "home")}
       {sections.map((group) => (
         <section key={group.title} aria-label={group.title}>
           <h2>{group.title}</h2>
-          {group.links.map(([name, icon]) => link(name, icon))}
+          {group.links?.map((item) => link(item))}
+          {group.subsections?.map((subsection) => (
+            <div className="sidebar-subsection" key={subsection.title}>
+              <h3>{subsection.title}</h3>
+              {subsection.links.map((item) => link(item))}
+            </div>
+          ))}
         </section>
       ))}
-      <div className="sidebar-end">{link("Settings", "settings")}</div>
+      <div className="sidebar-end">
+        {link({ target: "About", icon: "about", label: "About" })}
+        {link({ target: "Settings", icon: "settings", label: "Settings" })}
+      </div>
     </nav>
   );
 }

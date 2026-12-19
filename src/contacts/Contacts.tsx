@@ -75,7 +75,7 @@ function ContactRow({
 }
 
 const groups = ["All", "Customers", "Suppliers"] as const;
-export default function Contacts({ back }: { back: () => void }) {
+export default function Contacts() {
   const [contacts, setContacts] = useState<Contact[]>();
   const [group, setGroup] = useState<(typeof groups)[number]>("All");
   const [query, setQuery] = useState("");
@@ -126,11 +126,6 @@ export default function Contacts({ back }: { back: () => void }) {
   );
   return (
     <div className="content-page ledger contacts">
-      <nav>
-        <button disabled={busy} onClick={back}>
-          ← Workspace
-        </button>
-      </nav>
       <header>
         <div>
           <h1>Contacts</h1>

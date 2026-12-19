@@ -9,6 +9,25 @@
   margin: 0;
 }
 
+.bill-section {
+  border-top: 1px solid rgb(var(--color-border));
+  padding-top: var(--space-3);
+}
+
+.bill-section h3 {
+  font-size: var(--text-base);
+}
+
+.bill-section p {
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+.bill-items {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .bill legend {
   font-size: var(--text-lg);
   font-weight: var(--font-weight-semibold);

@@ -1,9 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { NavigationIcon } from "../workspace/Sidebar";
 import { AccountFields } from "./Fields";
 import { localDate } from "./format";
-import { tabs, title, type BookPage, type Report } from "./statements";
+import { title, type BookPage, type Report } from "./statements";
 import StatementTable from "./StatementTable";
 import "./ledger.css";
 import "./accounting.css";
@@ -112,12 +111,10 @@ function Results({
 
 type Props = {
   page: BookPage;
-  navigate: (page: BookPage | "Transactions") => void;
 };
-// Reset the new-account editor after confirming a tab change.
+// Reset the new-account editor after confirming a page change.
 function BookHeader({
   page,
-  navigate,
   refresh,
 }: Props & { refresh: () => void }) {
   const [editing, setEditing] = useState(false);
@@ -126,14 +123,11 @@ function BookHeader({
     <>
       <header>
         <h1>{title(page)}</h1>
-        <div className="buttons">
-          <button onClick={() => navigate("Transactions")}>Journal →</button>
-          {accounts && !editing && isTauri() && (
-            <button className="primary" onClick={() => setEditing(true)}>
-              ＋ Add account
-            </button>
-          )}
-        </div>
+        {accounts && !editing && isTauri() && (
+          <button className="primary" onClick={() => setEditing(true)}>
+            ＋ Add account
+          </button>
+        )}
       </header>
       {accounts && editing && (
         <AccountEditor
@@ -148,8 +142,8 @@ function BookHeader({
   );
 }
 
-export default function Accounting({ page, navigate }: Props) {
-  // Preserve the applied reporting period and account search across the four tabs.
+export default function Accounting({ page }: Props) {
+  // Keep the selected reporting period while switching report pages.
   const [period, setPeriod] = useState(() => ({ start: "", end: localDate() }));
   const [search, setSearch] = useState("");
 
@@ -167,25 +161,10 @@ export default function Accounting({ page, navigate }: Props) {
   }
   return (
     <div className="ledger book">
-      <nav className="book-tabs" aria-label="Accounting views">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            aria-current={page === tab ? "page" : undefined}
-            onClick={() => navigate(tab)}
-          >
-            <NavigationIcon
-              name={tab === "Accounts" ? "accounts" : "reports"}
-            />
-            {title(tab)}
-          </button>
-        ))}
-      </nav>
       <div className="book-content">
         <BookHeader
           key={page}
           page={page}
-          navigate={navigate}
           refresh={() => {
             setSearch("");
             setRevision((n) => n + 1);

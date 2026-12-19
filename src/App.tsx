@@ -345,10 +345,10 @@ function App() {
     if (page === "Payments") return <Payments initial={paymentTarget} />;
     if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
     if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;
-    if (page === "Contacts") return <Contacts back={() => navigate("Home")} />;
-    if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
-    if (isBookPage(page)) return <Accounting page={page} navigate={navigate} />;
-    if (page === "Transactions") return <Ledger navigate={navigate} />;
+    if (page === "Contacts") return <Contacts />;
+    if (page === "Inventory") return <Inventory add={addingProduct} />;
+    if (isBookPage(page)) return <Accounting page={page} />;
+    if (page === "Transactions") return <Ledger />;
     if (page === "About") return <About back={() => navigate("Home")} />;
 
     return (
