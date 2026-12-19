@@ -9,6 +9,7 @@ import Inventory, { StockValue } from "./inventory/Inventory";
 import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
+import About from "./about/About";
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import "./App.css";
@@ -45,7 +46,14 @@ function App() {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
   const [businessName, setBusinessName] = useState("Kathmandu Mini Mart");
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
+    try {
+      const saved = localStorage.getItem("hisabiya-theme");
+      return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+    } catch {
+      return "system";
+    }
+  });
 
   // Apply theme to <html> data-theme attribute and persist to localStorage.
   useEffect(() => {
@@ -63,7 +71,7 @@ function App() {
     if (resolved === "dark") {
       html.setAttribute("data-theme", "dark");
     } else {
-      html.removeAttribute("data-theme");
+      html.setAttribute("data-theme", "light");
     }
 
     try {
@@ -72,18 +80,6 @@ function App() {
       // localStorage may be disabled in some environments.
     }
   }, [theme]);
-
-  // Restore saved theme on first mount.
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("hisabiya-theme");
-      if (saved === "light" || saved === "dark" || saved === "system") {
-        setTheme(saved);
-      }
-    } catch {
-      // Ignore localStorage errors.
-    }
-  }, []);
 
   const matches = useMemo(() => {
     const query = prompt.trim().toLowerCase();
@@ -133,7 +129,7 @@ function App() {
 
     function onClose() {
       const active = document.activeElement;
-      if (dialog.contains(active)) {
+      if (dialog?.contains(active)) {
         const sidebarButton = document.querySelector<HTMLButtonElement>(
           ".workspace-sidebar button[aria-current='page']"
         );
@@ -214,7 +210,7 @@ function App() {
         </header>
 
         <section className="composer-section">
-          <div className="composer-label">✧ Ask Hisabiya</div>
+          <div className="composer-label">Find an action</div>
           <div className="chat-composer">
             <textarea
               value={prompt}
@@ -235,12 +231,12 @@ function App() {
                   }
                 }
               }}
-              placeholder="Ask anything about your business..."
+              placeholder="Search actions, e.g. create sales invoice..."
               rows={2}
             />
 
             <div className="composer-footer">
-              <span>Your AI accounting workspace</span>
+              <span>Search for a task and choose a suggested action</span>
               <button className="send-btn" onClick={submitPrompt} aria-label="Submit command">
                 ↑
               </button>
@@ -262,9 +258,22 @@ function App() {
             )}
           </div>
           {promptResult && <div className="demo-notice">{promptResult}</div>}
-          <div className="prompt-chips">
-            {["Record a sale", "Check inventory", "Monthly profit"].map((item) => (
-              <button key={item} onClick={() => { if (item === "Record a sale") { navigate("Sales"); setSalesView("new"); } else setPrompt(item); }}>{item}</button>
+          <div className="prompt-chips" aria-label="Quick actions">
+            {[
+              { label: "New sale", title: "Create sales invoice" },
+              { label: "Inventory", title: "Check inventory stock" },
+              { label: "Income statement", title: "Show income statement" },
+            ].map(({ label, title }) => (
+              <button
+                className="prompt-chip"
+                key={title}
+                onClick={() => {
+                  const command = commands.find((item) => item.title === title);
+                  if (command) executeCommand(command);
+                }}
+              >
+                {label}
+              </button>
             ))}
           </div>
         </section>
@@ -340,6 +349,7 @@ function App() {
     if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
     if (isBookPage(page)) return <Accounting page={page} navigate={navigate} />;
     if (page === "Transactions") return <Ledger navigate={navigate} />;
+    if (page === "About") return <About back={() => navigate("Home")} />;
 
     return (
       <div className="content-page">
@@ -347,23 +357,30 @@ function App() {
           ← Back to workspace
         </button>
         <h1>{page}</h1>
-        <p className="page-description">A clean workspace for your {page.toLowerCase()} data.</p>
+        <p className="page-description">{page === "NFRS" ? "Financial reporting for Nepalese businesses." : "Manage your local workspace preferences."}</p>
+
+        {page === "NFRS" && (
+          <section className="page-empty">
+            <strong>NFRS reporting is not available in this build yet</strong>
+            <p>The reporting work is in progress; the existing accounting screens remain available under Reports.</p>
+          </section>
+        )}
 
         {page === "Settings" && (
           <div className="settings-form">
-            <label>Business name</label>
-            <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
-            <label>Currency</label>
-            <input value="NPR — Nepalese Rupee" readOnly />
-            <label>Application</label>
-            <input value="HISABIYA Workspace" readOnly />
-            <label>Theme</label>
-            <select value={theme} onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}>
+            <label htmlFor="business-name">Business name</label>
+            <input id="business-name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
+            <label htmlFor="currency">Currency</label>
+            <input id="currency" value="NPR — Nepalese Rupee" readOnly />
+            <label htmlFor="application">Application</label>
+            <input id="application" value="HISABIYA Workspace" readOnly />
+            <label htmlFor="theme">Theme</label>
+            <select id="theme" value={theme} onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}>
               <option value="system">System default</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>
             </select>
-            <p>These settings are temporary and reset when the app reloads.</p>
+            <p>Theme preference is saved on this device. Business profile settings are not saved yet.</p>
           </div>
         )}
       </div>

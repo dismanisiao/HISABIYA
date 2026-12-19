@@ -87,8 +87,8 @@ export function Sidebar({
   page: Page;
   navigate: (page: Page) => void;
 }) {
-  // Start compact on the default 800px desktop window and allow manual expansion.
-  const [compact, setCompact] = useState(() => window.innerWidth < 960);
+  // Keep the full labels visible on normal desktop windows; compact below 768px.
+  const [compact, setCompact] = useState(() => window.innerWidth < 768);
   function link(target: Page, icon: keyof typeof paths) {
     const title = target;
     const active =

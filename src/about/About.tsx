@@ -1,9 +1,7 @@
-import { useState } from "react";
-
-export default function About() {
+export default function About({ back }: { back: () => void }) {
   return (
     <div className="content-page">
-      <button className="back-btn" onClick={() => window.history.back()}>
+      <button className="back-btn" onClick={back}>
         ← Back
       </button>
       <h1>About HISABIYA</h1>
