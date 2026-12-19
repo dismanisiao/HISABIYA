@@ -117,12 +117,16 @@ function App() {
   }
 
   function renderHome() {
+    // Time-aware greeting based on the user's local time
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
     return (
       <div className="workspace-home">
         <header className="workspace-top">
           <div>
             <div className="eyebrow">YOUR WORKSPACE</div>
-            <h1>Good evening, welcome to Hisabiya.</h1>
+            <h1>{greeting}, welcome to Hisabiya.</h1>
             <p>Your business, organized in one place.</p>
           </div>
         </header>
