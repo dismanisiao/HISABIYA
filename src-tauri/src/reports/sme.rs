@@ -346,6 +346,11 @@ fn comparative_trading_statements() {
         assert!(prior.warnings.is_empty(), "{:?}", prior.warnings);
         assert_eq!(prior.values["F14"], "10000");
         assert_eq!(prior.values["F07"], "500");
+        // The comparative equity schedule is a roll-forward for the prior period,
+        // ending at the balance-sheet equity total for that same cutoff.
+        assert_eq!(prior.values["E01"], "0");
+        assert_eq!(prior.values["E06"], "10100");
+        assert_eq!(prior.values["E09"], "10600");
         for (k, n) in [
             ("I03", "1000"),
             ("I13", "800"),
@@ -375,6 +380,53 @@ fn comparative_trading_statements() {
             .unwrap();
         let draft = load(&pool, "", "2026-01-31", "", "").await.unwrap();
         assert!(draft.current.warnings.iter().any(|x| x.contains("5100")));
+        pool.close().await;
+        std::fs::remove_dir_all(path).unwrap();
+    });
+}
+
+#[test]
+fn indirect_cash_flow_reconciles_credit_trade_and_settlements() {
+    tauri::async_runtime::block_on(async {
+        let path = std::env::temp_dir().join(format!("sme-cashflow-{}", std::process::id()));
+        let pool = crate::database::open(&path).await.unwrap();
+        for (date, debit, credit, amount) in [
+            ("2025-12-31", "1000", "3000", 10_000),
+            ("2026-01-02", "1100", "4000", 1_000),
+            ("2026-01-03", "1000", "1100", 600),
+            ("2026-01-04", "1200", "2000", 500),
+            ("2026-01-05", "2000", "1010", 200),
+        ] {
+            sqlx::query(
+                "INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
+                 SELECT d.business_id,?,'cash flow test',d.id,c.id,? FROM accounts d
+                 JOIN accounts c ON c.business_id=d.business_id
+                 WHERE d.code=? AND c.code=?",
+            )
+            .bind(date)
+            .bind(amount)
+            .bind(debit)
+            .bind(credit)
+            .execute(&pool)
+            .await
+            .unwrap();
+        }
+        let report = load(&pool, "2026-01-01", "2026-12-31", "", "")
+            .await
+            .unwrap();
+        assert!(
+            report.current.warnings.is_empty(),
+            "{:?}",
+            report.current.warnings
+        );
+        for (key, expected) in [
+            ("F05", "-600"),
+            ("F07", "400"),
+            ("F20", "10000"),
+            ("F21", "10400"),
+        ] {
+            assert_eq!(report.current.values[key], expected, "{key}");
+        }
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     });
