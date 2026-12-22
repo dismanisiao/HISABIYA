@@ -5,7 +5,21 @@ use sqlx::{
 };
 use std::path::Path;
 
-const SCHEMA_VERSION: i64 = 9;
+// Append only. Each script declares its own version inside the transaction.
+const MIGRATIONS: &[&str] = &[
+    include_str!("../migrations/001_businesses.sql"),
+    include_str!("../migrations/002_reporting.sql"),
+    include_str!("../migrations/003_journal.sql"),
+    include_str!("../migrations/004_expenses.sql"),
+    include_str!("../migrations/005_inventory.sql"),
+    include_str!("../migrations/006_contacts.sql"),
+    include_str!("../migrations/007_purchases.sql"),
+    include_str!("../migrations/008_sales.sql"),
+    include_str!("../migrations/009_payments.sql"),
+    include_str!("../migrations/010_reporting_formulas.sql"),
+    include_str!("../migrations/011_sme_reporting.sql"),
+];
+const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     // Use the app's data directory so upgrades leave the user's records intact.
@@ -32,50 +46,17 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     }
 
     // Apply only missing migrations. Dropping an incomplete transaction rolls it back.
-    if version < 1 {
-        sqlx::raw_sql(include_str!("../migrations/001_businesses.sql"))
-            .execute(&mut *tx)
+    for (index, script) in MIGRATIONS.iter().enumerate().skip(version as usize) {
+        sqlx::raw_sql(*script).execute(&mut *tx).await?;
+        let expected = index + 1;
+        let actual: i64 = sqlx::query_scalar("PRAGMA user_version")
+            .fetch_one(&mut *tx)
             .await?;
-    }
-    if version < 2 {
-        sqlx::raw_sql(include_str!("../migrations/002_reporting.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 3 {
-        sqlx::raw_sql(include_str!("../migrations/003_journal.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 4 {
-        sqlx::raw_sql(include_str!("../migrations/004_expenses.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 5 {
-        sqlx::raw_sql(include_str!("../migrations/005_inventory.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 6 {
-        sqlx::raw_sql(include_str!("../migrations/006_contacts.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 7 {
-        sqlx::raw_sql(include_str!("../migrations/007_purchases.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 8 {
-        sqlx::raw_sql(include_str!("../migrations/008_sales.sql"))
-            .execute(&mut *tx)
-            .await?;
-    }
-    if version < 9 {
-        sqlx::raw_sql(include_str!("../migrations/009_payments.sql"))
-            .execute(&mut *tx)
-            .await?;
+        if actual != expected as i64 {
+            return Err(sqlx::Error::Protocol(format!(
+                "Migration {expected} set schema version {actual}"
+            )));
+        }
     }
     tx.commit().await?;
     Ok(pool)
@@ -84,6 +65,54 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn upgrades_preserve_postings_and_balances() {
+        tauri::async_runtime::block_on(async {
+            for version in 3..MIGRATIONS.len() {
+                let path = std::env::temp_dir()
+                    .join(format!("hisabiya-upgrade-{}-{version}", std::process::id()));
+                std::fs::create_dir(&path).unwrap();
+                let mut db = sqlx::SqliteConnection::connect_with(
+                    &SqliteConnectOptions::new()
+                        .filename(path.join("hisabiya.sqlite3"))
+                        .create_if_missing(true)
+                        .foreign_keys(true),
+                )
+                .await
+                .unwrap();
+                for script in &MIGRATIONS[..version] {
+                    sqlx::raw_sql(*script).execute(&mut db).await.unwrap();
+                }
+                sqlx::query("INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
+                    SELECT d.business_id,'2026-01-01','Capital',d.id,c.id,12345
+                    FROM accounts d JOIN accounts c USING(business_id)
+                    WHERE d.code='1000' AND c.code='3000'")
+                    .execute(&mut db).await.unwrap();
+                db.close().await.unwrap();
+
+                let pool = open(&path).await.unwrap();
+                let lines: Vec<(String,i64)> = sqlx::query_as(
+                    "SELECT code,movement FROM journal_lines JOIN accounts ON accounts.id=account_id ORDER BY code"
+                ).fetch_all(&pool).await.unwrap();
+                assert_eq!(lines, vec![("1000".into(), 12345), ("3000".into(), -12345)]);
+                assert!(
+                    sqlx::query("PRAGMA foreign_key_check")
+                        .fetch_optional(&pool)
+                        .await
+                        .unwrap()
+                        .is_none()
+                );
+                let current: i64 = sqlx::query_scalar("PRAGMA user_version")
+                    .fetch_one(&pool)
+                    .await
+                    .unwrap();
+                assert_eq!(current, SCHEMA_VERSION);
+                pool.close().await;
+                std::fs::remove_dir_all(path).unwrap();
+            }
+        });
+    }
 
     #[test]
     fn startup_preserves_records_and_rejects_newer_databases() {
