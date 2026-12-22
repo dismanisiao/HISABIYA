@@ -136,14 +136,6 @@ export default function Purchases({ navigate, newBill, pay }: Props) {
   );
   return (
     <div className="content-page ledger purchases">
-      <nav>
-        <button disabled={busy} onClick={() => navigate("Transactions")}>
-          ← Transactions
-        </button>
-        <button disabled={busy} onClick={() => navigate("Home")}>
-          Workspace
-        </button>
-      </nav>
       <header>
         <div>
           <h1>Purchases</h1>

@@ -11,13 +11,7 @@ const labels = {
   manual: "Manual entry",
 };
 
-export default function Ledger({
-  navigate,
-}: {
-  navigate: (
-    page: "Accounts" | "Home" | "Reports" | "Purchases" | "Sales" | "Payments",
-  ) => void;
-}) {
+export default function Ledger() {
   const [data, setData] = useState<Snapshot>();
   const [editing, setEditing] = useState<Editor | null>(null);
   const [busy, setBusy] = useState(false);
@@ -94,17 +88,6 @@ export default function Ledger({
 
   return (
     <div className="content-page ledger">
-      <nav>
-        <button disabled={busy} onClick={() => navigate("Home")}>
-          ← Workspace
-        </button>
-        <button disabled={busy} onClick={() => navigate("Reports")}>
-          Trial balance
-        </button>
-        <button disabled={busy} onClick={() => navigate("Accounts")}>
-          Accounts →
-        </button>
-      </nav>
       <header>
         <div>
           <h1>Transactions</h1>
@@ -112,9 +95,6 @@ export default function Ledger({
         </div>
         {data && !editing && (
           <div className="buttons">
-            <button onClick={() => navigate("Sales")}>Sales</button>
-            <button onClick={() => navigate("Purchases")}>Purchases</button>
-            <button onClick={() => navigate("Payments")}>Payments</button>
             {actions.map((editor) => (
               <button
                 key={editor}

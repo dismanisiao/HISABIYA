@@ -1,131 +1,168 @@
 /* Local styles keep the home workspace unchanged. */
 .ledger {
-  padding-top: 24px;
+  padding-top: var(--space-6);
 }
+
 .ledger :is(nav, header, .tools, .buttons) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
+
 .ledger header,
 .ledger .tools {
-  margin: 22px 0 16px;
+  margin: var(--space-6) 0 var(--space-4);
 }
+
 .ledger h1,
 .ledger h2 {
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-2);
 }
+
 .ledger h2 {
-  font-size: 19px;
+  font-size: var(--text-lg);
 }
+
 .ledger span,
 .ledger small {
-  color: #526859;
-  font-size: 13px;
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--text-sm);
 }
+
 .ledger :is(input, button, select) {
   min-width: 0;
-  padding: 10px 13px;
-  border-radius: 8px;
-  border: 1px solid #ccdcd1;
-  color: var(--text);
-  background: white;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--color-border));
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-elevated));
 }
+
 .ledger nav button {
   border: 0;
-  padding: 5px 0;
-  color: var(--green-dark);
+  padding: var(--space-1) 0;
+  color: rgb(var(--color-text-secondary));
 }
-.ledger button:hover {
-  background: var(--green-hover);
+
+.ledger button:hover:not(:disabled) {
+  background-color: rgb(var(--color-bg-tertiary));
 }
-.ledger .primary {
-  background: var(--green-primary);
-  color: white;
+
+.ledger .btn--primary {
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-text-inverse));
   border-color: transparent;
 }
-.ledger .primary:hover {
-  background: var(--green-dark);
+
+.ledger .btn--primary:hover:not(:disabled) {
+  background-color: rgb(var(--color-primary-hover));
 }
+
 .ledger button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
 }
+
 .ledger form,
 .ledger .empty {
-  padding: 20px;
-  border: 1px solid var(--border);
-  background: var(--green-pale);
-  border-radius: 12px;
+  padding: var(--space-5);
+  border: 1px solid rgb(var(--color-border));
+  background-color: rgb(var(--color-bg-elevated));
+  border-radius: var(--radius-lg);
 }
+
 .ledger form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--space-4);
 }
+
 .ledger label {
   display: grid;
-  gap: 6px;
-  font-size: 14px;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: rgb(var(--color-text-secondary));
   min-width: 0;
 }
+
 .ledger .wide {
   grid-column: 1/-1;
 }
+
 .ledger .buttons {
   justify-content: flex-end;
 }
+
 .ledger [role="alert"] {
-  color: #a42c19;
+  color: rgb(var(--color-danger));
 }
+
 .ledger [role="status"] {
-  color: var(--green-primary);
+  color: rgb(var(--color-success));
 }
+
 .ledger .tools input {
   width: min(100%, 340px);
 }
+
 /* Preserve alignment of currency and dates on smaller windows. */
 .ledger .scroll {
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
 }
+
 .ledger table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 14px;
+  font-size: var(--text-sm);
   text-align: left;
 }
+
 .ledger th,
 .ledger td {
-  padding: 14px 12px;
+  padding: var(--space-3) var(--space-4);
   overflow-wrap: anywhere;
   min-width: 86px;
 }
+
 .ledger th {
-  background: var(--green-pale);
-  color: var(--green-dark);
-  font-size: 13px;
+  background-color: rgb(var(--color-bg-secondary));
+  color: rgb(var(--color-text-muted));
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
+
 .ledger td {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgb(var(--color-border));
 }
+
 .ledger td:first-child {
   white-space: nowrap;
 }
+
 .ledger :is(td, th):last-child {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+.ledger tr:hover td {
+  background-color: rgb(var(--color-bg-tertiary));
+}
+
 @media (max-width: 540px) {
   .ledger form {
     grid-template-columns: 1fr;
   }
 }
+
 .ledger .expense-ref {
   display: block;
-  margin-top: 4px;
-  color: var(--green-primary);
+  margin-top: var(--space-1);
+  color: rgb(var(--color-success));
 }

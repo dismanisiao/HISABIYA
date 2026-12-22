@@ -1,211 +1,205 @@
-/* Size the accounting views against the space left by the collapsible sidebar. */
 .ledger.book {
   container: accounting / inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   padding-top: 0;
 }
-/* A shared tab strip keeps statement navigation visible while the register scrolls. */
-.book .book-tabs {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  justify-content: flex-start;
-  gap: 0;
-  background: var(--surface-soft);
-  border-bottom: 1px solid var(--border);
-}
-.book .book-tabs button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  border: 0;
-  border-radius: 0;
-  border-right: 1px solid var(--border);
-  padding: 13px 16px;
-}
-.book-tabs svg {
-  width: 16px;
-  height: 16px;
-}
-.book .book-tabs [aria-current] {
-  background: white;
-  box-shadow: inset 0 -3px var(--green-primary);
-  font-weight: 650;
-}
+
 .book-content {
-  margin-inline: clamp(12px, 2.5cqi, 44px);
-  padding: 0 0 44px;
+  margin-inline: clamp(var(--space-3), 2.5cqi, var(--space-10));
+  padding: 0 0 var(--space-10);
 }
+
 .book header {
-  margin: 24px 0 16px;
+  margin: var(--space-6) 0 var(--space-4);
 }
+
 .book h1 {
-  font-size: 25px;
+  font-size: var(--text-2xl);
   letter-spacing: -0.6px;
   margin: 0;
+  color: rgb(var(--color-text-primary));
 }
+
 .book .buttons button,
 .book .book-options :is(button, input) {
-  padding: 8px 11px;
-  font-size: 13px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
 }
+
 .book .book-options {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: 12px;
-  padding: 12px 14px;
-  margin: 14px 0;
-  border-radius: 9px;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-3) 0;
+  border-radius: var(--radius-md);
+  background-color: rgb(var(--color-bg-secondary));
+  border: 1px solid rgb(var(--color-border));
 }
+
 .book .book-options label {
-  font-size: 12px;
-  color: #526859;
+  font-size: var(--text-xs);
+  color: rgb(var(--color-text-secondary));
   flex: 1 1 130px;
   max-width: 205px;
 }
+
 .book .book-options .account-search {
   max-width: none;
   flex: 1 1 170px;
 }
+
 .book .book-options button {
-  color: var(--green-dark);
-  font-weight: 600;
+  color: rgb(var(--color-primary));
+  font-weight: var(--font-weight-semibold);
 }
+
 .book-caption {
   display: flex;
-  gap: 6px;
+  gap: var(--space-2);
   justify-content: space-between;
   flex-wrap: wrap;
-  margin: 18px 0 10px;
-  font-size: 13px;
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: rgb(var(--color-text-secondary));
 }
+
 .book-scroll {
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+  background-color: rgb(var(--color-bg-elevated));
 }
+
 .book .book-table {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
+
 .book-table :is(th, td):not(:first-child) {
   text-align: right;
   width: 19%;
   white-space: nowrap;
 }
+
 .book .book-table :is(td, th) {
-  padding: 8px 14px;
+  padding: var(--space-2) var(--space-4);
 }
+
 .book .book-table :is(td, th):first-child {
   text-align: left;
   white-space: normal;
 }
+
 .book .book-table thead th {
-  background: white;
-  color: #526859;
-  font-size: 12px;
-  padding-block: 12px;
+  background-color: rgb(var(--color-bg-elevated));
+  color: rgb(var(--color-text-secondary));
+  font-size: var(--text-xs);
+  padding-block: var(--space-3);
 }
+
 .book .book-group :is(th, td) {
-  background: #edf5ef;
-  border-block: 1px solid var(--border);
-  color: var(--green-dark);
-  font-weight: 650;
+  background-color: rgb(var(--color-bg-tertiary));
+  border-block: 1px solid rgb(var(--color-border));
+  color: rgb(var(--color-text-primary));
+  font-weight: var(--font-weight-semibold);
 }
+
 .book .book-table button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   background: transparent;
   border: 0;
-  padding: 1px 0;
+  padding: var(--space-1) 0;
   color: inherit;
   text-align: left;
   overflow-wrap: anywhere;
 }
+
 .book .book-table button.account-link {
-  padding-left: 22px;
-  color: #285e49;
+  padding-left: var(--space-4);
+  color: rgb(var(--color-primary-text));
 }
+
 .book .account-link span {
-  font-size: 12px;
+  font-size: var(--text-xs);
   min-width: 40px;
 }
+
 .book .book-table tr:is(:hover, .focused) td {
-  background: var(--green-pale);
+  background-color: rgb(var(--color-bg-tertiary));
 }
+
 .book .book-table button:hover {
   text-decoration: underline;
 }
+
 .book .book-table .negative {
-  color: #a32e25;
+  color: rgb(var(--color-danger));
 }
+
 .book .book-table .earnings {
-  padding-left: 36px;
+  padding-left: var(--space-4);
   font-style: italic;
 }
+
 .book .book-table tfoot th,
 .book .book-table tfoot td {
-  border-top: 3px double #769c84;
-  font-weight: 700;
-  font-size: 14px;
-  padding-block: 14px;
-  background: var(--green-pale);
+  border-top: 3px double rgb(var(--color-border-hover));
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-base);
+  padding-block: var(--space-4);
+  background-color: rgb(var(--color-bg-secondary));
 }
+
 .book .posting-detail {
-  background: #f7faf8;
+  background-color: rgb(var(--color-bg-secondary));
 }
+
 .posting-detail div {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 15px;
-  padding: 6px 0;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-1) 0;
 }
+
 .posting-detail div + div {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgb(var(--color-border));
 }
+
 .posting-detail div + div span:nth-child(2) {
   flex: 1 1 130px;
 }
+
 /* Match the sidebar row height when the workspace has room. */
 @container accounting (min-width: 1100px) {
   .book .book-table,
   .book .book-table button,
   .book .book-options :is(input, button) {
-    font-size: 14px;
+    font-size: var(--text-base);
   }
   .book .book-table :is(td, th) {
-    padding: 10px 16px;
+    padding: var(--space-3) var(--space-5);
   }
 }
+
 @container accounting (max-width: 870px) {
-  .book .book-tabs button {
-    font-size: 12px;
-    padding: 12px 9px;
-    gap: 5px;
-  }
   .book .book-table :is(td, th) {
-    padding: 8px;
+    padding: var(--space-2);
   }
 }
+
 @container accounting (max-width: 650px) {
-  .book .book-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .book .book-tabs button {
-    white-space: normal;
-    text-align: left;
-  }
   .book .book-table button.account-link {
-    padding-left: 4px;
+    padding-left: var(--space-1);
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--space-1);
   }
   .book .book-options .account-search {
     flex-basis: 100%;
@@ -216,4 +210,91 @@
   .book .book-table {
     min-width: 350px;
   }
+}
+
+.book .book-options .sme-compare {
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-2);
+}
+
+.book .sme-compare input {
+  width: auto;
+}
+
+.sme-report {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: rgb(var(--color-text-secondary));
+}
+
+.sme-report select {
+  max-width: 100%;
+  font-weight: var(--font-weight-semibold);
+}
+
+.sme-report summary {
+  cursor: pointer;
+}
+
+.sme-report td > small,
+.sme-report details > small {
+  display: block;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--text-xs);
+}
+
+.sme-report .book-table td:first-child {
+  min-width: 210px;
+}
+
+.sme-warning,
+.sme-notes details {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+}
+
+.sme-warning {
+  background-color: rgb(var(--color-warning-light));
+  color: rgb(var(--color-warning));
+}
+
+.sme-notes summary,
+.sme-warning summary {
+  font-weight: var(--font-weight-semibold);
+}
+
+.draft-inputs {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  background-color: rgb(var(--color-primary-light));
+  color: rgb(var(--color-primary-text));
+  border-radius: var(--radius-md);
+}
+
+.draft-inputs summary {
+  font-weight: var(--font-weight-semibold);
+}
+
+.draft-inputs fieldset {
+  border: 1px solid rgb(var(--color-border));
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+}
+
+.draft-inputs label {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.book .draft-inputs input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
 }

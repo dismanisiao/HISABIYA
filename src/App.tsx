@@ -9,8 +9,9 @@ import Inventory, { StockValue } from "./inventory/Inventory";
 import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
+import About from "./about/About";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import "./App.css";
 
 const commands = [
@@ -45,6 +46,40 @@ function App() {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
   const [businessName, setBusinessName] = useState("Kathmandu Mini Mart");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
+    try {
+      const saved = localStorage.getItem("hisabiya-theme");
+      return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+    } catch {
+      return "system";
+    }
+  });
+
+  // Apply theme to <html> data-theme attribute and persist to localStorage.
+  useEffect(() => {
+    const html = document.documentElement;
+    let resolved: "light" | "dark";
+
+    if (theme === "system") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    } else {
+      resolved = theme;
+    }
+
+    if (resolved === "dark") {
+      html.setAttribute("data-theme", "dark");
+    } else {
+      html.setAttribute("data-theme", "light");
+    }
+
+    try {
+      localStorage.setItem("hisabiya-theme", theme);
+    } catch {
+      // localStorage may be disabled in some environments.
+    }
+  }, [theme]);
 
   const matches = useMemo(() => {
     const query = prompt.trim().toLowerCase();
@@ -62,6 +97,49 @@ function App() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 6);
   }, [prompt]);
+
+  // Keyboard shortcuts: Ctrl+K / ⌘K opens command search, Esc closes dialogs/dropdowns.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const isMac = navigator.platform.includes("Mac");
+      const ctrlOrCmd = isMac ? event.metaKey : event.ctrlKey;
+
+      if (ctrlOrCmd && event.key === "k") {
+        event.preventDefault();
+        setSuggestionsOpen(true);
+      }
+
+      if (event.key === "Escape") {
+        if (discard.current?.open) {
+          discard.current.close();
+        }
+        if (suggestionsOpen) {
+          setSuggestionsOpen(false);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [suggestionsOpen]);
+
+  // Dialog focus management: return focus to sidebar active button when closed.
+  useEffect(() => {
+    const dialog = discard.current;
+    if (!dialog) return;
+
+    function onClose() {
+      const active = document.activeElement;
+      if (dialog?.contains(active)) {
+        const sidebarButton = document.querySelector<HTMLButtonElement>(
+          ".workspace-sidebar button[aria-current='page']"
+        );
+        sidebarButton?.focus();
+      }
+    }
+
+    dialog.addEventListener("close", onClose);
+    return () => dialog.removeEventListener("close", onClose);
+  }, []);
 
   // Protect data-entry forms when switching modules from either navigation area.
   function navigate(next: Page) {
@@ -132,7 +210,7 @@ function App() {
         </header>
 
         <section className="composer-section">
-          <div className="composer-label">✧ Ask Hisabiya</div>
+          <div className="composer-label">Find an action</div>
           <div className="chat-composer">
             <textarea
               value={prompt}
@@ -153,12 +231,12 @@ function App() {
                   }
                 }
               }}
-              placeholder="Ask anything about your business..."
+              placeholder="Search actions, e.g. create sales invoice..."
               rows={2}
             />
 
             <div className="composer-footer">
-              <span>Your AI accounting workspace</span>
+              <span>Search for a task and choose a suggested action</span>
               <button className="send-btn" onClick={submitPrompt} aria-label="Submit command">
                 ↑
               </button>
@@ -180,9 +258,22 @@ function App() {
             )}
           </div>
           {promptResult && <div className="demo-notice">{promptResult}</div>}
-          <div className="prompt-chips">
-            {["Record a sale", "Check inventory", "Monthly profit"].map((item) => (
-              <button key={item} onClick={() => { if (item === "Record a sale") { navigate("Sales"); setSalesView("new"); } else setPrompt(item); }}>{item}</button>
+          <div className="prompt-chips" aria-label="Quick actions">
+            {[
+              { label: "New sale", title: "Create sales invoice" },
+              { label: "Inventory", title: "Check inventory stock" },
+              { label: "Income statement", title: "Show income statement" },
+            ].map(({ label, title }) => (
+              <button
+                className="prompt-chip"
+                key={title}
+                onClick={() => {
+                  const command = commands.find((item) => item.title === title);
+                  if (command) executeCommand(command);
+                }}
+              >
+                {label}
+              </button>
             ))}
           </div>
         </section>
@@ -254,35 +345,42 @@ function App() {
     if (page === "Payments") return <Payments initial={paymentTarget} />;
     if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
     if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;
-    if (page === "Contacts") return <Contacts back={() => navigate("Home")} />;
-    if (page === "Inventory") return <Inventory add={addingProduct} navigate={navigate} />;
-    if (isBookPage(page)) return <Accounting page={page} navigate={navigate} />;
-    if (page === "Transactions") return <Ledger navigate={navigate} />;
+    if (page === "Contacts") return <Contacts />;
+    if (page === "Inventory") return <Inventory add={addingProduct} />;
+    if (isBookPage(page)) return <Accounting page={page} />;
+    if (page === "Transactions") return <Ledger />;
+    if (page === "About") return <About back={() => navigate("Home")} />;
 
     return (
       <div className="content-page">
         <button className="back-btn" onClick={() => navigate("Home")}>
           ← Back to workspace
         </button>
-        <h1>{page === "NFRS" ? "NFRS Statements" : page}</h1>
-        <p className="page-description">A clean workspace for your {page.toLowerCase()} data.</p>
+        <h1>{page}</h1>
+        <p className="page-description">{page === "NFRS" ? "Financial reporting for Nepalese businesses." : "Manage your local workspace preferences."}</p>
 
-        {page !== "Settings" && (
+        {page === "NFRS" && (
           <section className="page-empty">
-            <strong>No {page.toLowerCase()} yet</strong>
-            <p>This area is ready for the interface. Data entry will be added later.</p>
+            <strong>NFRS reporting is not available in this build yet</strong>
+            <p>The reporting work is in progress; the existing accounting screens remain available under Reports.</p>
           </section>
         )}
 
         {page === "Settings" && (
           <div className="settings-form">
-            <label>Business name</label>
-            <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
-            <label>Currency</label>
-            <input value="NPR — Nepalese Rupee" readOnly />
-            <label>Application</label>
-            <input value="HISABIYA Workspace" readOnly />
-            <p>These settings are temporary and reset when the app reloads.</p>
+            <label htmlFor="business-name">Business name</label>
+            <input id="business-name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
+            <label htmlFor="currency">Currency</label>
+            <input id="currency" value="NPR — Nepalese Rupee" readOnly />
+            <label htmlFor="application">Application</label>
+            <input id="application" value="HISABIYA Workspace" readOnly />
+            <label htmlFor="theme">Theme</label>
+            <select id="theme" value={theme} onChange={(e) => setTheme(e.target.value as "light" | "dark" | "system")}>
+              <option value="system">System default</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+            <p>Theme preference is saved on this device. Business profile settings are not saved yet.</p>
           </div>
         )}
       </div>
@@ -290,23 +388,28 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
-      <Sidebar page={page} navigate={navigate} />
-      <main ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
-        {renderPage()}
-      </main>
-      <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
-        <h2 id="discard-title">Leave {page}?</h2>
-        <p>Unsaved changes in this form will be lost.</p>
-        <div>
-          <button autoFocus onClick={() => discard.current?.close()}>Keep editing</button>
-          <button onClick={() => {
-            discard.current?.close();
-            switchPage(destination);
-          }}>Discard and leave</button>
-        </div>
-      </dialog>
-    </div>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
+      <div className="app-shell">
+        <Sidebar page={page} navigate={navigate} />
+        <main id="main" ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
+          {renderPage()}
+        </main>
+        <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
+          <h2 id="discard-title">Leave {page}?</h2>
+          <p>Unsaved changes in this form will be lost.</p>
+          <div>
+            <button autoFocus onClick={() => discard.current?.close()}>Keep editing</button>
+            <button onClick={() => {
+              discard.current?.close();
+              switchPage(destination);
+            }}>Discard and leave</button>
+          </div>
+        </dialog>
+      </div>
+    </>
   );
 }
 
