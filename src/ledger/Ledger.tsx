@@ -11,6 +11,10 @@ const labels = {
   manual: "Manual entry",
 };
 
+function localToday() {
+  return new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+}
+
 export default function Ledger() {
   const [data, setData] = useState<Snapshot>();
   const [editing, setEditing] = useState<Editor | null>(null);
@@ -81,7 +85,25 @@ export default function Ledger() {
     }
   }
 
-  const matches = (row: (number | string | null)[]) =>
+  async function reverseEntry(id: number) {
+    if (!window.confirm(`Post a reversing transaction for journal entry #${id}? The original will remain unchanged.`)) return;
+    const date = window.prompt("Reversal date (YYYY-MM-DD)", localToday());
+    if (!date) return;
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      await invoke("reverse_manual_journal", { entryId: id, date });
+      setData(await invoke<Snapshot>("ledger"));
+      setMessage(`Journal entry #${id} reversed. The original was kept for the audit trail.`);
+    } catch (reason) {
+      setError(String(reason));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const matches = (row: (number | string | boolean | null)[]) =>
     row.join(" ").toLowerCase().includes(filter.trim().toLowerCase());
   // Filter once so the record count and displayed rows always agree.
   const rows = data?.entries.filter((row) =>
@@ -170,6 +192,7 @@ export default function Ledger() {
                       "Debit",
                       "Credit",
                       "Amount (NPR)",
+                      "Correction",
                     ].map((title) => (
                       <th key={title}>{title}</th>
                     ))}
@@ -177,7 +200,7 @@ export default function Ledger() {
                 </thead>
                 <tbody>
                   {rows.map(
-                    ([id, date, memo, debit, credit, amount, expense]) => (
+                    ([id, date, memo, debit, credit, amount, expense, reversalOf, manualJournal, reversed]) => (
                       <tr key={id}>
                         <td>{date}</td>
                         <td>
@@ -187,10 +210,17 @@ export default function Ledger() {
                               Expense #{expense}
                             </small>
                           )}
+                          {reversalOf !== null && <small className="expense-ref">Reversal of #{reversalOf}</small>}
                         </td>
                         <td>{debit}</td>
                         <td>{credit}</td>
                         <td>{money(amount)}</td>
+                        <td>
+                          {manualJournal && expense === null && reversalOf === null && !reversed && (
+                            <button type="button" disabled={busy} onClick={() => void reverseEntry(id)}>Reverse</button>
+                          )}
+                          {reversed && <small>Reversed</small>}
+                        </td>
                       </tr>
                     ),
                   )}

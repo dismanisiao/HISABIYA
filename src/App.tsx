@@ -408,6 +408,18 @@ function App() {
               <option value="dark">Dark</option>
             </select>
             <p>Theme preference is saved on this device. Business profile settings are not saved yet.</p>
+            <section className="settings-workspace" aria-labelledby="workspace-files-heading">
+              <h2 id="workspace-files-heading">Accounting file</h2>
+              <p>HISABIYA saves your books in a local workspace file. Changes are saved automatically.</p>
+              <div className="settings-workspace-current"><span>Current file</span><strong title={workspaceName}>{workspaceName}</strong></div>
+              <div className="settings-workspace-actions">
+                <button type="button" onClick={() => void chooseWorkspace("new")}>Create new file</button>
+                <button type="button" onClick={() => void chooseWorkspace("open")}>Open file…</button>
+                <button type="button" onClick={() => void chooseWorkspace("save")}>Save a copy as…</button>
+              </div>
+              {!isTauri() && <p>Open and create workspace files are available in the desktop app.</p>}
+              {workspaceError && <div className="workspace-file-error" role="alert">{workspaceError}<button aria-label="Dismiss message" onClick={() => setWorkspaceError("")}>×</button></div>}
+            </section>
           </div>
         )}
       </div>
@@ -422,15 +434,6 @@ function App() {
       <div className="app-shell">
         <Sidebar page={page} navigate={navigate} />
         <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}`} aria-label={page}>
-          <div className="workspace-filebar">
-            <div className="workspace-file-status"><strong title={workspaceName}>{workspaceName}</strong><span>Changes save automatically</span></div>
-            <div className="workspace-file-actions">
-              <button onClick={() => void chooseWorkspace("new")}>New file</button>
-              <button onClick={() => void chooseWorkspace("open")}>Open</button>
-              <button onClick={() => void chooseWorkspace("save")}>Save as…</button>
-            </div>
-          </div>
-          {workspaceError && <div className="workspace-file-error" role="alert">{workspaceError}<button aria-label="Dismiss message" onClick={() => setWorkspaceError("")}>×</button></div>}
           {renderPage()}
         </main>
         <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">

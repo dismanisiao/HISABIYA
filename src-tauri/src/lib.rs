@@ -36,7 +36,8 @@ pub fn run() {
             ledger::create_account,
             expenses::record_expense,
             ledger::post_entry,
-            ledger::post_split_entry
+            ledger::post_split_entry,
+            ledger::reverse_manual_journal
         ])
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {

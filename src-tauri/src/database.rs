@@ -5,7 +5,7 @@ use sqlx::{
 };
 use std::path::Path;
 
-const SCHEMA_VERSION: i64 = 12;
+const SCHEMA_VERSION: i64 = 13;
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     open_file(&directory.join("hisabiya.sqlite3")).await
@@ -98,6 +98,11 @@ pub(crate) async fn open_file(path: &Path) -> Result<SqlitePool, sqlx::Error> {
     }
     if version < 12 {
         sqlx::raw_sql(include_str!("../migrations/012_multi_split_journals.sql"))
+            .execute(&mut *tx)
+            .await?;
+    }
+    if version < 13 {
+        sqlx::raw_sql(include_str!("../migrations/013_journal_reversals.sql"))
             .execute(&mut *tx)
             .await?;
     }
@@ -343,7 +348,7 @@ mod tests {
     fn schema_twelve_upgrade_keeps_existing_two_sided_entries() {
         tauri::async_runtime::block_on(async {
             let path = std::env::temp_dir()
-                .join(format!("hisabiya-v11-upgrade-{}.db", std::process::id()));
+                .join(format!("hisabiya-v12-upgrade-{}.db", std::process::id()));
             let _ = std::fs::remove_file(&path);
             let raw = SqlitePoolOptions::new()
                 .connect_with(
@@ -365,6 +370,7 @@ mod tests {
                 include_str!("../migrations/009_payments.sql"),
                 include_str!("../migrations/010_reporting_formulas.sql"),
                 include_str!("../migrations/011_sme_reporting.sql"),
+                include_str!("../migrations/012_multi_split_journals.sql"),
             ] {
                 sqlx::raw_sql(migration).execute(&raw).await.unwrap();
             }

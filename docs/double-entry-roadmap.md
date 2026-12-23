@@ -11,7 +11,7 @@ The project already posts ordinary sales, purchases, payments and expenses as ba
 ## Stage 2 — Reviewable general ledger
 - Display each transaction as one transaction with its split lines available for inspection.
 - Add account activity/detail views and a trial-balance drill-down that ties back to those same lines.
-- Add reversal/correction entries instead of editing posted history.
+- Add reversal/correction entries instead of editing posted history. **Manual journal reversal is implemented:** it adds opposite account movements as a new linked transaction, preserves the original, and prevents duplicate reversals.
 
 ## Stage 3 — Accounts and periods
 - Improve account hierarchy, account types, opening balances, and period start/close controls.
