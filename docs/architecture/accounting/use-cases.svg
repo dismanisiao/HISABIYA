@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" font-family="DejaVu Sans"><rect width="1280" height="920" fill="#f7faf9"/>
+<text x="44" y="52" font-size="29" fill="#153d36" font-weight="700" text-anchor="start">HISABIYA   /   Use case diagram</text>
+<text x="44" y="85" font-size="18" fill="#35505c" font-weight="400" text-anchor="start">The actor represents a person using the desktop app. Each oval represents a task they can perform.</text>
+<rect x="330" y="124" width="895" height="648" rx="16" fill="white" stroke="#55877d" stroke-width="2"/>
+<text x="357" y="163" font-size="20" fill="#195a4a" font-weight="700" text-anchor="start">Hisabiya desktop</text>
+<path d="M220 463 L383 217" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="217" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="223" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">Manage customers and suppliers</text>
+<path d="M220 463 L383 299" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="299" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="305" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">Record purchases and sales</text>
+<path d="M220 463 L383 381" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="381" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="387" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">View inventory and stock history</text>
+<path d="M220 463 L383 463" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="463" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="469" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">Record receipts and payments</text>
+<path d="M220 463 L383 545" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="545" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="551" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">Create accounts</text>
+<path d="M220 463 L383 627" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="627" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="633" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">Post a balanced journal entry</text>
+<path d="M220 463 L383 709" stroke="#688a94" stroke-width="2" fill="none"/>
+<ellipse cx="780" cy="709" rx="397" ry="34" fill="#e8f4ef" stroke="#40826f" stroke-width="1.7"/>
+<text x="780" y="715" font-size="18" fill="#164c40" font-weight="500" text-anchor="middle">View the trial balance, income statement and balance sheet</text>
+<circle cx="143" cy="389" r="27" stroke="#174c43" fill="none" stroke-width="5"/>
+<path d="M143 416 V509 M66 463 H220 M143 509 L88 578 M143 509 L198 578" stroke="#174c43" stroke-width="5" fill="none"/>
+<text x="143" y="619" font-size="21" fill="#174c43" font-weight="700" text-anchor="middle">Business user</text>
+<text x="45" y="830" font-size="19" fill="#945215" font-weight="700" text-anchor="start">Backend only</text>
+<text x="45" y="865" font-size="19" fill="#35505c" font-weight="400" text-anchor="start">Alternate units, stock adjustments, sales returns and purchase returns still need desktop screens.</text></svg>

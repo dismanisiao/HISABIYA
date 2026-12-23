@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" font-family="DejaVu Sans"><rect width="1280" height="920" fill="#f7faf9"/>
+<text x="44" y="52" font-size="29" fill="#153d36" font-weight="700" text-anchor="start">HISABIYA   /   Accounting ER diagram</text>
+<text x="44" y="85" font-size="18" fill="#35505c" font-weight="400" text-anchor="start">Schema 15    •    Selected columns and relationships    •    Arrows point from foreign keys to their parent records.</text>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#427481"/></marker></defs>
+<path d="M476 220 H411 V190 H370" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M910 220 H850 V190 H806" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M910 190 H872 V523 H806" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M40 501 H20 V190 H40" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M476 553 H395 V190 H370" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M40 822 H20 V471 H40" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M370 852 H438 V523 H476" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M806 703 H884 V533 H910" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M910 593 H861 V190 H806" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M910 623 H861 V190 H806" stroke="#427481" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="126" width="330" height="170" fill="white" stroke="#abc3c8"/><rect x="40" y="126" width="330" height="48" fill="#165e84"/>
+<text x="52" y="157" font-size="20" fill="white" font-weight="700" text-anchor="start">businesses</text>
+<text x="50" y="195" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="100" y="195" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="289" y="195" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="225" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="100" y="225" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">name</text>
+<text x="289" y="225" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="50" y="255" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="100" y="255" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">currency</text>
+<text x="289" y="255" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="50" y="285" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="100" y="285" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">pan_vat_no</text>
+<text x="289" y="285" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<rect x="476" y="126" width="330" height="230" fill="white" stroke="#abc3c8"/><rect x="476" y="126" width="330" height="48" fill="#165e84"/>
+<text x="488" y="157" font-size="20" fill="white" font-weight="700" text-anchor="start">accounts</text>
+<text x="486" y="195" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="536" y="195" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="725" y="195" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="486" y="225" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="536" y="225" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="725" y="225" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="486" y="255" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="255" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">code</text>
+<text x="725" y="255" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="285" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="285" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">name</text>
+<text x="725" y="285" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="315" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="315" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">kind</text>
+<text x="725" y="315" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="345" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="345" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">is_active</text>
+<text x="725" y="345" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<rect x="910" y="126" width="330" height="170" fill="white" stroke="#abc3c8"/><rect x="910" y="126" width="330" height="48" fill="#165e84"/>
+<text x="922" y="157" font-size="20" fill="white" font-weight="700" text-anchor="start">journal_postings</text>
+<text x="920" y="195" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK/FK</text>
+<text x="970" y="195" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">entry_id</text>
+<text x="1159" y="195" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="225" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK/FK</text>
+<text x="970" y="225" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">account_id</text>
+<text x="1159" y="225" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="255" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="970" y="255" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="1159" y="255" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="285" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="970" y="285" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">movement</text>
+<text x="1159" y="285" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<rect x="40" y="407" width="330" height="140" fill="white" stroke="#abc3c8"/><rect x="40" y="407" width="330" height="48" fill="#165e84"/>
+<text x="52" y="438" font-size="20" fill="white" font-weight="700" text-anchor="start">owners</text>
+<text x="50" y="476" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="100" y="476" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="289" y="476" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="506" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="100" y="506" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="289" y="506" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="536" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="100" y="536" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">name</text>
+<text x="289" y="536" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<rect x="476" y="459" width="330" height="260" fill="white" stroke="#abc3c8"/><rect x="476" y="459" width="330" height="48" fill="#165e84"/>
+<text x="488" y="490" font-size="20" fill="white" font-weight="700" text-anchor="start">journal_headers</text>
+<text x="486" y="528" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="536" y="528" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="725" y="528" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="486" y="558" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="536" y="558" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="725" y="558" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="486" y="588" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="588" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">posted_on</text>
+<text x="725" y="588" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="618" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="618" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">memo</text>
+<text x="725" y="618" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="648" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="648" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">voucher</text>
+<text x="725" y="648" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="678" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="536" y="678" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">reference</text>
+<text x="725" y="678" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">TEXT</text>
+<text x="486" y="708" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="536" y="708" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">source_id</text>
+<text x="725" y="708" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<rect x="910" y="469" width="330" height="200" fill="white" stroke="#abc3c8"/><rect x="910" y="469" width="330" height="48" fill="#165e84"/>
+<text x="922" y="500" font-size="20" fill="white" font-weight="700" text-anchor="start">journal_entries</text>
+<text x="920" y="538" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="970" y="538" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="1159" y="538" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="568" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="970" y="568" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="1159" y="568" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="598" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="970" y="598" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">debit_id</text>
+<text x="1159" y="598" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="628" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="970" y="628" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">credit_id</text>
+<text x="1159" y="628" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="920" y="658" font-size="12" fill="#11735c" font-weight="700" text-anchor="start"></text>
+<text x="970" y="658" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">paisa</text>
+<text x="1159" y="658" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<rect x="40" y="698" width="330" height="170" fill="white" stroke="#abc3c8"/><rect x="40" y="698" width="330" height="48" fill="#165e84"/>
+<text x="52" y="729" font-size="20" fill="white" font-weight="700" text-anchor="start">capital_contributions</text>
+<text x="50" y="767" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">PK</text>
+<text x="100" y="767" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">id</text>
+<text x="289" y="767" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="797" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="100" y="797" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">business_id</text>
+<text x="289" y="797" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="827" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="100" y="827" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">owner_id</text>
+<text x="289" y="827" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="50" y="857" font-size="12" fill="#11735c" font-weight="700" text-anchor="start">FK</text>
+<text x="100" y="857" font-size="16" fill="#35505c" font-weight="400" text-anchor="start">journal_entry_id</text>
+<text x="289" y="857" font-size="13" fill="#35505c" font-weight="400" text-anchor="start">INTEGER</text>
+<text x="477" y="803" font-size="17" fill="#165e58" font-weight="700" text-anchor="start">One journal header groups the debit and credit lines.</text>
+<text x="477" y="836" font-size="17" fill="#35505c" font-weight="400" text-anchor="start">Movement is signed integer paisa. Debits are positive.</text>
+<text x="477" y="869" font-size="17" fill="#35505c" font-weight="400" text-anchor="start">Each posted journal must sum to zero.</text></svg>

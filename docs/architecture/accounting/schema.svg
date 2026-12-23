@@ -1,0 +1,1052 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1960" height="4020" font-family="DejaVu Sans">
+<rect width="1960" height="4020" fill="white"/>
+<text x="46" y="59" font-size="34" fill="#17334a" font-weight="700">HISABIYA   /   SQLite entity relationships</text>
+<text x="46" y="99" font-size="19" fill="#17334a" font-weight="400">Schema 15     •     29 tables     •     15 views      |      PK   Primary key       FK   Foreign key       G   Generated column       →   Referenced table (hover for columns)</text>
+<rect x="30" y="130" width="1900" height="526" rx="18" fill="#e4eff9"/>
+<text x="57" y="169" font-size="24" fill="#17334a" font-weight="700">Organization</text>
+<g id="businesses">
+<rect x="60" y="191" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="217" font-size="18" fill="white" font-weight="700">BUSINESSES</text>
+<rect x="60" y="230" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="251" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="251" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="251" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="261" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="282" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="282" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="269" y="282" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="292" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="313" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="313" font-size="14" fill="#17334a" font-weight="400">currency</text>
+<text x="269" y="313" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="323" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="344" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="344" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="269" y="344" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="354" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="375" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="375" font-size="14" fill="#17334a" font-weight="400">pan_vat_no</text>
+<text x="269" y="375" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="fiscal_years">
+<rect x="680" y="191" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="692" y="217" font-size="18" fill="white" font-weight="700">FISCAL_YEARS</text>
+<rect x="680" y="230" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="251" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="740" y="251" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="889" y="251" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="680" y="261" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="282" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="740" y="282" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="889" y="282" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="961" y="282" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="680" y="292" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="313" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="313" font-size="14" fill="#17334a" font-weight="400">label</text>
+<text x="889" y="313" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="323" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="344" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="344" font-size="14" fill="#17334a" font-weight="400">start_date</text>
+<text x="889" y="344" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="354" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="375" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="375" font-size="14" fill="#17334a" font-weight="400">end_date</text>
+<text x="889" y="375" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="385" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="406" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="406" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="889" y="406" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="416" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="437" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="437" font-size="14" fill="#17334a" font-weight="400">status</text>
+<text x="889" y="437" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="owners">
+<rect x="1300" y="191" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="1312" y="217" font-size="18" fill="white" font-weight="700">OWNERS</text>
+<rect x="1300" y="230" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="251" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1360" y="251" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="1509" y="251" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1300" y="261" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="282" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="282" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1509" y="282" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="1581" y="282" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="1300" y="292" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="313" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="313" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="1509" y="313" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="capital_contributions">
+<rect x="60" y="470" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="496" font-size="18" fill="white" font-weight="700">CAPITAL_CONTRIBUTIONS</text>
+<rect x="60" y="509" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="530" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="530" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="530" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="540" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="561" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="561" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="561" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_headers"><title>journal_headers.business_id, owners.business_id</title>
+<text x="341" y="561" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="60" y="571" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="592" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="592" font-size="14" fill="#17334a" font-weight="400">owner_id</text>
+<text x="269" y="592" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#owners"><title>owners.id</title>
+<text x="341" y="592" font-size="13" fill="#175e95" font-weight="400">→ owners</text>
+</a>
+<rect x="60" y="602" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="623" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="623" font-size="14" fill="#17334a" font-weight="400">journal_entry_id</text>
+<text x="269" y="623" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_headers"><title>journal_headers.id</title>
+<text x="341" y="623" font-size="13" fill="#175e95" font-weight="400">→ journal_headers</text>
+</a>
+</g>
+<g id="audit_events">
+<rect x="680" y="470" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="692" y="496" font-size="18" fill="white" font-weight="700">AUDIT_EVENTS</text>
+<rect x="680" y="509" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="530" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="740" y="530" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="889" y="530" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="680" y="540" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="561" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="561" font-size="14" fill="#17334a" font-weight="400">event</text>
+<text x="889" y="561" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="571" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="592" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="740" y="592" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="889" y="592" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="961" y="592" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="680" y="602" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="623" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="623" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="889" y="623" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="expenses">
+<rect x="1300" y="470" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="1312" y="496" font-size="18" fill="white" font-weight="700">EXPENSES</text>
+<rect x="1300" y="509" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="530" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1360" y="530" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="1509" y="530" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1300" y="540" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="561" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="561" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="1509" y="561" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="1581" y="561" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+</g>
+<rect x="30" y="676" width="1900" height="371" rx="18" fill="#e1f2e9"/>
+<text x="57" y="715" font-size="24" fill="#17334a" font-weight="700">Accounting</text>
+<g id="accounts">
+<rect x="60" y="737" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="763" font-size="18" fill="white" font-weight="700">ACCOUNTS</text>
+<rect x="60" y="776" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="797" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="797" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="797" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="807" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="828" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="828" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="828" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="341" y="828" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="60" y="838" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="859" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="859" font-size="14" fill="#17334a" font-weight="400">code</text>
+<text x="269" y="859" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="869" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="890" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="890" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="269" y="890" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="900" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="921" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="921" font-size="14" fill="#17334a" font-weight="400">kind</text>
+<text x="269" y="921" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="931" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="952" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="952" font-size="14" fill="#17334a" font-weight="400">parent_account_id</text>
+<text x="269" y="952" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.id</title>
+<text x="341" y="952" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="60" y="962" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="983" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="983" font-size="14" fill="#17334a" font-weight="400">is_active</text>
+<text x="269" y="983" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="journal_headers">
+<rect x="525" y="737" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="537" y="763" font-size="18" fill="white" font-weight="700">JOURNAL_HEADERS</text>
+<rect x="525" y="776" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="797" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="585" y="797" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="734" y="797" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="525" y="807" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="828" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="585" y="828" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="734" y="828" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id, journal_entries.business_id</title>
+<text x="806" y="828" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="525" y="838" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="859" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="859" font-size="14" fill="#17334a" font-weight="400">posted_on</text>
+<text x="734" y="859" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="869" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="890" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="890" font-size="14" fill="#17334a" font-weight="400">memo</text>
+<text x="734" y="890" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="900" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="921" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="921" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="734" y="921" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="931" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="952" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="585" y="952" font-size="14" fill="#17334a" font-weight="400">source_id</text>
+<text x="734" y="952" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="806" y="952" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="525" y="962" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="983" font-size="12" fill="#226958" font-weight="700">G</text>
+<text x="585" y="983" font-size="14" fill="#17334a" font-weight="400">voucher</text>
+<text x="734" y="983" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="993" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="1014" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="1014" font-size="14" fill="#17334a" font-weight="400">reference</text>
+<text x="734" y="1014" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="journal_postings">
+<rect x="990" y="737" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="1002" y="763" font-size="18" fill="white" font-weight="700">JOURNAL_POSTINGS</text>
+<rect x="990" y="776" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="797" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="797" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1199" y="797" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.business_id, journal_headers.business_id</title>
+<text x="1271" y="797" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="990" y="807" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="828" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1050" y="828" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="1199" y="828" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_headers"><title>journal_headers.id</title>
+<text x="1271" y="828" font-size="13" fill="#175e95" font-weight="400">→ journal_headers</text>
+</a>
+<rect x="990" y="838" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="859" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1050" y="859" font-size="14" fill="#17334a" font-weight="400">account_id</text>
+<text x="1199" y="859" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.id</title>
+<text x="1271" y="859" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="990" y="869" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="890" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="890" font-size="14" fill="#17334a" font-weight="400">movement</text>
+<text x="1199" y="890" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="journal_entries">
+<rect x="1455" y="737" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="1467" y="763" font-size="18" fill="white" font-weight="700">JOURNAL_ENTRIES</text>
+<rect x="1455" y="776" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="797" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1515" y="797" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="1664" y="797" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1455" y="807" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="828" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1515" y="828" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1664" y="828" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.business_id</title>
+<text x="1736" y="828" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="1455" y="838" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="859" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="859" font-size="14" fill="#17334a" font-weight="400">posted_on</text>
+<text x="1664" y="859" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="1455" y="869" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="890" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="890" font-size="14" fill="#17334a" font-weight="400">memo</text>
+<text x="1664" y="890" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="1455" y="900" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="921" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1515" y="921" font-size="14" fill="#17334a" font-weight="400">debit_id</text>
+<text x="1664" y="921" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.id</title>
+<text x="1736" y="921" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="1455" y="931" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="952" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1515" y="952" font-size="14" fill="#17334a" font-weight="400">credit_id</text>
+<text x="1664" y="952" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.id</title>
+<text x="1736" y="952" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="1455" y="962" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="983" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="983" font-size="14" fill="#17334a" font-weight="400">paisa</text>
+<text x="1664" y="983" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1455" y="993" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="1014" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="1014" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="1664" y="1014" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<rect x="30" y="1067" width="1900" height="960" rx="18" fill="#fbf1d7"/>
+<text x="57" y="1106" font-size="24" fill="#17334a" font-weight="700">Inventory</text>
+<g id="products">
+<rect x="60" y="1128" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="1154" font-size="18" fill="white" font-weight="700">PRODUCTS</text>
+<rect x="60" y="1167" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1188" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="1188" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="1188" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="1198" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1219" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1219" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="1219" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="341" y="1219" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="60" y="1229" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1250" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1250" font-size="14" fill="#17334a" font-weight="400">sku</text>
+<text x="269" y="1250" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1260" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1281" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1281" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="269" y="1281" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1291" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1312" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1312" font-size="14" fill="#17334a" font-weight="400">category</text>
+<text x="269" y="1312" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1322" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1343" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1343" font-size="14" fill="#17334a" font-weight="400">unit</text>
+<text x="269" y="1343" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1353" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1374" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1374" font-size="14" fill="#17334a" font-weight="400">reorder_level</text>
+<text x="269" y="1374" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="units">
+<rect x="680" y="1128" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="692" y="1154" font-size="18" fill="white" font-weight="700">UNITS</text>
+<rect x="680" y="1167" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="1188" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="740" y="1188" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="889" y="1188" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="680" y="1198" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="1219" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="1219" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="889" y="1219" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="product_units">
+<rect x="1300" y="1128" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="1312" y="1154" font-size="18" fill="white" font-weight="700">PRODUCT_UNITS</text>
+<rect x="1300" y="1167" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="1188" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1360" y="1188" font-size="14" fill="#17334a" font-weight="400">product_id</text>
+<text x="1509" y="1188" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.id</title>
+<text x="1581" y="1188" font-size="13" fill="#175e95" font-weight="400">→ products</text>
+</a>
+<rect x="1300" y="1198" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="1219" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1360" y="1219" font-size="14" fill="#17334a" font-weight="400">unit_id</text>
+<text x="1509" y="1219" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#units"><title>units.id</title>
+<text x="1581" y="1219" font-size="13" fill="#175e95" font-weight="400">→ units</text>
+</a>
+<rect x="1300" y="1229" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="1250" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="1250" font-size="14" fill="#17334a" font-weight="400">numerator</text>
+<text x="1509" y="1250" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1300" y="1260" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="1281" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="1281" font-size="14" fill="#17334a" font-weight="400">denominator</text>
+<text x="1509" y="1281" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="warehouses">
+<rect x="60" y="1407" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="1433" font-size="18" fill="white" font-weight="700">WAREHOUSES</text>
+<rect x="60" y="1446" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1467" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="1467" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="1467" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="1477" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1498" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1498" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="1498" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="341" y="1498" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="60" y="1508" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1529" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1529" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="269" y="1529" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="inventory_movements">
+<rect x="990" y="1407" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="1002" y="1433" font-size="18" fill="white" font-weight="700">INVENTORY_MOVEMENTS</text>
+<rect x="990" y="1446" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1467" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1050" y="1467" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="1199" y="1467" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="990" y="1477" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1498" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1498" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1199" y="1498" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.business_id, products.business_id, warehouses.business_id</title>
+<text x="1271" y="1498" font-size="13" fill="#175e95" font-weight="400">→ 3 targets</text>
+</a>
+<rect x="990" y="1508" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1529" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1529" font-size="14" fill="#17334a" font-weight="400">product_id</text>
+<text x="1199" y="1529" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.id</title>
+<text x="1271" y="1529" font-size="13" fill="#175e95" font-weight="400">→ products</text>
+</a>
+<rect x="990" y="1539" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1560" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1560" font-size="14" fill="#17334a" font-weight="400">warehouse_id</text>
+<text x="1199" y="1560" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#warehouses"><title>warehouses.id</title>
+<text x="1271" y="1560" font-size="13" fill="#175e95" font-weight="400">→ warehouses</text>
+</a>
+<rect x="990" y="1570" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1591" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1591" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="1199" y="1591" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="1271" y="1591" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="990" y="1601" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1622" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="1622" font-size="14" fill="#17334a" font-weight="400">kind</text>
+<text x="1199" y="1622" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="1632" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1653" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="1653" font-size="14" fill="#17334a" font-weight="400">quantity</text>
+<text x="1199" y="1653" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="stock_changes">
+<rect x="60" y="1686" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="1712" font-size="18" fill="white" font-weight="700">STOCK_CHANGES</text>
+<rect x="60" y="1725" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1746" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="120" y="1746" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="1746" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_headers"><title>journal_headers.id</title>
+<text x="341" y="1746" font-size="13" fill="#175e95" font-weight="400">→ journal_headers</text>
+</a>
+<rect x="60" y="1756" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1777" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1777" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="1777" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_headers"><title>journal_headers.business_id, purchases.business_id, sales.business_id, warehouses.business_id</title>
+<text x="341" y="1777" font-size="13" fill="#175e95" font-weight="400">→ 4 targets</text>
+</a>
+<rect x="60" y="1787" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1808" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1808" font-size="14" fill="#17334a" font-weight="400">warehouse_id</text>
+<text x="269" y="1808" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#warehouses"><title>warehouses.id</title>
+<text x="341" y="1808" font-size="13" fill="#175e95" font-weight="400">→ warehouses</text>
+</a>
+<rect x="60" y="1818" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1839" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1839" font-size="14" fill="#17334a" font-weight="400">sale_id</text>
+<text x="269" y="1839" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#sales"><title>sales.id</title>
+<text x="341" y="1839" font-size="13" fill="#175e95" font-weight="400">→ sales</text>
+</a>
+<rect x="60" y="1849" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1870" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="1870" font-size="14" fill="#17334a" font-weight="400">purchase_id</text>
+<text x="269" y="1870" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#purchases"><title>purchases.id</title>
+<text x="341" y="1870" font-size="13" fill="#175e95" font-weight="400">→ purchases</text>
+</a>
+<rect x="60" y="1880" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1901" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1901" font-size="14" fill="#17334a" font-weight="400">reason</text>
+<text x="269" y="1901" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1911" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1932" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1932" font-size="14" fill="#17334a" font-weight="400">request_id</text>
+<text x="269" y="1932" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="1942" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="1963" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1963" font-size="14" fill="#17334a" font-weight="400">goods</text>
+<text x="269" y="1963" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="1973" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="1994" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="1994" font-size="14" fill="#17334a" font-weight="400">vat</text>
+<text x="269" y="1994" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="stock_change_items">
+<rect x="990" y="1686" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="1002" y="1712" font-size="18" fill="white" font-weight="700">STOCK_CHANGE_ITEMS</text>
+<rect x="990" y="1725" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1746" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1746" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1199" y="1746" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.business_id, stock_changes.business_id</title>
+<text x="1271" y="1746" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="990" y="1756" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1777" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1050" y="1777" font-size="14" fill="#17334a" font-weight="400">change_id</text>
+<text x="1199" y="1777" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#stock_changes"><title>stock_changes.id</title>
+<text x="1271" y="1777" font-size="13" fill="#175e95" font-weight="400">→ stock_changes</text>
+</a>
+<rect x="990" y="1787" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1808" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1050" y="1808" font-size="14" fill="#17334a" font-weight="400">product_id</text>
+<text x="1199" y="1808" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#product_units"><title>product_units.product_id, products.id</title>
+<text x="1271" y="1808" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="990" y="1818" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1839" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="1839" font-size="14" fill="#17334a" font-weight="400">unit_id</text>
+<text x="1199" y="1839" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#product_units"><title>product_units.unit_id</title>
+<text x="1271" y="1839" font-size="13" fill="#175e95" font-weight="400">→ product_units</text>
+</a>
+<rect x="990" y="1849" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1870" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="1870" font-size="14" fill="#17334a" font-weight="400">entered_quantity</text>
+<text x="1199" y="1870" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="990" y="1880" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="1901" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="1901" font-size="14" fill="#17334a" font-weight="400">quantity</text>
+<text x="1199" y="1901" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="990" y="1911" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="1932" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="1932" font-size="14" fill="#17334a" font-weight="400">value_paisa</text>
+<text x="1199" y="1932" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<rect x="30" y="2047" width="1900" height="495" rx="18" fill="#e3f2f4"/>
+<text x="57" y="2086" font-size="24" fill="#17334a" font-weight="700">Contacts and payments</text>
+<g id="contacts">
+<rect x="60" y="2108" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="2134" font-size="18" fill="white" font-weight="700">CONTACTS</text>
+<rect x="60" y="2147" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2168" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="2168" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="2168" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="2178" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2199" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="2199" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="2199" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id</title>
+<text x="341" y="2199" font-size="13" fill="#175e95" font-weight="400">→ businesses</text>
+</a>
+<rect x="60" y="2209" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2230" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2230" font-size="14" fill="#17334a" font-weight="400">name</text>
+<text x="269" y="2230" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2240" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2261" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2261" font-size="14" fill="#17334a" font-weight="400">phone</text>
+<text x="269" y="2261" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2271" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2292" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2292" font-size="14" fill="#17334a" font-weight="400">email</text>
+<text x="269" y="2292" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2302" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2323" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2323" font-size="14" fill="#17334a" font-weight="400">address</text>
+<text x="269" y="2323" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2333" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2354" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2354" font-size="14" fill="#17334a" font-weight="400">tax_number</text>
+<text x="269" y="2354" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2364" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2385" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2385" font-size="14" fill="#17334a" font-weight="400">customer</text>
+<text x="269" y="2385" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="2395" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2416" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2416" font-size="14" fill="#17334a" font-weight="400">supplier</text>
+<text x="269" y="2416" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="2426" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2447" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2447" font-size="14" fill="#17334a" font-weight="400">credit_paisa</text>
+<text x="269" y="2447" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="2457" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2478" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2478" font-size="14" fill="#17334a" font-weight="400">terms</text>
+<text x="269" y="2478" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2488" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2509" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2509" font-size="14" fill="#17334a" font-weight="400">created_at</text>
+<text x="269" y="2509" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="payments">
+<rect x="680" y="2108" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="692" y="2134" font-size="18" fill="white" font-weight="700">PAYMENTS</text>
+<rect x="680" y="2147" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="2168" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="740" y="2168" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="889" y="2168" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="680" y="2178" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="2199" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="740" y="2199" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="889" y="2199" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id, contacts.business_id, journal_entries.business_id</title>
+<text x="961" y="2199" font-size="13" fill="#175e95" font-weight="400">→ 3 targets</text>
+</a>
+<rect x="680" y="2209" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="2230" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="740" y="2230" font-size="14" fill="#17334a" font-weight="400">contact_id</text>
+<text x="889" y="2230" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#contacts"><title>contacts.id</title>
+<text x="961" y="2230" font-size="13" fill="#175e95" font-weight="400">→ contacts</text>
+</a>
+<rect x="680" y="2240" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="2261" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="2261" font-size="14" fill="#17334a" font-weight="400">direction</text>
+<text x="889" y="2261" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="2271" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="2292" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="2292" font-size="14" fill="#17334a" font-weight="400">method</text>
+<text x="889" y="2292" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="2302" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="2323" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="2323" font-size="14" fill="#17334a" font-weight="400">reference</text>
+<text x="889" y="2323" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="2333" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="2354" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="2354" font-size="14" fill="#17334a" font-weight="400">request_id</text>
+<text x="889" y="2354" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="680" y="2364" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="2385" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="740" y="2385" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="889" y="2385" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="961" y="2385" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+</g>
+<g id="payment_allocations">
+<rect x="1300" y="2108" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="1312" y="2134" font-size="18" fill="white" font-weight="700">PAYMENT_ALLOCATIONS</text>
+<rect x="1300" y="2147" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="2168" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="2168" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1509" y="2168" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#payments"><title>payments.business_id, purchases.business_id, sales.business_id</title>
+<text x="1581" y="2168" font-size="13" fill="#175e95" font-weight="400">→ 3 targets</text>
+</a>
+<rect x="1300" y="2178" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="2199" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="2199" font-size="14" fill="#17334a" font-weight="400">payment_id</text>
+<text x="1509" y="2199" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#payments"><title>payments.id</title>
+<text x="1581" y="2199" font-size="13" fill="#175e95" font-weight="400">→ payments</text>
+</a>
+<rect x="1300" y="2209" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="2230" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="2230" font-size="14" fill="#17334a" font-weight="400">sale_id</text>
+<text x="1509" y="2230" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#sales"><title>sales.id</title>
+<text x="1581" y="2230" font-size="13" fill="#175e95" font-weight="400">→ sales</text>
+</a>
+<rect x="1300" y="2240" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="2261" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="2261" font-size="14" fill="#17334a" font-weight="400">purchase_id</text>
+<text x="1509" y="2261" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#purchases"><title>purchases.id</title>
+<text x="1581" y="2261" font-size="13" fill="#175e95" font-weight="400">→ purchases</text>
+</a>
+<rect x="1300" y="2271" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="2292" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="2292" font-size="14" fill="#17334a" font-weight="400">paisa</text>
+<text x="1509" y="2292" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<rect x="30" y="2562" width="1900" height="557" rx="18" fill="#fae9e1"/>
+<text x="57" y="2601" font-size="24" fill="#17334a" font-weight="700">Sales and purchases</text>
+<g id="sales">
+<rect x="60" y="2623" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="2649" font-size="18" fill="white" font-weight="700">SALES</text>
+<rect x="60" y="2662" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2683" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="2683" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="269" y="2683" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="2693" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2714" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2714" font-size="14" fill="#17334a" font-weight="400">request_id</text>
+<text x="269" y="2714" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2724" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2745" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="2745" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="269" y="2745" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id, contacts.business_id, journal_entries.business_id, warehouses.business_id</title>
+<text x="341" y="2745" font-size="13" fill="#175e95" font-weight="400">→ 4 targets</text>
+</a>
+<rect x="60" y="2755" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2776" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="2776" font-size="14" fill="#17334a" font-weight="400">customer_id</text>
+<text x="269" y="2776" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#contacts"><title>contacts.id</title>
+<text x="341" y="2776" font-size="13" fill="#175e95" font-weight="400">→ contacts</text>
+</a>
+<rect x="60" y="2786" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2807" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2807" font-size="14" fill="#17334a" font-weight="400">customer_name</text>
+<text x="269" y="2807" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2817" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2838" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2838" font-size="14" fill="#17334a" font-weight="400">address</text>
+<text x="269" y="2838" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2848" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2869" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2869" font-size="14" fill="#17334a" font-weight="400">tax_number</text>
+<text x="269" y="2869" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2879" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2900" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="2900" font-size="14" fill="#17334a" font-weight="400">warehouse_id</text>
+<text x="269" y="2900" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#warehouses"><title>warehouses.id</title>
+<text x="341" y="2900" font-size="13" fill="#175e95" font-weight="400">→ warehouses</text>
+</a>
+<rect x="60" y="2910" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2931" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2931" font-size="14" fill="#17334a" font-weight="400">payment</text>
+<text x="269" y="2931" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2941" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="2962" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2962" font-size="14" fill="#17334a" font-weight="400">notes</text>
+<text x="269" y="2962" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="2972" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="2993" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="2993" font-size="14" fill="#17334a" font-weight="400">discount</text>
+<text x="269" y="2993" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="3003" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3024" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="3024" font-size="14" fill="#17334a" font-weight="400">revenue_entry</text>
+<text x="269" y="3024" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="341" y="3024" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="60" y="3034" width="445" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3055" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="3055" font-size="14" fill="#17334a" font-weight="400">vat_entry</text>
+<text x="269" y="3055" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="341" y="3055" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="60" y="3065" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3086" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="120" y="3086" font-size="14" fill="#17334a" font-weight="400">cost_entry</text>
+<text x="269" y="3086" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="341" y="3086" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+</g>
+<g id="sale_items">
+<rect x="525" y="2623" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="537" y="2649" font-size="18" fill="white" font-weight="700">SALE_ITEMS</text>
+<rect x="525" y="2662" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="2683" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="585" y="2683" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="734" y="2683" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.business_id, sales.business_id</title>
+<text x="806" y="2683" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="525" y="2693" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="2714" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="585" y="2714" font-size="14" fill="#17334a" font-weight="400">sale_id</text>
+<text x="734" y="2714" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#sales"><title>sales.id</title>
+<text x="806" y="2714" font-size="13" fill="#175e95" font-weight="400">→ sales</text>
+</a>
+<rect x="525" y="2724" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="2745" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="585" y="2745" font-size="14" fill="#17334a" font-weight="400">product_id</text>
+<text x="734" y="2745" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.id</title>
+<text x="806" y="2745" font-size="13" fill="#175e95" font-weight="400">→ products</text>
+</a>
+<rect x="525" y="2755" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="2776" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="2776" font-size="14" fill="#17334a" font-weight="400">product_name</text>
+<text x="734" y="2776" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="2786" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="2807" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="2807" font-size="14" fill="#17334a" font-weight="400">unit</text>
+<text x="734" y="2807" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="525" y="2817" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="2838" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="2838" font-size="14" fill="#17334a" font-weight="400">quantity</text>
+<text x="734" y="2838" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="525" y="2848" width="445" height="31" rx="0" fill="#fff"/>
+<text x="534" y="2869" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="2869" font-size="14" fill="#17334a" font-weight="400">price</text>
+<text x="734" y="2869" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="525" y="2879" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="534" y="2900" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="585" y="2900" font-size="14" fill="#17334a" font-weight="400">cost</text>
+<text x="734" y="2900" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<g id="purchases">
+<rect x="990" y="2623" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="1002" y="2649" font-size="18" fill="white" font-weight="700">PURCHASES</text>
+<rect x="990" y="2662" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="2683" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1050" y="2683" font-size="14" fill="#17334a" font-weight="400">id</text>
+<text x="1199" y="2683" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="990" y="2693" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="2714" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="2714" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1199" y="2714" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#businesses"><title>businesses.id, contacts.business_id, journal_entries.business_id, warehouses.business_id</title>
+<text x="1271" y="2714" font-size="13" fill="#175e95" font-weight="400">→ 4 targets</text>
+</a>
+<rect x="990" y="2724" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="2745" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="2745" font-size="14" fill="#17334a" font-weight="400">supplier_id</text>
+<text x="1199" y="2745" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#contacts"><title>contacts.id</title>
+<text x="1271" y="2745" font-size="13" fill="#175e95" font-weight="400">→ contacts</text>
+</a>
+<rect x="990" y="2755" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="2776" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="2776" font-size="14" fill="#17334a" font-weight="400">reference</text>
+<text x="1199" y="2776" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="2786" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="2807" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="2807" font-size="14" fill="#17334a" font-weight="400">payment</text>
+<text x="1199" y="2807" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="2817" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="2838" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="2838" font-size="14" fill="#17334a" font-weight="400">notes</text>
+<text x="1199" y="2838" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="2848" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="2869" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="2869" font-size="14" fill="#17334a" font-weight="400">entry_id</text>
+<text x="1199" y="2869" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="1271" y="2869" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="990" y="2879" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="2900" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="2900" font-size="14" fill="#17334a" font-weight="400">vat_entry</text>
+<text x="1199" y="2900" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#journal_entries"><title>journal_entries.id</title>
+<text x="1271" y="2900" font-size="13" fill="#175e95" font-weight="400">→ journal_entries</text>
+</a>
+<rect x="990" y="2910" width="445" height="31" rx="0" fill="#fff"/>
+<text x="999" y="2931" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1050" y="2931" font-size="14" fill="#17334a" font-weight="400">warehouse_id</text>
+<text x="1199" y="2931" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#warehouses"><title>warehouses.id</title>
+<text x="1271" y="2931" font-size="13" fill="#175e95" font-weight="400">→ warehouses</text>
+</a>
+</g>
+<g id="purchase_items">
+<rect x="1455" y="2623" width="445" height="39" rx="5" fill="#175e95"/>
+<text x="1467" y="2649" font-size="18" fill="white" font-weight="700">PURCHASE_ITEMS</text>
+<rect x="1455" y="2662" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="2683" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1515" y="2683" font-size="14" fill="#17334a" font-weight="400">business_id</text>
+<text x="1664" y="2683" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.business_id, purchases.business_id</title>
+<text x="1736" y="2683" font-size="13" fill="#175e95" font-weight="400">→ 2 targets</text>
+</a>
+<rect x="1455" y="2693" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="2714" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1515" y="2714" font-size="14" fill="#17334a" font-weight="400">purchase_id</text>
+<text x="1664" y="2714" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#purchases"><title>purchases.id</title>
+<text x="1736" y="2714" font-size="13" fill="#175e95" font-weight="400">→ purchases</text>
+</a>
+<rect x="1455" y="2724" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="2745" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1515" y="2745" font-size="14" fill="#17334a" font-weight="400">product_id</text>
+<text x="1664" y="2745" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#products"><title>products.id</title>
+<text x="1736" y="2745" font-size="13" fill="#175e95" font-weight="400">→ products</text>
+</a>
+<rect x="1455" y="2755" width="445" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1464" y="2776" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="2776" font-size="14" fill="#17334a" font-weight="400">quantity</text>
+<text x="1664" y="2776" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1455" y="2786" width="445" height="31" rx="0" fill="#fff"/>
+<text x="1464" y="2807" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1515" y="2807" font-size="14" fill="#17334a" font-weight="400">unit_paisa</text>
+<text x="1664" y="2807" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+</g>
+<rect x="30" y="3139" width="1900" height="526" rx="18" fill="#eee9fa"/>
+<text x="57" y="3178" font-size="24" fill="#17334a" font-weight="700">Reporting</text>
+<g id="report_templates">
+<rect x="60" y="3200" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="3226" font-size="18" fill="white" font-weight="700">REPORT_TEMPLATES</text>
+<rect x="60" y="3239" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3260" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="3260" font-size="14" fill="#17334a" font-weight="400">framework</text>
+<text x="269" y="3260" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3270" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3291" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="3291" font-size="14" fill="#17334a" font-weight="400">statement</text>
+<text x="269" y="3291" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3301" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3322" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3322" font-size="14" fill="#17334a" font-weight="400">position</text>
+<text x="269" y="3322" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="60" y="3332" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3353" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3353" font-size="14" fill="#17334a" font-weight="400">title</text>
+<text x="269" y="3353" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3363" width="600" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3384" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3384" font-size="14" fill="#17334a" font-weight="400">period_label</text>
+<text x="269" y="3384" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="report_columns">
+<rect x="680" y="3200" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="692" y="3226" font-size="18" fill="white" font-weight="700">REPORT_COLUMNS</text>
+<rect x="680" y="3239" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="3260" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="740" y="3260" font-size="14" fill="#17334a" font-weight="400">framework</text>
+<text x="889" y="3260" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<a xlink:href="#report_templates"><title>report_templates.framework</title>
+<text x="961" y="3260" font-size="13" fill="#175e95" font-weight="400">→ report_templates</text>
+</a>
+<rect x="680" y="3270" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="3291" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="740" y="3291" font-size="14" fill="#17334a" font-weight="400">statement</text>
+<text x="889" y="3291" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<a xlink:href="#report_templates"><title>report_templates.statement</title>
+<text x="961" y="3291" font-size="13" fill="#175e95" font-weight="400">→ report_templates</text>
+</a>
+<rect x="680" y="3301" width="600" height="31" rx="0" fill="#fff"/>
+<text x="689" y="3322" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="740" y="3322" font-size="14" fill="#17334a" font-weight="400">position</text>
+<text x="889" y="3322" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="680" y="3332" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="689" y="3353" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="740" y="3353" font-size="14" fill="#17334a" font-weight="400">label</text>
+<text x="889" y="3353" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="report_lines">
+<rect x="1300" y="3200" width="600" height="39" rx="5" fill="#175e95"/>
+<text x="1312" y="3226" font-size="18" fill="white" font-weight="700">REPORT_LINES</text>
+<rect x="1300" y="3239" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="3260" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1360" y="3260" font-size="14" fill="#17334a" font-weight="400">framework</text>
+<text x="1509" y="3260" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<a xlink:href="#report_templates"><title>report_templates.framework</title>
+<text x="1581" y="3260" font-size="13" fill="#175e95" font-weight="400">→ report_templates</text>
+</a>
+<rect x="1300" y="3270" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="3291" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="3291" font-size="14" fill="#17334a" font-weight="400">statement</text>
+<text x="1509" y="3291" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<a xlink:href="#report_templates"><title>report_templates.statement</title>
+<text x="1581" y="3291" font-size="13" fill="#175e95" font-weight="400">→ report_templates</text>
+</a>
+<rect x="1300" y="3301" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="3322" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="3322" font-size="14" fill="#17334a" font-weight="400">position</text>
+<text x="1509" y="3322" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<rect x="1300" y="3332" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="3353" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1360" y="3353" font-size="14" fill="#17334a" font-weight="400">line_code</text>
+<text x="1509" y="3353" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="1300" y="3363" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="3384" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="3384" font-size="14" fill="#17334a" font-weight="400">label</text>
+<text x="1509" y="3384" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="1300" y="3394" width="600" height="31" rx="0" fill="#f4f8fb"/>
+<text x="1309" y="3415" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1360" y="3415" font-size="14" fill="#17334a" font-weight="400">note_refs</text>
+<text x="1509" y="3415" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="1300" y="3425" width="600" height="31" rx="0" fill="#fff"/>
+<text x="1309" y="3446" font-size="12" fill="#226958" font-weight="700">FK</text>
+<text x="1360" y="3446" font-size="14" fill="#17334a" font-weight="400">formula_code</text>
+<text x="1509" y="3446" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<a xlink:href="#reporting_formulas"><title>reporting_formulas.code</title>
+<text x="1581" y="3446" font-size="13" fill="#175e95" font-weight="400">→ reporting_formulas</text>
+</a>
+</g>
+<g id="reporting_formulas">
+<rect x="60" y="3479" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="72" y="3505" font-size="18" fill="white" font-weight="700">REPORTING_FORMULAS</text>
+<rect x="60" y="3518" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3539" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="120" y="3539" font-size="14" fill="#17334a" font-weight="400">code</text>
+<text x="269" y="3539" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3549" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3570" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3570" font-size="14" fill="#17334a" font-weight="400">reference</text>
+<text x="269" y="3570" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3580" width="910" height="31" rx="0" fill="#fff"/>
+<text x="69" y="3601" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3601" font-size="14" fill="#17334a" font-weight="400">formula</text>
+<text x="269" y="3601" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="60" y="3611" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="69" y="3632" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="120" y="3632" font-size="14" fill="#17334a" font-weight="400">implementation</text>
+<text x="269" y="3632" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<g id="reporting_mappings">
+<rect x="990" y="3479" width="910" height="39" rx="5" fill="#175e95"/>
+<text x="1002" y="3505" font-size="18" fill="white" font-weight="700">REPORTING_MAPPINGS</text>
+<rect x="990" y="3518" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="3539" font-size="12" fill="#226958" font-weight="700">PK/FK</text>
+<text x="1050" y="3539" font-size="14" fill="#17334a" font-weight="400">account_id</text>
+<text x="1199" y="3539" font-size="12" fill="#547189" font-weight="400">INTEGER</text>
+<a xlink:href="#accounts"><title>accounts.id</title>
+<text x="1271" y="3539" font-size="13" fill="#175e95" font-weight="400">→ accounts</text>
+</a>
+<rect x="990" y="3549" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="3570" font-size="12" fill="#226958" font-weight="700">PK</text>
+<text x="1050" y="3570" font-size="14" fill="#17334a" font-weight="400">framework</text>
+<text x="1199" y="3570" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="3580" width="910" height="31" rx="0" fill="#fff"/>
+<text x="999" y="3601" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="3601" font-size="14" fill="#17334a" font-weight="400">statement</text>
+<text x="1199" y="3601" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+<rect x="990" y="3611" width="910" height="31" rx="0" fill="#f4f8fb"/>
+<text x="999" y="3632" font-size="12" fill="#226958" font-weight="700"></text>
+<text x="1050" y="3632" font-size="14" fill="#17334a" font-weight="400">line_code</text>
+<text x="1199" y="3632" font-size="12" fill="#547189" font-weight="400">TEXT</text>
+</g>
+<text x="50" y="3711" font-size="22" fill="#17334a" font-weight="700">Read-only views</text>
+<text x="50" y="3748" font-size="17" fill="#17334a" font-weight="400">capital_register</text>
+<text x="430" y="3748" font-size="17" fill="#17334a" font-weight="400">current_business</text>
+<text x="810" y="3748" font-size="17" fill="#17334a" font-weight="400">expense_choices</text>
+<text x="1190" y="3748" font-size="17" fill="#17334a" font-weight="400">journal_lines</text>
+<text x="1570" y="3748" font-size="17" fill="#17334a" font-weight="400">journal_register</text>
+<text x="50" y="3778" font-size="17" fill="#17334a" font-weight="400">payment_documents</text>
+<text x="430" y="3778" font-size="17" fill="#17334a" font-weight="400">purchase_balances</text>
+<text x="810" y="3778" font-size="17" fill="#17334a" font-weight="400">purchase_register</text>
+<text x="1190" y="3778" font-size="17" fill="#17334a" font-weight="400">reporting_daily</text>
+<text x="1570" y="3778" font-size="17" fill="#17334a" font-weight="400">sale_balances</text>
+<text x="50" y="3808" font-size="17" fill="#17334a" font-weight="400">sale_register</text>
+<text x="430" y="3808" font-size="17" fill="#17334a" font-weight="400">sme_starter_mappings</text>
+<text x="810" y="3808" font-size="17" fill="#17334a" font-weight="400">stock_change_register</text>
+<text x="1190" y="3808" font-size="17" fill="#17334a" font-weight="400">stock_movements</text>
+<text x="1570" y="3808" font-size="17" fill="#17334a" font-weight="400">trial_balance</text>
+<rect x="30" y="3860" width="1900" height="126" rx="16" fill="#fff1da"/>
+<text x="55" y="3894" font-size="21" fill="#17334a" font-weight="700">Planned extensions • outside the current schema</text>
+<text x="55" y="3929" font-size="18" fill="#17334a" font-weight="400">Accounting    journal drafts, reversals and line notes</text>
+<text x="55" y="3961" font-size="18" fill="#17334a" font-weight="400">Settlement    refunds above outstanding credit          Audit    actor and change history</text>
+</svg>
