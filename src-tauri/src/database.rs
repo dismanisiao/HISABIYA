@@ -22,6 +22,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/013_vouchers.sql"),
     include_str!("../migrations/014_organization.sql"),
     include_str!("../migrations/015_stock_changes.sql"),
+    include_str!("../migrations/016_restore_starter_mappings.sql"),
 ];
 const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
