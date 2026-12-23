@@ -1,6 +1,6 @@
 # Hisabiya entity relationship diagrams
 
-[Project map](../../project-overview.md) · [Data flows](dfd.md) · [Schema SVG](schema.svg) · [SQL migrations](../../../src-tauri/migrations/)
+[Project map](../../project-overview.md) · [Data flows](dfd/dfd.md) · [Schema SVG](schema.svg) · [SQL migrations](../../../src-tauri/migrations/)
 
 Schema 15 has 29 tables and 15 views. Each diagram expands one group of tables. Boxes without fields refer to tables expanded elsewhere. Relationship labels give the child columns in foreign key order.
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1150" viewBox="0 0 1680 1150" font-family="DejaVu Sans,sans-serif"><title>Hisabiya • Process 4.0  /  Post journal entries</title>
+<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="black"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="840" y="51.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">HISABIYA     /     DFD 2</text>
+<text x="840" y="105.56" text-anchor="middle" font-size="34" font-weight="700" fill="black">Process 4.0  /  Post journal entries</text>
+<polyline points="45,136 1635,136" fill="none" stroke="black" stroke-width="2.5"/>
+<rect x="62" y="557" width="208" height="106" fill="white" stroke="black" stroke-width="3"/>
+<text x="166" y="617.48" text-anchor="middle" font-size="22" font-weight="700" fill="black">Business user</text>
+<circle cx="490" cy="300" r="96" fill="white" stroke="black" stroke-width="3"/>
+<text x="490" y="267.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">2.0</text>
+<text x="490" y="306.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Record sales</text>
+<text x="490" y="332.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">and purchases</text>
+<circle cx="490" cy="888" r="96" fill="white" stroke="black" stroke-width="3"/>
+<text x="490" y="855.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">3.0</text>
+<text x="490" y="894.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Apply</text>
+<text x="490" y="920.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">payments</text>
+<circle cx="801" cy="610" r="109" fill="white" stroke="black" stroke-width="3"/>
+<text x="801" y="577.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">4.1</text>
+<text x="801" y="616.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Validate</text>
+<text x="801" y="642.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">entry details</text>
+<circle cx="1190" cy="365" r="112" fill="white" stroke="black" stroke-width="3"/>
+<text x="1190" y="332.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">4.2</text>
+<text x="1190" y="371.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Balance debits</text>
+<text x="1190" y="397.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">and credits</text>
+<circle cx="1440" cy="715" r="103" fill="white" stroke="black" stroke-width="3"/>
+<text x="1440" y="682.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">4.3</text>
+<text x="1440" y="721.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Record</text>
+<text x="1440" y="747.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">voucher</text>
+<polyline points="667,187 979,187" fill="none" stroke="black" stroke-width="2.5"/>
+<polyline points="667,265 979,265" fill="none" stroke="black" stroke-width="2.5"/>
+<text x="823" y="219.12" text-anchor="middle" font-size="18" font-weight="700" fill="black">D1</text>
+<text x="823" y="245.46" text-anchor="middle" font-size="19" font-weight="700" fill="black">Business records</text>
+<polyline points="883,865 1195,865" fill="none" stroke="black" stroke-width="2.5"/>
+<polyline points="883,943 1195,943" fill="none" stroke="black" stroke-width="2.5"/>
+<text x="1039" y="897.12" text-anchor="middle" font-size="18" font-weight="700" fill="black">D4</text>
+<text x="1039" y="923.46" text-anchor="middle" font-size="19" font-weight="700" fill="black">Journal</text>
+<polyline points="270,586 694,586" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="485" y="566.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Journal and expense details</text>
+<polyline points="694,634 270,634" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="485" y="666.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Validation error</text>
+<polyline points="801,265 801,500" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="884" y="376.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Account rules</text>
+<polyline points="557.9914740333475,367.7728519303463 723.8013471913034,533.0495743707527" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="570" y="477.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Trade entries</text>
+<polyline points="561.5732533017851,824.0213362768609 719.7345353135981,682.6424411023141" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="756" y="795.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Settlement entries</text>
+<polyline points="893.2314598896174,551.9107771903438 1095.230059562962,424.68800875854583" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="941" y="438.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Validated entries</text>
+<polyline points="1255.0986776965387,456.1381487751543 1380.1324660469331,631.1854524657062" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="1428" y="533.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Balanced lines</text>
+<polyline points="1354,772 1120,865" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="1185" y="777.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Balanced postings</text>
+<polyline points="1440,818 1440,1055 166,1055 166,663" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="798" y="1037.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Voucher</text>
+</svg>

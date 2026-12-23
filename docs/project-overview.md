@@ -6,7 +6,7 @@ follow the sale through the Rust command, then look up the rows that affect stoc
 | Question | Where to look |
 | --- | --- |
 | What can a business user do? | [Use cases](architecture/accounting/use-cases.svg) and [implementation status](architecture/accounting/progress.md) |
-| Where does each input go? | [Context, process and posting DFDs](architecture/accounting/dfd.md) |
+| Where does each input go? | [Context, process and posting DFDs](architecture/accounting/dfd/dfd.md) |
 | Which keys join the tables? | [Schema 15 ER diagrams](architecture/accounting/schema-erd.md) |
 | What does a single transaction do? | [Journal](architecture/accounting/journal.md), [sales](architecture/accounting/sales-flow.md), [purchases](architecture/accounting/purchase-flow.md) |
 | How can I view diagrams without Mermaid? | [Data flow](architecture/accounting/data-flow.svg), [core ERD](architecture/accounting/accounting-erd.svg), [schema](architecture/accounting/schema.svg) |

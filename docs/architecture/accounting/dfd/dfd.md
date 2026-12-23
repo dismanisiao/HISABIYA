@@ -10,7 +10,7 @@ The business user supplies business records, transactions and report requests. H
 
 ## DFD 1 — Business processes
 
-The system maintains records, records trade documents, applies payments, posts journal entries and prepares reports. Repeated symbols with the same label represent the same user or data store.
+The system maintains records, records trade documents, applies payments, posts journal entries and prepares reports. D2 appears twice so the payment process can read credit documents without a long crossing arrow. Both symbols refer to the same trade and stock records.
 
 ![DFD 1 showing five processes and four data stores](figures/dfd-02.svg)
 

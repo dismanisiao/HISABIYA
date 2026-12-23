@@ -10,7 +10,7 @@ images.mkdir(exist_ok=True)
 
 def render(title, source, path, number):
     er = source.startswith('erDiagram')
-    assert er, 'Use tools/dfd.py for data flow diagrams'
+    assert er, 'Use docs/architecture/accounting/dfd/render.py for data flow diagrams'
     rows = []
     if er:
         for parent, left, link, right, child, key in re.findall(

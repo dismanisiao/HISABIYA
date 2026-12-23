@@ -4,7 +4,7 @@ Branch `feature/database-foundation` uses SQLite schema 15 with 29 tables and 15
 
 ## Diagrams
 
-- [Editable data flow diagrams](dfd.md) and [schema 15 ER diagrams](schema-erd.md)
+- [Editable data flow diagrams](dfd/dfd.md) and [schema 15 ER diagrams](schema-erd.md)
 
 - [Accounting data flow](data-flow.svg) follows posting and reporting. The business user appears three times for readability.
 - [Core accounting relationships](accounting-erd.svg) and [all schema fields](schema.svg)
