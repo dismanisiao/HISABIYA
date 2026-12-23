@@ -27,4 +27,4 @@ UNION ALL
 SELECT j.id,j.credit_id,-j.paisa FROM journal_entries j
 WHERE NOT EXISTS (SELECT 1 FROM journal_splits s WHERE s.entry_id=j.id);
 
-PRAGMA user_version = 10;
+PRAGMA user_version = 12;

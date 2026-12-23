@@ -392,15 +392,7 @@ function App() {
           ← Back to workspace
         </button>
         <h1>{page}</h1>
-        <p className="page-description">{page === "NFRS" ? "Financial reporting for Nepalese businesses." : "Manage your local workspace preferences."}</p>
-
-        {page === "NFRS" && (
-          <section className="page-empty">
-            <strong>NFRS reporting is not available in this build yet</strong>
-            <p>The reporting work is in progress; the existing accounting screens remain available under Reports.</p>
-          </section>
-        )}
-
+        <p className="page-description">Manage your local workspace preferences.</p>
         {page === "Settings" && (
           <div className="settings-form">
             <label htmlFor="business-name">Business name</label>
