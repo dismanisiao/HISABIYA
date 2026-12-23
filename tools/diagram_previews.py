@@ -10,21 +10,13 @@ images.mkdir(exist_ok=True)
 
 def render(title, source, path, number):
     er = source.startswith('erDiagram')
+    assert er, 'Use tools/dfd.py for data flow diagrams'
     rows = []
     if er:
         for parent, left, link, right, child, key in re.findall(
                 r'    (\w+) (\S{2})([-.]{2})(\S{2}) (\w+) : "([^"]+)"', source):
             rows.append((parent, key, child, '1' if left == '||' else '0..1',
                          '0..1' if right == 'o|' else '0..*'))
-    else:
-        nodes = {}
-        for line in source.splitlines():
-            if '-->' in line:
-                start, label, end = line.split('|')
-                rows.append((re.match(r'\w+',start.strip())[0], label, re.match(r'\w+',end.strip())[0], '', ''))
-        for start, label in re.findall(r'\b(\w+)\(?\[\(?([^\]\n]+?)\)?\]', source, re.M):
-            nodes[start] = label
-        rows = [(nodes[a],b,nodes[c],d,e) for a,b,c,d,e in rows]
     assert rows
     height = 158+82*len(rows)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="{height}" viewBox="0 0 1280 {height}" font-family="DejaVu Sans,sans-serif">',
@@ -53,7 +45,7 @@ def render(title, source, path, number):
     path.write_text('\n'.join(svg+['</svg>','']))
 
 
-for stem in ['dfd','schema-erd']:
+for stem in ['schema-erd']:
     doc = root / (stem+'.md')
     source = doc.read_text()
     blocks = list(re.finditer(r'```mermaid\n(.*?)\n```',source,re.S))
