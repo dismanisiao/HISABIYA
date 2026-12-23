@@ -4,9 +4,16 @@
 
 These diagrams follow schema 15. Rectangles represent people, rounded boxes represent processes and cylinders represent groups of SQLite tables. Arrow labels identify the information exchanged.
 
+![Accounting data flow overview](data-flow.svg)
+
 ## Level 0 — System context
 
 A business user enters records and requests reports. Customers and suppliers supply document details through the operator. The desktop app has no direct connection to their systems.
+
+![Level 0 — System context](figures/dfd-01.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -16,9 +23,16 @@ flowchart LR
     H -->|Stock levels, open balances and trial balance| U
 ```
 
+</details>
+
 ## Level 1 — Local processes and stores
 
 The React interface sends commands through Tauri. Rust services and SQLite constraints validate changes. D1 through D5 are logical groups inside one local database.
+
+![Level 1 — Local processes and stores](figures/dfd-02.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 flowchart TB
@@ -62,9 +76,16 @@ flowchart TB
     R -->|Registers, balances and stock levels| U
 ```
 
+</details>
+
 A sale or purchase affects stock through its item rows. The stock view combines those rows with opening movements and adjustments. Counting the document lines again as separate movements would double the quantity.
 
 ## Level 2 — Process 4, journal posting
+
+![Level 2 — Process 4, journal posting](figures/dfd-03.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -82,6 +103,8 @@ flowchart LR
     B -->|Failed checks| U
     H -->|Voucher number| U
 ```
+
+</details>
 
 The posting lines and header share a transaction. The header requires at least two lines whose signed movements sum to zero. A failed transaction rolls back. The voucher is derived from the header ID. Document services can also write audit events for supported operations.
 

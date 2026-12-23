@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1224" viewBox="0 0 1280 1224" font-family="DejaVu Sans,sans-serif">
+<title>Level 2 — Process 4, journal posting</title>
+<rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="32" y="36" text-anchor="start" fill="#087565" font-size="16" font-weight="700">HISABIYA     /     DATA FLOW     /     03</text>
+<text x="32" y="78" text-anchor="start" fill="#16364b" font-size="30" font-weight="700">Level 2 — Process 4, journal posting</text>
+<text x="191" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">FROM</text>
+<text x="640" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">DATA</text>
+<text x="1089" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">TO</text>
+<rect x="26" y="140" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="178" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="140" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="178" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">4.1 Validate input</text>
+<text x="640" y="165" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Date, memo and manual lines</text>
+<path d="M356 182 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 182 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="222" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="260" text-anchor="middle" fill="white" font-size="17" font-weight="700">Document or expense service</text>
+<rect x="924" y="222" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="260" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">4.1 Validate input</text>
+<text x="640" y="247" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Debit, credit and amount</text>
+<path d="M356 264 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 264 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="304" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="342" text-anchor="middle" fill="white" font-size="19" font-weight="700">Accounts and fiscal years</text>
+<rect x="924" y="304" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="342" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">4.1 Validate input</text>
+<text x="640" y="329" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Eligibility and period status</text>
+<path d="M356 346 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 346 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="386" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="424" text-anchor="middle" fill="white" font-size="19" font-weight="700">4.1 Validate input</text>
+<rect x="924" y="386" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="424" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="411" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Invalid input</text>
+<path d="M356 428 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 428 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="468" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="506" text-anchor="middle" fill="white" font-size="19" font-weight="700">4.1 Validate input</text>
+<rect x="924" y="468" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="506" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">journal_entries</text>
+<text x="640" y="493" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Two-account source</text>
+<path d="M356 510 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 510 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="550" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="588" text-anchor="middle" fill="white" font-size="19" font-weight="700">journal_entries</text>
+<rect x="924" y="550" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="588" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4.2 Create signed postings</text>
+<text x="640" y="575" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Source data via trigger</text>
+<path d="M356 592 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 592 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="632" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="670" text-anchor="middle" fill="white" font-size="19" font-weight="700">4.1 Validate input</text>
+<rect x="924" y="632" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="670" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4.2 Create signed postings</text>
+<text x="640" y="657" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Manual lines</text>
+<path d="M356 674 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 674 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="714" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="752" text-anchor="middle" fill="white" font-size="18" font-weight="700">4.2 Create signed postings</text>
+<rect x="924" y="714" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="752" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">journal_postings</text>
+<text x="640" y="739" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Account and signed paisa</text>
+<path d="M356 756 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 756 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="796" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="834" text-anchor="middle" fill="white" font-size="19" font-weight="700">journal_postings</text>
+<rect x="924" y="796" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="834" text-anchor="middle" fill="#085b52" font-size="14" font-weight="700">4.3 Check balance and seal voucher</text>
+<text x="640" y="821" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Line count and sum</text>
+<path d="M356 838 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 838 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="878" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="916" text-anchor="middle" fill="white" font-size="18" font-weight="700">4.2 Create signed postings</text>
+<rect x="924" y="878" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="916" text-anchor="middle" fill="#085b52" font-size="14" font-weight="700">4.3 Check balance and seal voucher</text>
+<text x="640" y="903" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Date, memo and reference</text>
+<path d="M356 920 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 920 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="960" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="998" text-anchor="middle" fill="white" font-size="14" font-weight="700">4.3 Check balance and seal voucher</text>
+<rect x="924" y="960" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="998" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">journal_headers</text>
+<text x="640" y="985" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Accepted header</text>
+<path d="M356 1002 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1002 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1042" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1080" text-anchor="middle" fill="white" font-size="14" font-weight="700">4.3 Check balance and seal voucher</text>
+<rect x="924" y="1042" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1080" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="1067" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Failed checks</text>
+<path d="M356 1084 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1084 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1124" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1162" text-anchor="middle" fill="white" font-size="19" font-weight="700">journal_headers</text>
+<rect x="924" y="1124" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1162" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="1149" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Voucher number</text>
+<path d="M356 1166 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1166 l-14 -7 v14 Z" fill="#18877b"/>
+</svg>

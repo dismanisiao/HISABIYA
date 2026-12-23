@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2372" viewBox="0 0 1280 2372" font-family="DejaVu Sans,sans-serif">
+<title>Level 1 — Local processes and stores</title>
+<rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="32" y="36" text-anchor="start" fill="#087565" font-size="16" font-weight="700">HISABIYA     /     DATA FLOW     /     02</text>
+<text x="32" y="78" text-anchor="start" fill="#16364b" font-size="30" font-weight="700">Level 1 — Local processes and stores</text>
+<text x="191" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">FROM</text>
+<text x="640" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">DATA</text>
+<text x="1089" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">TO</text>
+<rect x="26" y="140" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="178" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="140" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="178" text-anchor="middle" fill="#085b52" font-size="17" font-weight="700">1. Maintain business records</text>
+<text x="640" y="165" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Account, contact and product details</text>
+<path d="M356 182 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 182 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="222" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="260" text-anchor="middle" fill="white" font-size="17" font-weight="700">1. Maintain business records</text>
+<rect x="924" y="222" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="260" text-anchor="middle" fill="#085b52" font-size="14" font-weight="700">D1 Business, accounts and contacts</text>
+<text x="640" y="247" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Accounts and contacts</text>
+<path d="M356 264 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 264 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="304" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="342" text-anchor="middle" fill="white" font-size="17" font-weight="700">1. Maintain business records</text>
+<rect x="924" y="304" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="342" text-anchor="middle" fill="#085b52" font-size="11" font-weight="700">D2 Products, warehouses and stock changes</text>
+<text x="640" y="329" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Products and opening quantities</text>
+<path d="M356 346 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 346 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="386" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="424" text-anchor="middle" fill="white" font-size="17" font-weight="700">1. Maintain business records</text>
+<rect x="924" y="386" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="424" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4. Post accounting entries</text>
+<text x="640" y="411" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Opening value</text>
+<path d="M356 428 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 428 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="468" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="506" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="468" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="506" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<text x="640" y="493" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Invoice or bill</text>
+<path d="M356 510 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 510 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="550" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="588" text-anchor="middle" fill="white" font-size="14" font-weight="700">D1 Business, accounts and contacts</text>
+<rect x="924" y="550" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="588" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<text x="640" y="575" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Customer or supplier</text>
+<path d="M356 592 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 592 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="632" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="670" text-anchor="middle" fill="white" font-size="11" font-weight="700">D2 Products, warehouses and stock changes</text>
+<rect x="924" y="632" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="670" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<text x="640" y="657" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Product and warehouse data</text>
+<path d="M356 674 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 674 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="714" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="752" text-anchor="middle" fill="white" font-size="17" font-weight="700">D3 Invoices, bills and items</text>
+<rect x="924" y="714" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="752" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<text x="640" y="739" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Previous receipts and issues</text>
+<path d="M356 756 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 756 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="796" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="834" text-anchor="middle" fill="white" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<rect x="924" y="796" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="834" text-anchor="middle" fill="#085b52" font-size="17" font-weight="700">D3 Invoices, bills and items</text>
+<text x="640" y="821" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Document and line items</text>
+<path d="M356 838 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 838 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="878" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="916" text-anchor="middle" fill="white" font-size="16" font-weight="700">2. Record purchases and sales</text>
+<rect x="924" y="878" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="916" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4. Post accounting entries</text>
+<text x="640" y="903" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Goods, revenue, tax and cost entries</text>
+<path d="M356 920 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 920 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="960" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="998" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="960" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="998" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">3. Apply payments</text>
+<text x="640" y="985" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Receipt or supplier payment</text>
+<path d="M356 1002 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1002 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1042" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1080" text-anchor="middle" fill="white" font-size="17" font-weight="700">D3 Invoices, bills and items</text>
+<rect x="924" y="1042" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1080" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">3. Apply payments</text>
+<text x="640" y="1067" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Credit documents</text>
+<path d="M356 1084 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1084 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1124" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1162" text-anchor="middle" fill="white" font-size="11" font-weight="700">D2 Products, warehouses and stock changes</text>
+<rect x="924" y="1124" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1162" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">3. Apply payments</text>
+<text x="640" y="1149" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Returns</text>
+<path d="M356 1166 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1166 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1206" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1244" text-anchor="middle" fill="white" font-size="17" font-weight="700">D4 Payments and allocations</text>
+<rect x="924" y="1206" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1244" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">3. Apply payments</text>
+<text x="640" y="1231" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Prior allocations</text>
+<path d="M356 1248 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1248 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1288" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1326" text-anchor="middle" fill="white" font-size="19" font-weight="700">3. Apply payments</text>
+<rect x="924" y="1288" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1326" text-anchor="middle" fill="#085b52" font-size="17" font-weight="700">D4 Payments and allocations</text>
+<text x="640" y="1313" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Payment and applied amounts</text>
+<path d="M356 1330 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1330 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1370" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1408" text-anchor="middle" fill="white" font-size="19" font-weight="700">3. Apply payments</text>
+<rect x="924" y="1370" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1408" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4. Post accounting entries</text>
+<text x="640" y="1395" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Settlement entry</text>
+<path d="M356 1412 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1412 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1452" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1490" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="1452" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1490" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4. Post accounting entries</text>
+<text x="640" y="1477" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Manual journal or expense</text>
+<path d="M356 1494 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1494 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1534" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1572" text-anchor="middle" fill="white" font-size="14" font-weight="700">D1 Business, accounts and contacts</text>
+<rect x="924" y="1534" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1572" text-anchor="middle" fill="#085b52" font-size="18" font-weight="700">4. Post accounting entries</text>
+<text x="640" y="1559" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Account rules and fiscal periods</text>
+<path d="M356 1576 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1576 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1616" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1654" text-anchor="middle" fill="white" font-size="18" font-weight="700">4. Post accounting entries</text>
+<rect x="924" y="1616" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1654" text-anchor="middle" fill="#085b52" font-size="12" font-weight="700">D5 Journals, expenses and audit events</text>
+<text x="640" y="1641" text-anchor="middle" fill="#16364b" font-size="18" font-weight="400">Balanced lines, voucher and applicable events</text>
+<path d="M356 1658 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1658 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1698" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1736" text-anchor="middle" fill="white" font-size="18" font-weight="700">4. Post accounting entries</text>
+<rect x="924" y="1698" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1736" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="1723" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Posting result or error</text>
+<path d="M356 1740 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1740 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1780" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1818" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="1780" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1818" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="1805" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Report selection</text>
+<path d="M356 1822 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1822 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1862" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1900" text-anchor="middle" fill="white" font-size="14" font-weight="700">D1 Business, accounts and contacts</text>
+<rect x="924" y="1862" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1900" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="1887" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Account and contact names</text>
+<path d="M356 1904 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1904 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="1944" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="1982" text-anchor="middle" fill="white" font-size="11" font-weight="700">D2 Products, warehouses and stock changes</text>
+<rect x="924" y="1944" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="1982" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="1969" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Stock adjustments</text>
+<path d="M356 1986 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 1986 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="2026" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="2064" text-anchor="middle" fill="white" font-size="17" font-weight="700">D3 Invoices, bills and items</text>
+<rect x="924" y="2026" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="2064" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="2051" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Trade history and quantities</text>
+<path d="M356 2068 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 2068 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="2108" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="2146" text-anchor="middle" fill="white" font-size="17" font-weight="700">D4 Payments and allocations</text>
+<rect x="924" y="2108" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="2146" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="2133" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Settled amounts</text>
+<path d="M356 2150 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 2150 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="2190" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="2228" text-anchor="middle" fill="white" font-size="12" font-weight="700">D5 Journals, expenses and audit events</text>
+<rect x="924" y="2190" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="2228" text-anchor="middle" fill="#085b52" font-size="16" font-weight="700">5. Read registers and reports</text>
+<text x="640" y="2215" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Dated postings</text>
+<path d="M356 2232 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 2232 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="2272" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="2310" text-anchor="middle" fill="white" font-size="16" font-weight="700">5. Read registers and reports</text>
+<rect x="924" y="2272" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="2310" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="2297" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">Registers, balances and stock levels</text>
+<path d="M356 2314 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 2314 l-14 -7 v14 Z" fill="#18877b"/>
+</svg>

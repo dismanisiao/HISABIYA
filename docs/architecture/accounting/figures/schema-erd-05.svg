@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="732" viewBox="0 0 1280 732" font-family="DejaVu Sans,sans-serif">
+<title>Inventory and units</title>
+<rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="32" y="36" text-anchor="start" fill="#087565" font-size="16" font-weight="700">HISABIYA     /     RELATIONSHIPS     /     05</text>
+<text x="32" y="78" text-anchor="start" fill="#16364b" font-size="30" font-weight="700">Inventory and units</text>
+<text x="191" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">PARENT TABLE</text>
+<text x="640" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">FOREIGN KEY IN CHILD</text>
+<text x="1089" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">CHILD TABLE</text>
+<rect x="26" y="140" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="178" text-anchor="middle" fill="white" font-size="19" font-weight="700">businesses</text>
+<rect x="924" y="140" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="178" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">products</text>
+<text x="640" y="165" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">business_id</text>
+<path d="M356 182 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="168" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="168" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+<rect x="26" y="222" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="260" text-anchor="middle" fill="white" font-size="19" font-weight="700">businesses</text>
+<rect x="924" y="222" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="260" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">warehouses</text>
+<text x="640" y="247" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">business_id</text>
+<path d="M356 264 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="250" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="250" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+<rect x="26" y="304" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="342" text-anchor="middle" fill="white" font-size="19" font-weight="700">products</text>
+<rect x="924" y="304" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="342" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">inventory_movements</text>
+<text x="640" y="329" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">business_id, product_id</text>
+<path d="M356 346 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="332" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="332" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+<rect x="26" y="386" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="424" text-anchor="middle" fill="white" font-size="19" font-weight="700">warehouses</text>
+<rect x="924" y="386" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="424" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">inventory_movements</text>
+<text x="640" y="411" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">business_id, warehouse_id</text>
+<path d="M356 428 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="414" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="414" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+<rect x="26" y="468" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="506" text-anchor="middle" fill="white" font-size="19" font-weight="700">journal_entries</text>
+<rect x="924" y="468" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="506" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">inventory_movements</text>
+<text x="640" y="493" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">business_id, entry_id</text>
+<path d="M356 510 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="496" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="496" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..1</text>
+<rect x="26" y="550" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="588" text-anchor="middle" fill="white" font-size="19" font-weight="700">products</text>
+<rect x="924" y="550" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="588" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">product_units</text>
+<text x="640" y="575" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">product_id</text>
+<path d="M356 592 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="578" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="578" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+<rect x="26" y="632" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="670" text-anchor="middle" fill="white" font-size="19" font-weight="700">units</text>
+<rect x="924" y="632" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="670" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">product_units</text>
+<text x="640" y="657" text-anchor="middle" fill="#16364b" font-size="19" font-weight="400">unit_id</text>
+<path d="M356 674 H923" stroke="#18877b" stroke-width="2"/>
+<text x="384" y="660" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">1</text>
+<text x="896" y="660" text-anchor="middle" fill="#087565" font-size="15" font-weight="700">0..*</text>
+</svg>

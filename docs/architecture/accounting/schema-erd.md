@@ -14,9 +14,16 @@ Read from the parent on the left to the child on the right. `||` means exactly o
 6. [Corrections and returns](#corrections-and-returns)
 7. [Reporting definitions](#reporting-definitions)
 
+![Core accounting relationships](accounting-erd.svg)
+
 ## Business and ownership
 
 An account can have a parent account. An owner is a capital contributor. The linked journal supplies the date and value of a contribution. Ownership does not identify the operator who entered a transaction.
+
+![Business and ownership](figures/schema-erd-01.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -79,9 +86,16 @@ erDiagram
     businesses ||..o{ contacts : "business_id"
 ```
 
+</details>
+
 ## Journals and expenses
 
 A two-account source produces a header through a trigger. Manual multi-line journals can have no source. Join the source through `source_id`, since the header and source have independent IDs. A posted header requires at least two postings. The composite posting key allows each account once per voucher.
+
+![Journals and expenses](figures/schema-erd-02.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -131,9 +145,16 @@ erDiagram
     journal_entries ||..o{ audit_events : "entry_id"
 ```
 
+</details>
+
 ## Invoices and bills
 
 Sales retain the invoiced customer details and the cost of each item. Revenue and cost use separate entries. VAT links are optional. Purchase items supply quantities and unit prices. A purchase reference is unique within a business and supplier.
+
+![Invoices and bills](figures/schema-erd-03.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -198,9 +219,16 @@ erDiagram
     products ||..o{ purchase_items : "business_id, product_id"
 ```
 
+</details>
+
 ## Payments and settlement
 
 A payment belongs to one contact. Each allocation points to exactly one sale or purchase. The two optional document links are mutually exclusive. A payment can cover multiple documents and a document can receive several payments.
+
+![Payments and settlement](figures/schema-erd-04.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -229,9 +257,16 @@ erDiagram
     purchases |o..o{ payment_allocations : "business_id, purchase_id"
 ```
 
+</details>
+
 ## Inventory and units
 
 Products and units meet in `product_units`. Its numerator and denominator describe the conversion. For a complete stock history use `stock_movements`, which also includes document lines and corrections.
+
+![Inventory and units](figures/schema-erd-05.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -277,9 +312,16 @@ erDiagram
     units ||--o{ product_units : "unit_id"
 ```
 
+</details>
+
 ## Corrections and returns
 
 A stock change shares its ID with a journal header. Returns reference the original sale or purchase. An item retains the entered quantity and the converted quantity. The product and unit must be a registered pair.
+
+![Corrections and returns](figures/schema-erd-06.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -312,9 +354,16 @@ erDiagram
     stock_changes ||..o{ stock_change_items : "business_id, change_id"
 ```
 
+</details>
+
 ## Reporting definitions
 
 Templates use a framework and statement pair. Lines can refer to formulas. Account mappings store line codes without a foreign key to report lines. These definitions alone do not establish NFRS compliance.
+
+![Reporting definitions](figures/schema-erd-07.svg)
+
+<details>
+<summary>Full Mermaid diagram</summary>
 
 ```mermaid
 erDiagram
@@ -357,6 +406,8 @@ erDiagram
     reporting_formulas |o..o{ report_lines : "formula_code"
     report_templates ||..o{ report_lines : "framework, statement"
 ```
+
+</details>
 
 ## Derived views
 

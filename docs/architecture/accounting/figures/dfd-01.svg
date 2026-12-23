@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="486" viewBox="0 0 1280 486" font-family="DejaVu Sans,sans-serif">
+<title>Level 0 — System context</title>
+<rect width="100%" height="100%" fill="#f4f8fb"/>
+<text x="32" y="36" text-anchor="start" fill="#087565" font-size="16" font-weight="700">HISABIYA     /     DATA FLOW     /     01</text>
+<text x="32" y="78" text-anchor="start" fill="#16364b" font-size="30" font-weight="700">Level 0 — System context</text>
+<text x="191" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">FROM</text>
+<text x="640" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">DATA</text>
+<text x="1089" y="119" text-anchor="middle" fill="#50677c" font-size="15" font-weight="700">TO</text>
+<rect x="26" y="140" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="178" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="140" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="178" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">0. Hisabiya desktop</text>
+<text x="640" y="165" text-anchor="middle" fill="#16364b" font-size="18" font-weight="400">Business details, invoices, bills and payments</text>
+<path d="M356 182 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 182 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="222" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="260" text-anchor="middle" fill="white" font-size="19" font-weight="700">Business user</text>
+<rect x="924" y="222" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="260" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">0. Hisabiya desktop</text>
+<text x="640" y="247" text-anchor="middle" fill="#16364b" font-size="17" font-weight="400">Journal lines, stock details and report requests</text>
+<path d="M356 264 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 264 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="304" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="342" text-anchor="middle" fill="white" font-size="19" font-weight="700">0. Hisabiya desktop</text>
+<rect x="924" y="304" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="342" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="329" text-anchor="middle" fill="#16364b" font-size="17" font-weight="400">Validation errors, vouchers and document history</text>
+<path d="M356 346 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 346 l-14 -7 v14 Z" fill="#18877b"/>
+<rect x="26" y="386" width="330" height="64" rx="10" fill="#14364e"/>
+<text x="191" y="424" text-anchor="middle" fill="white" font-size="19" font-weight="700">0. Hisabiya desktop</text>
+<rect x="924" y="386" width="330" height="64" rx="10" fill="#d4efe9"/>
+<text x="1089" y="424" text-anchor="middle" fill="#085b52" font-size="19" font-weight="700">Business user</text>
+<text x="640" y="411" text-anchor="middle" fill="#16364b" font-size="18" font-weight="400">Stock levels, open balances and trial balance</text>
+<path d="M356 428 H923" stroke="#18877b" stroke-width="2"/>
+<path d="M923 428 l-14 -7 v14 Z" fill="#18877b"/>
+</svg>
