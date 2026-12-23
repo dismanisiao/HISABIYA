@@ -5,7 +5,7 @@ use sqlx::{
 };
 use std::path::Path;
 
-const SCHEMA_VERSION: i64 = 9;
+const SCHEMA_VERSION: i64 = 10;
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     open_file(&directory.join("hisabiya.sqlite3")).await
@@ -83,6 +83,11 @@ pub(crate) async fn open_file(path: &Path) -> Result<SqlitePool, sqlx::Error> {
     }
     if version < 9 {
         sqlx::raw_sql(include_str!("../migrations/009_payments.sql"))
+            .execute(&mut *tx)
+            .await?;
+    }
+    if version < 10 {
+        sqlx::raw_sql(include_str!("../migrations/010_multi_split_journals.sql"))
             .execute(&mut *tx)
             .await?;
     }
@@ -320,6 +325,45 @@ mod tests {
                     .unwrap();
             assert_eq!(name, "Portable shop");
             reopened.close().await;
+            std::fs::remove_file(path).unwrap();
+        });
+    }
+
+    #[test]
+    fn schema_ten_upgrade_keeps_existing_two_sided_entries() {
+        tauri::async_runtime::block_on(async {
+            let path =
+                std::env::temp_dir().join(format!("hisabiya-v9-upgrade-{}.db", std::process::id()));
+            let _ = std::fs::remove_file(&path);
+            let raw = SqlitePoolOptions::new()
+                .connect_with(
+                    SqliteConnectOptions::new()
+                        .filename(&path)
+                        .create_if_missing(true),
+                )
+                .await
+                .unwrap();
+            for migration in [
+                include_str!("../migrations/001_businesses.sql"),
+                include_str!("../migrations/002_reporting.sql"),
+                include_str!("../migrations/003_journal.sql"),
+                include_str!("../migrations/004_expenses.sql"),
+                include_str!("../migrations/005_inventory.sql"),
+                include_str!("../migrations/006_contacts.sql"),
+                include_str!("../migrations/007_purchases.sql"),
+                include_str!("../migrations/008_sales.sql"),
+                include_str!("../migrations/009_payments.sql"),
+            ] {
+                sqlx::raw_sql(migration).execute(&raw).await.unwrap();
+            }
+            sqlx::query("INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa) SELECT b.id,'2026-01-01','Opening test',d.id,c.id,12345 FROM current_business b JOIN accounts d ON d.business_id=b.id AND d.code='1000' JOIN accounts c ON c.business_id=b.id AND c.code='3000'")
+                .execute(&raw).await.unwrap();
+            raw.close().await;
+            let upgraded = open_file(&path).await.unwrap();
+            let (version, lines): (i64, i64) = sqlx::query_as("SELECT (SELECT user_version FROM pragma_user_version),(SELECT count(*) FROM journal_lines WHERE entry_id=1)")
+                .fetch_one(&upgraded).await.unwrap();
+            assert_eq!((version, lines), (SCHEMA_VERSION, 2));
+            upgraded.close().await;
             std::fs::remove_file(path).unwrap();
         });
     }

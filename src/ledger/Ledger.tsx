@@ -44,7 +44,8 @@ export default function Ledger() {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !editing) return;
-    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
     setBusy(true);
     setError("");
     setMessage("");
@@ -60,12 +61,13 @@ export default function Ledger() {
           },
         });
         confirmation = "Expense #" + id + " recorded.";
-      } else
-        await invoke("post_entry", {
-          ...values,
-          debit: Number(values.debit),
-          credit: Number(values.credit),
+      } else {
+        const lines = Array.from(form.querySelectorAll<HTMLElement>("[data-journal-line]")).map((row) => {
+          const value = (name: string) => row.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)?.value ?? "";
+          return { account: Number(value("account")), debit: value("debit"), credit: value("credit") };
         });
+        await invoke("post_split_entry", { date: values.date, memo: values.memo, lines });
+      }
       // Close the form before refreshing so a failed read never suggests reposting.
       setEditing(null);
       setFilter("");

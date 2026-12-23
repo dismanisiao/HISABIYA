@@ -39,7 +39,9 @@ async fn snapshot(pool: &SqlitePool) -> Result<Ledger, String> {
         .await
         .map_err(error)?;
     let entries = sqlx::query_as(
-        "SELECT j.id,j.posted_on,j.memo,d.name,c.name,CAST(j.paisa AS TEXT),e.id
+        "SELECT j.id,j.posted_on,j.memo,
+           CASE WHEN j.split_count>0 THEN printf('%d split lines',j.split_count) ELSE d.name END,
+           CASE WHEN j.split_count>0 THEN '—' ELSE c.name END,CAST(j.paisa AS TEXT),e.id
          FROM journal_entries j JOIN accounts d ON d.id=j.debit_id
          JOIN accounts c ON c.id=j.credit_id LEFT JOIN expenses e ON e.entry_id=j.id
          WHERE j.business_id=(SELECT id FROM current_business)
@@ -127,6 +129,83 @@ pub(crate) async fn post_entry(
     amount: String,
 ) -> Result<(), String> {
     post(&state.pool()?, date, memo, debit, credit, amount).await
+}
+
+#[derive(serde::Deserialize)]
+pub(crate) struct SplitLine {
+    account: i64,
+    debit: String,
+    credit: String,
+}
+
+#[tauri::command]
+pub(crate) async fn post_split_entry(
+    state: State<'_, crate::workspace::WorkspaceDb>,
+    date: String,
+    memo: String,
+    lines: Vec<SplitLine>,
+) -> Result<(), String> {
+    post_splits(&state.pool()?, date, memo, lines).await
+}
+
+async fn post_splits(
+    pool: &SqlitePool,
+    date: String,
+    memo: String,
+    lines: Vec<SplitLine>,
+) -> Result<(), String> {
+    if !(2..=100).contains(&lines.len()) || !(1..=200).contains(&memo.trim().chars().count()) {
+        return Err("A journal transaction needs a description and 2–100 lines.".into());
+    }
+    let mut debit_total = 0i128;
+    let mut credit_total = 0i128;
+    let mut accounts = std::collections::HashSet::new();
+    let mut normalized = Vec::with_capacity(lines.len());
+    let mut first_debit = None;
+    let mut first_credit = None;
+    for line in lines {
+        if !accounts.insert(line.account) {
+            return Err("Each account can appear only once in a journal transaction.".into());
+        }
+        let debit =
+            nonnegative_paisa(line.debit.trim()).ok_or("Enter valid debit amounts in NPR.")?;
+        let credit =
+            nonnegative_paisa(line.credit.trim()).ok_or("Enter valid credit amounts in NPR.")?;
+        if (debit == 0) == (credit == 0) {
+            return Err("Each line must have an amount on exactly one side.".into());
+        }
+        if debit > 0 {
+            first_debit.get_or_insert(line.account);
+        }
+        if credit > 0 {
+            first_credit.get_or_insert(line.account);
+        }
+        debit_total += i128::from(debit);
+        credit_total += i128::from(credit);
+        normalized.push((line.account, debit - credit));
+    }
+    if debit_total == 0 || debit_total != credit_total || debit_total > 99_999_999_999_999 {
+        return Err(
+            "Total debits must equal total credits, and the transaction must be nonzero.".into(),
+        );
+    }
+    let first_debit = first_debit.ok_or("Add at least one debit line.")?;
+    let first_credit = first_credit.ok_or("Add at least one credit line.")?;
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(error)?;
+    let entry: i64 = sqlx::query_scalar(
+        "INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa,split_count)
+         VALUES ((SELECT id FROM current_business),?,?,?,?,?,?) RETURNING id",
+    )
+    .bind(date).bind(memo.trim()).bind(first_debit).bind(first_credit)
+    .bind(debit_total as i64).bind(normalized.len() as i64)
+    .fetch_one(&mut *tx).await
+    .map_err(|e| if matches!(e, sqlx::Error::Database(_)) { "Check the date, accounts and description.".into() } else { error(e) })?;
+    for (index, (account, movement)) in normalized.into_iter().enumerate() {
+        sqlx::query("INSERT INTO journal_splits(entry_id,business_id,line_number,account_id,movement) VALUES (?,(SELECT id FROM current_business),?,?,?)")
+            .bind(entry).bind(index as i64 + 1).bind(account).bind(movement)
+            .execute(&mut *tx).await.map_err(error)?;
+    }
+    tx.commit().await.map_err(error)
 }
 
 async fn post(
@@ -222,4 +301,92 @@ fn posting_round_trip() {
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     })
+}
+
+#[test]
+fn multi_split_journal_posts_balanced_lines_as_one_transaction() {
+    tauri::async_runtime::block_on(async {
+        let path = std::env::temp_dir().join(format!("split-ledger-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&path);
+        std::fs::create_dir(&path).unwrap();
+        let pool = crate::database::open(&path).await.unwrap();
+        add_account(&pool, "5300".into(), "Supplies".into(), "expense".into())
+            .await
+            .unwrap();
+        let (cash, payable, supplies): (i64, i64, i64) = sqlx::query_as(
+            "SELECT max(id) FILTER(WHERE code='1000'),max(id) FILTER(WHERE code='2000'),max(id) FILTER(WHERE code='5300') FROM accounts"
+        ).fetch_one(&pool).await.unwrap();
+        let unbalanced = vec![
+            SplitLine {
+                account: supplies,
+                debit: "125.05".into(),
+                credit: "0".into(),
+            },
+            SplitLine {
+                account: cash,
+                debit: "0".into(),
+                credit: "100.00".into(),
+            },
+        ];
+        assert!(
+            post_splits(
+                &pool,
+                "2026-03-01".into(),
+                "Not balanced".into(),
+                unbalanced
+            )
+            .await
+            .is_err()
+        );
+        let rejected: i64 =
+            sqlx::query_scalar("SELECT count(*) FROM journal_entries WHERE memo='Not balanced'")
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+        assert_eq!(rejected, 0);
+        post_splits(
+            &pool,
+            "2026-03-01".into(),
+            "Supplies and payable".into(),
+            vec![
+                SplitLine {
+                    account: supplies,
+                    debit: "125.05".into(),
+                    credit: "0".into(),
+                },
+                SplitLine {
+                    account: cash,
+                    debit: "0".into(),
+                    credit: "100.00".into(),
+                },
+                SplitLine {
+                    account: payable,
+                    debit: "0".into(),
+                    credit: "25.05".into(),
+                },
+            ],
+        )
+        .await
+        .unwrap();
+        let total: i64 = sqlx::query_scalar("SELECT sum(movement) FROM journal_lines WHERE entry_id IN (SELECT id FROM journal_entries WHERE memo='Supplies and payable')")
+            .fetch_one(&pool).await.unwrap();
+        assert_eq!(total, 0);
+        let line_count: i64 = sqlx::query_scalar("SELECT count(*) FROM journal_lines WHERE entry_id IN (SELECT id FROM journal_entries WHERE memo='Supplies and payable')")
+            .fetch_one(&pool).await.unwrap();
+        assert_eq!(line_count, 3);
+        let balances: (i64, i64, i64) = sqlx::query_as(
+            "SELECT (SELECT sum(movement) FROM journal_lines WHERE account_id=?1),
+                    (SELECT sum(movement) FROM journal_lines WHERE account_id=?2),
+                    (SELECT sum(movement) FROM journal_lines WHERE account_id=?3)",
+        )
+        .bind(supplies)
+        .bind(cash)
+        .bind(payable)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+        assert_eq!(balances, (12505, -10000, -2505));
+        pool.close().await;
+        std::fs::remove_dir_all(path).unwrap();
+    });
 }
