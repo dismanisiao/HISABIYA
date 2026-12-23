@@ -22,9 +22,9 @@ pub(crate) struct Contact {
 
 #[tauri::command]
 pub(crate) async fn list_contacts(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
 ) -> Result<Vec<Contact>, String> {
-    list(pool.inner()).await.map_err(error)
+    list(&state.pool()?).await.map_err(error)
 }
 
 pub(crate) async fn list(pool: &SqlitePool) -> Result<Vec<Contact>, sqlx::Error> {
@@ -63,10 +63,10 @@ pub(crate) async fn list(pool: &SqlitePool) -> Result<Vec<Contact>, sqlx::Error>
 
 #[tauri::command]
 pub(crate) async fn save_contact(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
     contact: Contact,
 ) -> Result<i64, String> {
-    save(pool.inner(), contact).await
+    save(&state.pool()?, contact).await
 }
 
 async fn save(pool: &SqlitePool, c: Contact) -> Result<i64, String> {

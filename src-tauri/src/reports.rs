@@ -37,11 +37,11 @@ struct AccountRow {
 
 #[tauri::command]
 pub(crate) async fn trial_balance(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
     start: String,
     end: String,
 ) -> Result<TrialBalance, String> {
-    calculate(pool.inner(), &start, &end).await.map_err(|e| {
+    calculate(&state.pool()?, &start, &end).await.map_err(|e| {
         log::error!("Trial balance: {e}");
         "Could not load account balances. Check the date range.".into()
     })

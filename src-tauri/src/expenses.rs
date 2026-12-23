@@ -13,10 +13,10 @@ pub(crate) struct Expense {
 
 #[tauri::command]
 pub(crate) async fn record_expense(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
     expense: Expense,
 ) -> Result<i64, String> {
-    post(pool.inner(), expense).await
+    post(&state.pool()?, expense).await
 }
 
 async fn post(pool: &SqlitePool, expense: Expense) -> Result<i64, String> {

@@ -12,8 +12,10 @@ pub(crate) struct Ledger {
 }
 
 #[tauri::command]
-pub(crate) async fn ledger(pool: State<'_, SqlitePool>) -> Result<Ledger, String> {
-    snapshot(pool.inner()).await
+pub(crate) async fn ledger(
+    state: State<'_, crate::workspace::WorkspaceDb>,
+) -> Result<Ledger, String> {
+    snapshot(&state.pool()?).await
 }
 
 async fn snapshot(pool: &SqlitePool) -> Result<Ledger, String> {
@@ -62,12 +64,12 @@ pub(crate) fn error(e: sqlx::Error) -> String {
 
 #[tauri::command]
 pub(crate) async fn create_account(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     code: String,
     name: String,
     kind: String,
 ) -> Result<(), String> {
-    add_account(pool.inner(), code, name, kind).await
+    add_account(&state.pool()?, code, name, kind).await
 }
 
 async fn add_account(
@@ -117,14 +119,14 @@ pub(crate) fn nonnegative_paisa(amount: &str) -> Option<i64> {
 
 #[tauri::command]
 pub(crate) async fn post_entry(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     date: String,
     memo: String,
     debit: i64,
     credit: i64,
     amount: String,
 ) -> Result<(), String> {
-    post(pool.inner(), date, memo, debit, credit, amount).await
+    post(&state.pool()?, date, memo, debit, credit, amount).await
 }
 
 async fn post(

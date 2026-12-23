@@ -10,6 +10,8 @@ import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
 import About from "./about/About";
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { open, save } from "@tauri-apps/plugin-dialog";
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import "./App.css";
@@ -46,6 +48,39 @@ function App() {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
   const [businessName, setBusinessName] = useState("Kathmandu Mini Mart");
+  const [workspaceName, setWorkspaceName] = useState(() => isTauri() ? "Loading workspace…" : "Desktop app");
+  const [workspaceError, setWorkspaceError] = useState("");
+  const [workspaceGeneration, setWorkspaceGeneration] = useState(0);
+
+  useEffect(() => {
+    if (!isTauri()) return;
+    invoke<{name: string}>("workspace_info").then(info => setWorkspaceName(info.name)).catch(error => setWorkspaceError(String(error)));
+  }, []);
+
+  async function chooseWorkspace(action: "new" | "open" | "save") {
+    if (!isTauri()) { setWorkspaceError("Workspace files are available in the desktop app."); return; }
+    if (main.current?.querySelector("form[data-editor]")) {
+      setWorkspaceError("Finish or cancel the open form before switching workspace files.");
+      return;
+    }
+    setWorkspaceError("");
+    try {
+      let selected: string | null;
+      if (action === "open") {
+        selected = await open({ multiple: false, filters: [{ name: "HISABIYA workspace", extensions: ["hisabiya"] }] });
+        if (!selected) return;
+        const info = await invoke<{name: string}>("open_workspace_file", { path: selected });
+        setWorkspaceName(info.name);
+      } else {
+        selected = await save({ defaultPath: action === "new" ? "My Business.hisabiya" : workspaceName, filters: [{ name: "HISABIYA workspace", extensions: ["hisabiya"] }] });
+        if (!selected) return;
+        const info = await invoke<{name: string}>(action === "new" ? "create_workspace_file" : "save_workspace_as", { path: selected });
+        setWorkspaceName(info.name);
+      }
+      setWorkspaceGeneration(value => value + 1);
+      switchPage("Home");
+    } catch (error) { setWorkspaceError(String(error)); }
+  }
   const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
     try {
       const saved = localStorage.getItem("hisabiya-theme");
@@ -394,7 +429,16 @@ function App() {
       </a>
       <div className="app-shell">
         <Sidebar page={page} navigate={navigate} />
-        <main id="main" ref={main} className="app-main" key={isBookPage(page) ? "book" : page} aria-label={page}>
+        <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}`} aria-label={page}>
+          <div className="workspace-filebar">
+            <div className="workspace-file-status"><strong title={workspaceName}>{workspaceName}</strong><span>Changes save automatically</span></div>
+            <div className="workspace-file-actions">
+              <button onClick={() => void chooseWorkspace("new")}>New file</button>
+              <button onClick={() => void chooseWorkspace("open")}>Open</button>
+              <button onClick={() => void chooseWorkspace("save")}>Save as…</button>
+            </div>
+          </div>
+          {workspaceError && <div className="workspace-file-error" role="alert">{workspaceError}<button aria-label="Dismiss message" onClick={() => setWorkspaceError("")}>×</button></div>}
           {renderPage()}
         </main>
         <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">

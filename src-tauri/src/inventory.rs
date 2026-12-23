@@ -22,10 +22,10 @@ struct Opening {
 
 #[tauri::command]
 pub(crate) async fn create_product(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     product: Product,
 ) -> Result<(), String> {
-    create(pool.inner(), product).await
+    create(&state.pool()?, product).await
 }
 
 async fn create(pool: &SqlitePool, product: Product) -> Result<(), String> {
@@ -108,8 +108,10 @@ pub(crate) struct Stock {
 }
 
 #[tauri::command]
-pub(crate) async fn products(pool: State<'_, SqlitePool>) -> Result<Vec<Stock>, String> {
-    register(pool.inner()).await.map_err(error)
+pub(crate) async fn products(
+    state: State<'_, crate::workspace::WorkspaceDb>,
+) -> Result<Vec<Stock>, String> {
+    register(&state.pool()?).await.map_err(error)
 }
 
 pub(crate) async fn register(pool: &SqlitePool) -> Result<Vec<Stock>, sqlx::Error> {
@@ -163,14 +165,16 @@ pub(crate) async fn register(pool: &SqlitePool) -> Result<Vec<Stock>, sqlx::Erro
 }
 
 #[tauri::command]
-pub(crate) async fn stock_value(pool: State<'_, SqlitePool>) -> Result<String, String> {
+pub(crate) async fn stock_value(
+    state: State<'_, crate::workspace::WorkspaceDb>,
+) -> Result<String, String> {
     // Return exact paisa for the workspace summary without loading product details.
     sqlx::query_scalar(
         "SELECT CAST(coalesce(sum(m.value_paisa),0) AS TEXT)
         FROM stock_movements m
         WHERE m.business_id=(SELECT id FROM current_business)",
     )
-    .fetch_one(pool.inner())
+    .fetch_one(&state.pool()?)
     .await
     .map_err(error)
 }
