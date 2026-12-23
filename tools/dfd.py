@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 
 folder = Path(__file__).resolve().parents[1]/'docs/architecture/accounting/figures'
-ink, teal = '#143049', '#056c65'
+ink = 'black'
 parts = []
 add = parts.append
 
@@ -26,28 +26,28 @@ def flow(points,x,y,text):
 
 
 def actor(x,y):
-    add(f'<rect x="{x-104}" y="{y-53}" width="208" height="106" fill="#f1f5fa" stroke="{ink}" stroke-width="3"/>')
+    add(f'<rect x="{x-104}" y="{y-53}" width="208" height="106" fill="white" stroke="{ink}" stroke-width="3"/>')
     label(x,y,'Business user',22,True)
 
 
 def process(x,y,num,name,r=88):
-    add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#e6f6f2" stroke="{teal}" stroke-width="3"/>')
-    label(x,y-39,num,20,True,teal)
+    add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="white" stroke="{ink}" stroke-width="3"/>')
+    label(x,y-39,num,20,True,ink)
     label(x,y+13,name,20,True)
 
 
 def store(x,y,num,name):
     for dy in [-39,39]:
         line([(x-156,y+dy),(x+156,y+dy)])
-    label(x,y-13,num,18,True,teal)
+    label(x,y-13,num,18,True,ink)
     label(x,y+13,name,19,True)
 
 
 def page(n,name,h):
     parts.clear()
     add(f'<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="{h}" viewBox="0 0 1320 {h}" font-family="DejaVu Sans,sans-serif"><title>Hisabiya • {escape(name)}</title>')
-    add('<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#143049"/></marker></defs><rect width="100%" height="100%" fill="white"/>')
-    label(660,43,f'HISABIYA     /     DFD {n}',19,True,teal)
+    add('<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="black"/></marker></defs><rect width="100%" height="100%" fill="white"/>')
+    label(660,43,f'HISABIYA     /     DFD {n}',19,True,ink)
     label(660,93,name,34,True)
     line([(45,136),(1275,136)])
 
@@ -62,8 +62,8 @@ process(1080,374,'0','Hisabiya|accounting system',158)
 flow([(276,340),(925,340)],602,262,'Account, contact and product details • Invoices and bills|Receipts and payments • Journal and expense details|Report requests')
 flow([(925,408),(276,408)],602,474,'Vouchers or validation errors|Stock levels, outstanding balances and trial balance')
 line([(45,599),(1275,599)])
-add('<rect x="125" y="637" width="90" height="54" fill="#f1f5fa" stroke="#143049" stroke-width="2.5"/>')
-add('<circle cx="481" cy="664" r="33" fill="#e6f6f2" stroke="#056c65" stroke-width="2.5"/>')
+add('<rect x="125" y="637" width="90" height="54" fill="white" stroke="black" stroke-width="2.5"/>')
+add('<circle cx="481" cy="664" r="33" fill="white" stroke="black" stroke-width="2.5"/>')
 for y in [643,685]:
     line([(742,y),(864,y)])
 line([(1065,664),(1185,664)],True)
@@ -95,7 +95,7 @@ flow([(550,1305),(249,1305)],400,1352,'Stock levels, outstanding|balances and tr
 flow([(954,1179),(765,1179),(765,1230),(709,1230)],856,1158,'Stock and invoices')
 flow([(954,1279),(724,1279)],838,1258,'Settlements')
 flow([(954,1379),(744,1379),(744,1328),(709,1328)],855,1358,'Account totals')
-label(660,1460,'Repeated symbols with the same name or ID refer to the same entity or store.',17,False,teal)
+label(660,1460,'Repeated symbols with the same name or ID refer to the same entity or store.',17,False,ink)
 save(1)
 
 page(2,'Process 4.0  /  Post journal entries',1160)
@@ -116,5 +116,5 @@ flow([(1107,661),(1107,761)],982,710,'Balanced lines')
 store(657,850,'D4','Journal')
 flow([(1018,850),(814,850)],912,827,'Balanced postings')
 flow([(1107,939),(1107,1026),(40,1026),(40,554),(65,554)],602,1002,'Voucher')
-label(660,1100,'Processes 2.0 and 3.0 supply entries from the Level 1 diagram.',18,False,teal)
+label(660,1100,'Processes 2.0 and 3.0 supply entries from the Level 1 diagram.',18,False,ink)
 save(2)

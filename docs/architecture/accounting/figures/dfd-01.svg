@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="770" viewBox="0 0 1320 770" font-family="DejaVu Sans,sans-serif"><title>Hisabiya • System context</title>
-<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#143049"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="660" y="49.46" text-anchor="middle" font-size="19" font-weight="700" fill="#056c65">HISABIYA     /     DFD 0</text>
-<text x="660" y="104.56" text-anchor="middle" font-size="34" font-weight="700" fill="#143049">System context</text>
-<polyline points="45,136 1275,136" fill="none" stroke="#143049" stroke-width="2.5"/>
-<rect x="68" y="321" width="208" height="106" fill="#f1f5fa" stroke="#143049" stroke-width="3"/>
-<text x="172" y="381.48" text-anchor="middle" font-size="22" font-weight="700" fill="#143049">Business user</text>
-<circle cx="1080" cy="374" r="158" fill="#e6f6f2" stroke="#056c65" stroke-width="3"/>
-<text x="1080" y="341.8" text-anchor="middle" font-size="20" font-weight="700" fill="#056c65">0</text>
-<text x="1080" y="380.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">Hisabiya</text>
-<text x="1080" y="406.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">accounting system</text>
-<polyline points="276,340 925,340" fill="none" stroke="#143049" stroke-width="2.5" marker-end="url(#tip)"/>
-<text x="602" y="243.46" text-anchor="middle" font-size="19" font-weight="400" fill="#143049">Account, contact and product details • Invoices and bills</text>
-<text x="602" y="268.46" text-anchor="middle" font-size="19" font-weight="400" fill="#143049">Receipts and payments • Journal and expense details</text>
-<text x="602" y="293.46" text-anchor="middle" font-size="19" font-weight="400" fill="#143049">Report requests</text>
-<polyline points="925,408 276,408" fill="none" stroke="#143049" stroke-width="2.5" marker-end="url(#tip)"/>
-<text x="602" y="467.96" text-anchor="middle" font-size="19" font-weight="400" fill="#143049">Vouchers or validation errors</text>
-<text x="602" y="492.96" text-anchor="middle" font-size="19" font-weight="400" fill="#143049">Stock levels, outstanding balances and trial balance</text>
-<polyline points="45,599 1275,599" fill="none" stroke="#143049" stroke-width="2.5"/>
-<rect x="125" y="637" width="90" height="54" fill="#f1f5fa" stroke="#143049" stroke-width="2.5"/>
-<circle cx="481" cy="664" r="33" fill="#e6f6f2" stroke="#056c65" stroke-width="2.5"/>
-<polyline points="742,643 864,643" fill="none" stroke="#143049" stroke-width="2.5"/>
-<polyline points="742,685 864,685" fill="none" stroke="#143049" stroke-width="2.5"/>
-<polyline points="1065,664 1185,664" fill="none" stroke="#143049" stroke-width="2.5" marker-end="url(#tip)"/>
-<text x="170" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">External entity</text>
-<text x="481" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">Process</text>
-<text x="803" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">Data store</text>
-<text x="1125" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="#143049">Data flow</text>
+<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="black"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="660" y="49.46" text-anchor="middle" font-size="19" font-weight="700" fill="black">HISABIYA     /     DFD 0</text>
+<text x="660" y="104.56" text-anchor="middle" font-size="34" font-weight="700" fill="black">System context</text>
+<polyline points="45,136 1275,136" fill="none" stroke="black" stroke-width="2.5"/>
+<rect x="68" y="321" width="208" height="106" fill="white" stroke="black" stroke-width="3"/>
+<text x="172" y="381.48" text-anchor="middle" font-size="22" font-weight="700" fill="black">Business user</text>
+<circle cx="1080" cy="374" r="158" fill="white" stroke="black" stroke-width="3"/>
+<text x="1080" y="341.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">0</text>
+<text x="1080" y="380.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Hisabiya</text>
+<text x="1080" y="406.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">accounting system</text>
+<polyline points="276,340 925,340" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="602" y="243.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Account, contact and product details • Invoices and bills</text>
+<text x="602" y="268.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Receipts and payments • Journal and expense details</text>
+<text x="602" y="293.46" text-anchor="middle" font-size="19" font-weight="400" fill="black">Report requests</text>
+<polyline points="925,408 276,408" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="602" y="467.96" text-anchor="middle" font-size="19" font-weight="400" fill="black">Vouchers or validation errors</text>
+<text x="602" y="492.96" text-anchor="middle" font-size="19" font-weight="400" fill="black">Stock levels, outstanding balances and trial balance</text>
+<polyline points="45,599 1275,599" fill="none" stroke="black" stroke-width="2.5"/>
+<rect x="125" y="637" width="90" height="54" fill="white" stroke="black" stroke-width="2.5"/>
+<circle cx="481" cy="664" r="33" fill="white" stroke="black" stroke-width="2.5"/>
+<polyline points="742,643 864,643" fill="none" stroke="black" stroke-width="2.5"/>
+<polyline points="742,685 864,685" fill="none" stroke="black" stroke-width="2.5"/>
+<polyline points="1065,664 1185,664" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="170" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">External entity</text>
+<text x="481" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Process</text>
+<text x="803" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Data store</text>
+<text x="1125" y="735.8" text-anchor="middle" font-size="20" font-weight="700" fill="black">Data flow</text>
 </svg>
