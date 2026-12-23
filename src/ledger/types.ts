@@ -16,5 +16,7 @@ export type Snapshot = {
     credit: string,
     paisa: string,
     expense: number | null,
+    voucher: string,
+    reference: string | null,
   ][];
 };

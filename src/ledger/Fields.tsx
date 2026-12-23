@@ -1,23 +1,11 @@
 import { localDate } from "./format";
 import type { Snapshot } from "./types";
 
-// Keep manual journals available without exposing accounting terminology on expenses.
-export function EntryFields({
-  data,
-  expense,
-}: {
-  data: Snapshot;
-  expense: boolean;
-}) {
-  const fields = expense
-    ? [
-        ["category", "Expense category"],
-        ["payment", "Paid from"],
-      ]
-    : [
-        ["debit", "Debit account"],
-        ["credit", "Credit account"],
-      ];
+export function ExpenseFields({ data }: { data: Snapshot }) {
+  const fields = [
+    ["category", "Expense category"],
+    ["payment", "Paid from"],
+  ];
   const roles = new Map(data.choices);
   const today = localDate();
   return (
@@ -44,7 +32,7 @@ export function EntryFields({
               Choose account
             </option>
             {data.accounts
-              .filter(([id]) => !expense || roles.get(id) === field)
+              .filter(([id]) => roles.get(id) === field)
               .map(([id, code, name]) => (
                 <option key={id} value={id}>
                   {code} · {name}
@@ -59,15 +47,11 @@ export function EntryFields({
           required
           name="memo"
           maxLength={200}
-          placeholder={
-            expense ? "e.g. Office rent for April" : "What was this entry for?"
-          }
+          placeholder="e.g. Office rent for April"
         />
       </label>
       <small className="wide">
-        {expense
-          ? "For bills already paid by cash or bank. Posting is permanent."
-          : "Posted entries are permanent. Check both accounts before posting."}
+        For bills already paid by cash or bank. Posting is permanent.
       </small>
     </>
   );

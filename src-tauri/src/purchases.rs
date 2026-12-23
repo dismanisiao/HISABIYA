@@ -149,10 +149,11 @@ pub(crate) async fn post(pool: &SqlitePool, bill: Bill) -> Result<i64, String> {
     for (product, (qty, cost)) in lines {
         // A historical receipt must not silently change previously posted sale costs.
         if sqlx::query_scalar::<_,bool>(
-            "SELECT EXISTS(SELECT 1 FROM sale_items i JOIN sale_register s ON s.id=i.sale_id
-             WHERE i.product_id=? AND s.posted_on>? AND s.business_id=(SELECT id FROM current_business))"
+            "SELECT EXISTS(SELECT 1 FROM stock_movements i JOIN journal_headers s ON s.id=i.entry_id
+             WHERE i.product_id=? AND s.posted_on>? AND s.business_id=(SELECT id FROM current_business)
+             AND (i.quantity<0 OR s.source_id IS NULL))"
         ).bind(product).bind(&bill.date).fetch_one(&mut *tx).await.map_err(error)? {
-            return Err("A product has a later sale. Use a purchase date on or after that sale.".into());
+            return Err("A product has a later sale or stock change. Use a later purchase date.".into());
         }
         sqlx::query(
             "INSERT INTO purchase_items(business_id,purchase_id,product_id,quantity,unit_paisa)

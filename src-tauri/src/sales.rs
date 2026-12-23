@@ -32,7 +32,7 @@ pub(crate) async fn post_sale(
 }
 
 // Round the extended cost once, half up, so the final unit clears the remaining value.
-fn issue_cost(value: i64, available: i64, quantity: i64) -> Option<i64> {
+pub(crate) fn issue_cost(value: i64, available: i64, quantity: i64) -> Option<i64> {
     if quantity <= 0 || quantity > available || value <= 0 {
         return None;
     }
@@ -122,8 +122,9 @@ pub(crate) async fn post(pool: &SqlitePool, inv: Invoice) -> Result<i64, String>
         // Use the current register inside the write lock, never a UI stock snapshot.
         let (product,available,value,last):(String,i64,i64,String)=sqlx::query_as(
             "SELECT p.name,coalesce(sum(m.quantity),0),coalesce(sum(m.value_paisa),0),coalesce(max(j.posted_on),'')
-             FROM products p LEFT JOIN stock_movements m ON m.product_id=p.id
-             LEFT JOIN journal_entries j ON j.id=m.entry_id
+             FROM products p LEFT JOIN stock_movements m ON m.product_id=p.id AND m.warehouse_id=(
+               SELECT id FROM warehouses WHERE business_id=p.business_id AND name='Main Store')
+             LEFT JOIN journal_headers j ON j.id=m.entry_id
              WHERE p.business_id=(SELECT id FROM current_business) AND p.id=? GROUP BY p.id"
         ).bind(item.product).fetch_optional(&mut *tx).await.map_err(error)?.ok_or("Product not found.")?;
         if inv.date < last {
@@ -276,7 +277,10 @@ pub(crate) async fn sales_summary(pool: State<'_, SqlitePool>) -> Result<(String
 
 async fn summary(pool: &SqlitePool) -> Result<(String, String), sqlx::Error> {
     sqlx::query_as(
-        "SELECT CAST(coalesce(sum(revenue) FILTER (WHERE posted_on>=date('now','localtime','start of month')),0) AS TEXT),
+        "SELECT CAST(coalesce(sum(revenue) FILTER (WHERE posted_on>=date('now','localtime','start of month')),0)
+         - coalesce((SELECT sum(c.goods) FROM stock_changes c JOIN journal_headers h ON h.id=c.id
+           WHERE c.sale_id IS NOT NULL AND c.business_id=(SELECT id FROM current_business)
+           AND h.posted_on>=date('now','localtime','start of month')),0) AS TEXT),
                 CAST(coalesce(sum(due) FILTER (WHERE payment='Credit'),0) AS TEXT)
          FROM sale_balances WHERE business_id=(SELECT id FROM current_business)"
     ).fetch_one(pool).await

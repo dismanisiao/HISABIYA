@@ -120,7 +120,7 @@ pub(crate) async fn register(pool: &SqlitePool) -> Result<Vec<Stock>, sqlx::Erro
          coalesce(sum(m.quantity) OVER (PARTITION BY p.id),0) AS on_hand,
          coalesce(sum(m.value_paisa) OVER (PARTITION BY p.id),0) AS stock_value
          FROM products p LEFT JOIN stock_movements m ON m.product_id=p.id
-         LEFT JOIN journal_entries j ON j.id=m.entry_id LEFT JOIN warehouses w ON w.id=m.warehouse_id
+         LEFT JOIN journal_headers j ON j.id=m.entry_id LEFT JOIN warehouses w ON w.id=m.warehouse_id
          WHERE p.business_id=(SELECT id FROM current_business)
          ORDER BY p.sku,j.posted_on,j.id"
     ).fetch_all(pool).await?;

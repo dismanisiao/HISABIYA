@@ -8,7 +8,17 @@ pub(crate) struct Ledger {
     // Balances travel as strings to preserve integer precision in JavaScript.
     accounts: Vec<(i64, String, String, String, String)>,
     choices: Vec<(i64, String)>,
-    entries: Vec<(i64, String, String, String, String, String, Option<i64>)>,
+    entries: Vec<(
+        i64,
+        String,
+        String,
+        String,
+        String,
+        String,
+        Option<i64>,
+        String,
+        Option<String>,
+    )>,
 }
 
 #[tauri::command]
@@ -26,7 +36,7 @@ async fn snapshot(pool: &SqlitePool) -> Result<Ledger, String> {
     let accounts = sqlx::query_as(
         "SELECT a.id,a.code,a.name,a.kind,CAST(coalesce(sum(l.movement),0) AS TEXT)
         FROM accounts a LEFT JOIN journal_lines l ON l.account_id=a.id
-        WHERE a.business_id=(SELECT id FROM current_business) GROUP BY a.id ORDER BY a.code",
+        WHERE a.business_id=(SELECT id FROM current_business) AND a.is_active=1 GROUP BY a.id ORDER BY a.code",
     )
     .fetch_all(&mut *tx)
     .await
@@ -37,10 +47,17 @@ async fn snapshot(pool: &SqlitePool) -> Result<Ledger, String> {
         .await
         .map_err(error)?;
     let entries = sqlx::query_as(
-        "SELECT j.id,j.posted_on,j.memo,d.name,c.name,CAST(j.paisa AS TEXT),e.id
-         FROM journal_entries j JOIN accounts d ON d.id=j.debit_id
-         JOIN accounts c ON c.id=j.credit_id LEFT JOIN expenses e ON e.entry_id=j.id
+        "SELECT j.id,j.posted_on,j.memo,
+          group_concat(label, char(10)) FILTER (WHERE movement>0),
+          group_concat(label, char(10)) FILTER (WHERE movement<0),
+          CAST(sum(movement) FILTER (WHERE movement>0) AS TEXT),e.id,j.voucher,j.reference
+         FROM journal_headers j
+         JOIN (SELECT l.entry_id,l.movement,a.name || ' · ' ||
+                printf('%d.%02d',abs(l.movement)/100,abs(l.movement)%100) AS label
+               FROM journal_lines l JOIN accounts a ON a.id=l.account_id) AS lines ON lines.entry_id=j.id
+         LEFT JOIN expenses e ON e.entry_id=j.source_id
          WHERE j.business_id=(SELECT id FROM current_business)
+         GROUP BY j.id
          ORDER BY j.posted_on DESC,j.id DESC",
     )
     .fetch_all(&mut *tx)
@@ -115,51 +132,107 @@ pub(crate) fn nonnegative_paisa(amount: &str) -> Option<i64> {
         .filter(|n| (0..=99_999_999_999_999).contains(n))
 }
 
+#[derive(serde::Deserialize)]
+pub(crate) struct Line {
+    account: i64,
+    side: Side,
+    amount: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Side {
+    Debit,
+    Credit,
+}
+
 #[tauri::command]
 pub(crate) async fn post_entry(
     pool: State<'_, SqlitePool>,
     date: String,
     memo: String,
-    debit: i64,
-    credit: i64,
-    amount: String,
+    reference: Option<String>,
+    lines: Vec<Line>,
 ) -> Result<(), String> {
-    post(pool.inner(), date, memo, debit, credit, amount).await
+    post(pool.inner(), &date, &memo, reference.as_deref(), lines).await
 }
 
 async fn post(
     pool: &SqlitePool,
-    date: String,
-    memo: String,
-    debit: i64,
-    credit: i64,
-    amount: String,
+    date: &str,
+    memo: &str,
+    reference: Option<&str>,
+    lines: Vec<Line>,
 ) -> Result<(), String> {
-    let value =
-        paisa(amount.trim()).ok_or("Enter a positive NPR amount with up to two decimal places.")?;
-    if debit == credit || memo.trim().is_empty() {
-        return Err("Choose two different accounts and enter a description.".into());
+    let reference = reference.map(str::trim).filter(|value| !value.is_empty());
+    if reference.is_some_and(|value| value.chars().count() > 60) {
+        return Err("Use at most 60 characters for the reference.".into());
     }
-    // A single SQLite insert posts both sides or neither.
-    sqlx::query(
-        "INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
-        VALUES ((SELECT id FROM current_business),?,?,?,?,?)",
-    )
-    .bind(date)
-    .bind(memo.trim())
-    .bind(debit)
-    .bind(credit)
-    .bind(value)
-    .execute(pool)
-    .await
-    .map_err(|e| {
-        if matches!(e, sqlx::Error::Database(_)) {
-            "Check the posting date, accounts and description.".into()
-        } else {
-            error(e)
+    let memo = memo.trim();
+    if memo.is_empty() || memo.chars().count() > 200 || lines.len() < 2 {
+        return Err("Enter a description and at least two lines.".into());
+    }
+    let mut postings = std::collections::BTreeMap::new();
+    let mut total = 0i128;
+    for line in lines {
+        let amount = paisa(line.amount.trim())
+            .ok_or("Enter positive NPR amounts with up to two decimal places.")?;
+        let movement = match line.side {
+            Side::Debit => amount,
+            Side::Credit => -amount,
+        };
+        if postings.insert(line.account, movement).is_some() {
+            return Err("Combine amounts for the same account into one line.".into());
         }
-    })?;
-    Ok(())
+        total += i128::from(movement);
+    }
+    if total != 0 {
+        return Err("Total debits must equal total credits.".into());
+    }
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(error)?;
+    write_journal(&mut tx, date, memo, reference, postings).await?;
+    tx.commit().await.map_err(error)
+}
+
+pub(crate) async fn write_journal(
+    db: &mut sqlx::SqliteConnection,
+    date: &str,
+    memo: &str,
+    reference: Option<&str>,
+    postings: std::collections::BTreeMap<i64, i64>,
+) -> Result<i64, String> {
+    let (business, id): (i64, i64) = sqlx::query_as(
+        "SELECT id,(SELECT coalesce(max(id),0)+1 FROM journal_headers) FROM current_business",
+    )
+    .fetch_one(&mut *db)
+    .await
+    .map_err(error)?;
+    for (account, movement) in postings {
+        sqlx::query("INSERT INTO journal_postings(business_id,entry_id,account_id,movement) VALUES(?,?,?,?)")
+            .bind(business).bind(id).bind(account).bind(movement)
+            .execute(&mut *db).await.map_err(|_| "Check that each account belongs to this business.")?;
+    }
+    sqlx::query(
+        "INSERT INTO journal_headers(id,business_id,posted_on,memo,reference) VALUES(?,?,?,?,?)",
+    )
+    .bind(id)
+    .bind(business)
+    .bind(date)
+    .bind(memo)
+    .bind(reference)
+    .execute(&mut *db)
+    .await
+    .map_err(|_| "Check the posting date and journal lines.")?;
+    Ok(id)
+}
+
+#[cfg(test)]
+fn line(account: i64, side: Side, amount: &str) -> Line {
+    Line {
+        account,
+        side,
+        amount: amount.into(),
+    }
 }
 
 #[test]
@@ -185,38 +258,78 @@ fn posting_round_trip() {
         assert_eq!(before.accounts.len(), 11);
         let cash = before.accounts[0].0;
         let supplies = before.accounts[10].0;
-        for credit in [supplies, -1] {
-            assert!(
-                post(
-                    &pool,
-                    "2026-01-01".into(),
-                    "Invalid".into(),
-                    supplies,
-                    credit,
-                    "1".into()
-                )
+        use Side::*;
+        let bank = before.accounts[1].0;
+        let save = |lines| post(&pool, "2026-01-01", "Paper", Some("  R-42  "), lines);
+        for lines in [
+            vec![line(supplies, Debit, "1"), line(supplies, Credit, "1")],
+            vec![line(supplies, Debit, "1"), line(99999, Credit, "1")],
+            vec![line(supplies, Debit, "1"), line(bank, Credit, "0.99")],
+            vec![line(supplies, Debit, "0"), line(bank, Credit, "0")],
+        ] {
+            assert!(save(lines).await.is_err());
+        }
+        let split = || {
+            vec![
+                line(supplies, Debit, "100.05"),
+                line(cash, Credit, "60"),
+                line(bank, Credit, "40.05"),
+            ]
+        };
+        assert!(
+            post(&pool, "2026-02-30", "Invalid", None, split())
                 .await
                 .is_err()
-            );
-        }
-        post(
-            &pool,
-            "2026-01-01".into(),
-            "Paper".into(),
-            supplies,
-            cash,
-            "100.05".into(),
-        )
-        .await
-        .unwrap();
+        );
+        save(split()).await.unwrap();
         pool.close().await;
 
         // A restart should preserve exactly one entry and matching Dr/Cr balances.
         let pool = crate::database::open(&path).await.unwrap();
         let after = snapshot(&pool).await.unwrap();
         assert_eq!(after.entries.len(), 1);
-        assert_eq!(after.accounts[0].4, "-10005");
+        assert_eq!(after.accounts[0].4, "-6000");
+        assert_eq!(after.accounts[1].4, "-4005");
+        assert_eq!(after.entries[0].5, "10005");
+        assert!(after.entries[0].4.contains("Bank · 40.05"));
+        let profit: i64 = sqlx::query_scalar("SELECT profit_loss FROM reporting_daily")
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(profit, -10005);
+        for sql in [
+            "UPDATE journal_postings SET movement=1",
+            "DELETE FROM journal_headers",
+            "INSERT INTO journal_postings VALUES(1,1,3,10)",
+        ] {
+            assert!(sqlx::query(sql).execute(&pool).await.is_err());
+        }
         assert_eq!(after.accounts[10].4, "10005");
+
+        // The first source id overlaps the manual header id. Only the source
+        // journal should receive the expense reference.
+        sqlx::query(
+            "INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
+            SELECT id,'2026-01-02','Expense',?,?,100 FROM current_business",
+        )
+        .bind(supplies)
+        .bind(cash)
+        .execute(&pool)
+        .await
+        .unwrap();
+        sqlx::query("INSERT INTO expenses(entry_id) VALUES(1)")
+            .execute(&pool)
+            .await
+            .unwrap();
+        let mixed = snapshot(&pool).await.unwrap();
+        assert_eq!(mixed.entries.len(), 2);
+        assert_eq!(mixed.entries[1].7, "JV-000001");
+        assert_eq!(mixed.entries[1].8.as_deref(), Some("R-42"));
+        assert_eq!(mixed.entries[0].7, "JV-000002");
+        assert_eq!(mixed.entries[0].8, None);
+        assert_eq!(mixed.entries[0].6, Some(1));
+        assert_eq!(mixed.entries[1].6, None);
+        assert_eq!(mixed.accounts[10].4, "10105");
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     })

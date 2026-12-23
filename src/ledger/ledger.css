@@ -166,3 +166,26 @@
   margin-top: var(--space-1);
   color: rgb(var(--color-success));
 }
+
+.ledger .journal-line {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr) minmax(110px, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+.ledger .journal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+.ledger td:is(:nth-child(4), :nth-child(5)) {
+  white-space: pre-line;
+}
+@media (max-width: 850px) {
+  .ledger .journal-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -146,7 +146,9 @@ function App() {
     if (page === next) return;
     const editor = main.current?.querySelector("form[data-editor]");
     if (editor) {
-      if (editor.querySelector("button[type=submit]:disabled, button:not([type]):disabled")) return;
+      // A disabled submit button can also mean an incomplete journal.
+      const busy = editor.getAttribute("aria-busy");
+      if (busy === "true" || (busy === null && editor.querySelector("button[type=submit]:disabled, button:not([type]):disabled"))) return;
       setDestination(next);
       discard.current?.showModal();
       return;

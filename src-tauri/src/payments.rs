@@ -117,7 +117,7 @@ pub(crate) async fn post_payment(
     post(pool.inner(), payment).await
 }
 
-async fn post(pool: &SqlitePool, p: Payment) -> Result<i64, String> {
+pub(crate) async fn post(pool: &SqlitePool, p: Payment) -> Result<i64, String> {
     let cash = match p.method.as_str() {
         "Cash" => "1000",
         "Bank" => "1010",
