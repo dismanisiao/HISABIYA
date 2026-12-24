@@ -161,8 +161,13 @@
   }
 }
 
-.ledger .expense-ref {
-  display: block;
-  margin-top: var(--space-1);
-  color: rgb(var(--color-success));
-}
+
+.ledger .expense-ref { display: block; margin-top: var(--space-1); color: rgb(var(--color-success)); }
+.ledger .journal-lines { display: grid; gap: var(--space-3); }
+.ledger .journal-lines-heading { display: grid; gap: var(--space-1); }
+.ledger .journal-lines fieldset { display: grid; grid-template-columns: minmax(180px,2fr) repeat(2,minmax(120px,1fr)) auto; gap: var(--space-3); align-items: end; padding: var(--space-3); border: 1px solid rgb(var(--color-border)); border-radius: var(--radius-md); }
+.ledger .journal-lines legend { padding: 0 var(--space-2); color: rgb(var(--color-text-secondary)); font-size: var(--text-xs); }
+.ledger .journal-lines fieldset label { min-width: 0; }
+.ledger .journal-lines fieldset button { white-space: nowrap; }
+@media (max-width: 760px) { .ledger .journal-lines fieldset { grid-template-columns: 1fr 1fr; } .ledger .journal-lines fieldset label:first-of-type { grid-column: 1/-1; } }
+@media (max-width: 540px) { .ledger .journal-lines fieldset { grid-template-columns: 1fr; } .ledger .journal-lines fieldset label:first-of-type { grid-column: auto; } }
