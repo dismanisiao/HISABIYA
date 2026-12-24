@@ -49,8 +49,10 @@ pub(crate) struct Register {
 }
 
 #[tauri::command]
-pub(crate) async fn payment_register(pool: State<'_, SqlitePool>) -> Result<Register, String> {
-    register(pool.inner()).await.map_err(error)
+pub(crate) async fn payment_register(
+    state: State<'_, crate::workspace::WorkspaceDb>,
+) -> Result<Register, String> {
+    register(&state.pool()?).await.map_err(error)
 }
 
 async fn register(pool: &SqlitePool) -> Result<Register, sqlx::Error> {
@@ -111,10 +113,10 @@ async fn register(pool: &SqlitePool) -> Result<Register, sqlx::Error> {
 
 #[tauri::command]
 pub(crate) async fn post_payment(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     payment: Payment,
 ) -> Result<i64, String> {
-    post(pool.inner(), payment).await
+    post(&state.pool()?, payment).await
 }
 
 async fn post(pool: &SqlitePool, p: Payment) -> Result<i64, String> {

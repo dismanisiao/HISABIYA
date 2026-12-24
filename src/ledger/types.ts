@@ -16,5 +16,8 @@ export type Snapshot = {
     credit: string,
     paisa: string,
     expense: number | null,
+    reversalOf: number | null,
+    manualJournal: boolean,
+    reversed: boolean,
   ][];
 };
