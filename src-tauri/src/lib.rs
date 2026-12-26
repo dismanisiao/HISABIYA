@@ -7,6 +7,7 @@ mod payments;
 mod purchases;
 mod reports;
 mod sales;
+mod stock_changes;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -26,6 +27,8 @@ pub fn run() {
             inventory::products,
             inventory::create_product,
             inventory::stock_value,
+            stock_changes::post_stock_change,
+            stock_changes::add_product_unit,
             reports::trial_balance,
             ledger::create_account,
             expenses::record_expense,

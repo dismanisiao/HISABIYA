@@ -68,7 +68,7 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
     ).fetch_all(&mut *tx).await?;
     let movements: Vec<(i64, i64, String, String, i64)> = sqlx::query_as(
         "SELECT l.account_id,j.id,j.posted_on,j.memo,l.movement FROM journal_lines l
-         JOIN journal_entries j ON j.id=l.entry_id
+         JOIN journal_headers j ON j.id=l.entry_id
          WHERE j.business_id=(SELECT id FROM current_business) AND j.posted_on<=?
          ORDER BY j.posted_on,j.id",
     )
@@ -220,6 +220,32 @@ fn period_boundaries_and_net_balances() {
             "0"
         );
         assert!(calculate(&pool, "2026-03-01", "2026-02-28").await.is_err());
+        // Split a single payment across two expenses and two funding accounts.
+        let mut tx = pool.begin().await.unwrap();
+        sqlx::query("INSERT INTO journal_postings(business_id,entry_id,account_id,movement)
+            SELECT business_id,5,id,CASE code WHEN '5100' THEN 1001 WHEN '5200' THEN 499
+            WHEN '1000' THEN -1000 ELSE -500 END FROM accounts WHERE code IN ('5100','5200','1000','1010')")
+            .execute(&mut *tx).await.unwrap();
+        sqlx::query(
+            "INSERT INTO journal_headers(id,business_id,posted_on,memo)
+            SELECT 5,id,'2026-03-02','Split payment' FROM current_business",
+        )
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+        tx.commit().await.unwrap();
+        let split = calculate(&pool, "2026-03-02", "2026-03-02").await.unwrap();
+        assert_eq!(split.profit, "-1500");
+        assert_eq!(split.debits, split.credits);
+        assert_eq!(split.groups["asset"].closing, split.liabilities_and_equity);
+        assert_eq!(
+            split
+                .rows
+                .iter()
+                .filter(|r| r.history.len() == 1 && r.history[0].0 == 5)
+                .count(),
+            4
+        );
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     })

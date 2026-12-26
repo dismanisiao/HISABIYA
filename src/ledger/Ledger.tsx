@@ -1,6 +1,8 @@
-import { EntryFields } from "./Fields";
+import { initialLines, summarize } from "./journal";
+import { JournalLines } from "./JournalLines";
+import { ExpenseFields } from "./Fields";
 import type { Snapshot } from "./types";
-import { money } from "./format";
+import { localDate, money } from "./format";
 import { useEffect, useState, type FormEvent } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import "./ledger.css";
@@ -18,8 +20,12 @@ export default function Ledger() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("");
+  const [lines, setLines] = useState(initialLines);
+  const summary = summarize(lines);
+  const invalid = editing === "manual" && (!summary.complete || summary.difference !== 0n);
   const actions: Editor[] = ["manual", "expense"];
   function openForm(editor: Editor) {
+    setLines(initialLines());
     setEditing(editor);
     setError("");
     setMessage("");
@@ -43,7 +49,7 @@ export default function Ledger() {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !editing) return;
+    if (busy || !editing || invalid) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
     setBusy(true);
     setError("");
@@ -63,8 +69,9 @@ export default function Ledger() {
       } else
         await invoke("post_entry", {
           ...values,
-          debit: Number(values.debit),
-          credit: Number(values.credit),
+          lines: lines.map(({ account, amount, side }) => ({
+            account: Number(account), amount, side,
+          })),
         });
       // Close the form before refreshing so a failed read never suggests reposting.
       setEditing(null);
@@ -114,9 +121,25 @@ export default function Ledger() {
       )}
       {message && <p role="status">{message}</p>}
       {editing && data && (
-        <form data-editor="" onSubmit={save}>
+        <form data-editor="" aria-busy={busy} onSubmit={save}>
           <h2 className="wide">{labels[editing]}</h2>
-          <EntryFields data={data} expense={editing === "expense"} />
+          {editing === "expense" ? <ExpenseFields data={data} /> : (
+            <>
+              <label>
+                Date
+                <input required type="date" name="date" defaultValue={localDate()} />
+              </label>
+              <label>
+                Description
+                <input required name="memo" maxLength={200} placeholder="What was this entry for?" />
+              </label>
+              <label className="wide">
+                Reference (optional)
+                <input name="reference" maxLength={60} placeholder="Receipt or document number" />
+              </label>
+              <JournalLines accounts={data.accounts} lines={lines} update={setLines} summary={summary} />
+            </>
+          )}
           <div className="wide buttons">
             <button
               type="button"
@@ -128,12 +151,8 @@ export default function Ledger() {
             >
               Cancel
             </button>
-            <button disabled={busy} className="primary">
-              {busy
-                ? "Saving…"
-                : editing === "expense"
-                  ? "Post expense"
-                  : "Post entry"}
+            <button type="submit" disabled={busy || invalid} className="btn--primary">
+              {busy ? "Saving…" : editing === "expense" ? "Post expense" : "Post entry"}
             </button>
           </div>
         </form>
@@ -145,7 +164,7 @@ export default function Ledger() {
             <input
               type="search"
               aria-label="Search ledger"
-              placeholder="Search date, description or account"
+              placeholder="Search voucher, reference, date or account"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             />
@@ -164,6 +183,7 @@ export default function Ledger() {
                   <tr>
                     {[
                       "Date",
+                      "Voucher",
                       "Description",
                       "Debit",
                       "Credit",
@@ -175,9 +195,13 @@ export default function Ledger() {
                 </thead>
                 <tbody>
                   {rows.map(
-                    ([id, date, memo, debit, credit, amount, expense]) => (
+                    ([id, date, memo, debit, credit, amount, expense, voucher, reference]) => (
                       <tr key={id}>
                         <td>{date}</td>
+                        <td>
+                          {voucher}
+                          {reference && <small className="expense-ref">Ref. {reference}</small>}
+                        </td>
                         <td>
                           {memo}
                           {expense !== null && (
