@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1110" viewBox="0 0 1600 1110" font-family="DejaVu Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Hisabiya accounting data flow</title>
+<desc id="desc">A business user enters a transaction. Validation checks account and period rules. Posting writes the journal and related records atomically. A report request reads journal movements to calculate balances and prepare reports. NFRS integration is planned.</desc>
+<defs>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#466878"/></marker>
+</defs>
+<rect width="1600" height="1110" fill="#fbfcfa"/>
+<text x="56" y="51" font-size="17" fill="#116452" font-weight="700" text-anchor="start">HISABIYA     /     ACCOUNTING     /     LEVEL 1 DFD</text>
+<text x="56" y="112" font-size="42" fill="#132f3c" font-weight="700" text-anchor="start">From transaction to financial reports</text>
+<text x="1544" y="53" font-size="17" fill="#415e6b" font-weight="700" text-anchor="end">SCHEMA 15</text>
+<text x="1544" y="108" font-size="19" fill="#415e6b" font-weight="400" text-anchor="end">Local SQLite database</text>
+<path d="M56 143H1544" fill="none" stroke="#d4dfdf" stroke-width="2.4" />
+<rect x="56" y="196" width="316" height="104" rx="3" fill="#fff" stroke="#728a96" stroke-width="2" />
+<text x="214" y="237" font-size="22" fill="#132f3c" font-weight="700" text-anchor="middle">Business user</text>
+<text x="214" y="271" font-size="17" fill="#415e6b" font-weight="400" text-anchor="middle">Enter a transaction</text>
+<rect x="584" y="185" width="432" height="126" rx="22" fill="#e2f3eb" stroke="#90c9b2" stroke-width="2" />
+<text x="800" y="215" font-size="15" fill="#116452" font-weight="700" text-anchor="middle">PROCESS  1.0</text>
+<text x="800" y="250" font-size="24" fill="#116452" font-weight="700" text-anchor="middle">Validate transaction</text>
+<text x="800" y="282" font-size="18" fill="#132f3c" font-weight="400" text-anchor="middle">Check accounts, dates and amounts</text>
+<rect x="1228" y="192" width="316" height="112" rx="0" fill="#eaf2f9" stroke="none" stroke-width="2" />
+<path d="M1228 192h316 M1228 304h316 M1228 192v112" fill="none" stroke="#32648b" stroke-width="2.4" />
+<text x="1386" y="219" font-size="15" fill="#275d85" font-weight="700" text-anchor="middle">D1   /   SQLITE</text>
+<text x="1386" y="252" font-size="21" fill="#132f3c" font-weight="700" text-anchor="middle">Accounts and periods</text>
+<text x="1386" y="281" font-size="16" fill="#415e6b" font-weight="400" text-anchor="middle">Chart of accounts · Fiscal years</text>
+<path d="M372 248H584" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="478" y="230" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Entry details</text>
+<path d="M1228 248H1016" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1122" y="230" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Posting rules</text>
+<path d="M800 311V402" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="819" y="363" font-size="17" fill="#415e6b" font-weight="500" text-anchor="start">Validated entries</text>
+<rect x="584" y="402" width="432" height="126" rx="22" fill="#e2f3eb" stroke="#90c9b2" stroke-width="2" />
+<text x="800" y="432" font-size="15" fill="#116452" font-weight="700" text-anchor="middle">PROCESS  2.0</text>
+<text x="800" y="467" font-size="24" fill="#116452" font-weight="700" text-anchor="middle">Post balanced journal</text>
+<text x="800" y="499" font-size="18" fill="#132f3c" font-weight="400" text-anchor="middle">Commit all related records together</text>
+<rect x="56" y="409" width="316" height="112" rx="0" fill="#eaf2f9" stroke="none" stroke-width="2" />
+<path d="M56 409h316 M56 521h316 M56 409v112" fill="none" stroke="#32648b" stroke-width="2.4" />
+<text x="214" y="436" font-size="15" fill="#275d85" font-weight="700" text-anchor="middle">D2   /   SQLITE</text>
+<text x="214" y="469" font-size="21" fill="#132f3c" font-weight="700" text-anchor="middle">Business records</text>
+<text x="214" y="498" font-size="16" fill="#415e6b" font-weight="400" text-anchor="middle">Documents · Payments · Stock</text>
+<rect x="1228" y="409" width="316" height="112" rx="0" fill="#eaf2f9" stroke="none" stroke-width="2" />
+<path d="M1228 409h316 M1228 521h316 M1228 409v112" fill="none" stroke="#32648b" stroke-width="2.4" />
+<text x="1386" y="436" font-size="15" fill="#275d85" font-weight="700" text-anchor="middle">D3   /   SQLITE</text>
+<text x="1386" y="469" font-size="21" fill="#132f3c" font-weight="700" text-anchor="middle">Journal</text>
+<text x="1386" y="498" font-size="16" fill="#415e6b" font-weight="400" text-anchor="middle">Headers · Signed postings</text>
+<path d="M584 465H372" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="478" y="448" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Related records</text>
+<path d="M1016 465H1228" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1122" y="448" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Debits and credits</text>
+<path d="M56 575H1544" fill="none" stroke="#d4dfdf" stroke-width="2.4" />
+<rect x="56" y="635" width="316" height="104" rx="3" fill="#fff" stroke="#728a96" stroke-width="2" />
+<text x="214" y="676" font-size="22" fill="#132f3c" font-weight="700" text-anchor="middle">Business user</text>
+<text x="214" y="710" font-size="17" fill="#415e6b" font-weight="400" text-anchor="middle">Request a report</text>
+<rect x="584" y="624" width="432" height="126" rx="22" fill="#e2f3eb" stroke="#90c9b2" stroke-width="2" />
+<text x="800" y="654" font-size="15" fill="#116452" font-weight="700" text-anchor="middle">PROCESS  3.0</text>
+<text x="800" y="689" font-size="24" fill="#116452" font-weight="700" text-anchor="middle">Calculate balances</text>
+<text x="800" y="721" font-size="18" fill="#132f3c" font-weight="400" text-anchor="middle">Group movements by account and date</text>
+<path d="M372 687H584" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="478" y="669" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Reporting period</text>
+<path d="M1386 521V687H1016" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1195" y="669" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Dated journal lines</text>
+<path d="M800 750V842" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="819" y="802" font-size="17" fill="#415e6b" font-weight="500" text-anchor="start">Account balances and activity</text>
+<rect x="584" y="842" width="432" height="126" rx="22" fill="#e2f3eb" stroke="#90c9b2" stroke-width="2" />
+<text x="800" y="872" font-size="15" fill="#116452" font-weight="700" text-anchor="middle">PROCESS  4.0</text>
+<text x="800" y="907" font-size="24" fill="#116452" font-weight="700" text-anchor="middle">Prepare reports</text>
+<text x="800" y="939" font-size="18" fill="#132f3c" font-weight="400" text-anchor="middle">Use one trial balance calculation</text>
+<rect x="1228" y="827" width="316" height="156" rx="3" fill="white" stroke="#728a96" stroke-width="2" />
+<text x="1386" y="862" font-size="22" fill="#132f3c" font-weight="700" text-anchor="middle">Business user</text>
+<text x="1386" y="896" font-size="18" fill="#415e6b" font-weight="400" text-anchor="middle">Trial balance</text>
+<text x="1386" y="925" font-size="18" fill="#415e6b" font-weight="400" text-anchor="middle">Income statement</text>
+<text x="1386" y="954" font-size="18" fill="#415e6b" font-weight="400" text-anchor="middle">Balance sheet</text>
+<path d="M1016 905H1228" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1122" y="887" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Financial reports</text>
+<rect x="56" y="853" width="316" height="104" rx="19" fill="#fff8eb" stroke="#b58a47" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="214" y="893" font-size="22" fill="#865815" font-weight="700" text-anchor="middle">NFRS reporting</text>
+<text x="214" y="925" font-size="17" fill="#865815" font-weight="400" text-anchor="middle">Planned integration</text>
+<path d="M584 905H372" fill="none" stroke="#466878" stroke-width="2.4" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<text x="478" y="887" font-size="17" fill="#415e6b" font-weight="500" text-anchor="middle">Report data</text>
+<path d="M56 1025H1544" fill="none" stroke="#d4dfdf" stroke-width="2.4" />
+<text x="56" y="1070" font-size="18" fill="#415e6b" font-weight="400" text-anchor="start">Solid arrows show current data flows. The dashed arrow marks planned work.</text>
+<text x="1544" y="1070" font-size="18" fill="#116452" font-weight="700" text-anchor="end">All amounts are stored in integer paisa.</text></svg>

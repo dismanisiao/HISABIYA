@@ -35,3 +35,9 @@ while deterministic application code remains responsible for accounting
 calculations, inventory calculations, validation, and database changes.
 
 ------------------------------------------------------------------------
+
+## Architecture and database
+
+Start with the [project map](docs/project-overview.md). Follow a transaction in the
+[data flow diagrams](docs/architecture/accounting/dfd/dfd.md) or look up its tables in the
+[entity relationship diagrams](docs/architecture/accounting/schema-erd.md).
