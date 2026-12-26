@@ -50,6 +50,32 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
         )));
     }
 
+    // Schema 12 was used by another branch for journal_splits. That layout
+    // does not have the journal_headers created by our schema-12 migration,
+    // but user_version alone makes the regular runner believe it is present.
+    // Detect that known legacy shape and apply this branch's journal-lines
+    // conversion before continuing with migrations 13–16.
+    if version == 12 {
+        let has_headers: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='journal_headers')",
+        )
+        .fetch_one(&mut *tx)
+        .await?;
+        if !has_headers {
+            let has_legacy_splits: bool = sqlx::query_scalar(
+                "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='journal_splits')",
+            )
+            .fetch_one(&mut *tx)
+            .await?;
+            if !has_legacy_splits {
+                return Err(sqlx::Error::Protocol(
+                    "Unsupported HISABIYA schema 12 layout".into(),
+                ));
+            }
+            sqlx::raw_sql(MIGRATIONS[11]).execute(&mut *tx).await?;
+        }
+    }
+
     // Apply only missing migrations. Dropping an incomplete transaction rolls it back.
     for (index, script) in MIGRATIONS.iter().enumerate().skip(version as usize) {
         sqlx::raw_sql(*script).execute(&mut *tx).await?;
@@ -70,6 +96,104 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn upgrades_legacy_double_entry_schema_twelve_without_losing_split_postings() {
+        tauri::async_runtime::block_on(async {
+            let path = std::env::temp_dir()
+                .join(format!("hisabiya-legacy-v12-compat-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&path);
+            std::fs::create_dir(&path).unwrap();
+            let mut raw = sqlx::SqliteConnection::connect_with(
+                &SqliteConnectOptions::new()
+                    .filename(path.join("hisabiya.sqlite3"))
+                    .create_if_missing(true)
+                    .foreign_keys(true),
+            )
+            .await
+            .unwrap();
+            for script in &MIGRATIONS[..11] {
+                sqlx::raw_sql(*script).execute(&mut raw).await.unwrap();
+            }
+            sqlx::query(
+                "INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa)
+                SELECT b.id,'2026-01-01','Old two-line entry',a.id,e.id,10000
+                FROM current_business b JOIN accounts a ON a.business_id=b.id AND a.code='1000'
+                JOIN accounts e ON e.business_id=b.id AND e.code='3000'",
+            )
+            .execute(&mut raw)
+            .await
+            .unwrap();
+            sqlx::query(
+                "INSERT INTO accounts(business_id,code,name,kind)
+                SELECT id,'5300','Supplies','expense' FROM current_business",
+            )
+            .execute(&mut raw)
+            .await
+            .unwrap();
+            sqlx::raw_sql(include_str!(
+                "../tests/fixtures/012_legacy_multi_split_journals.sql"
+            ))
+            .execute(&mut raw)
+            .await
+            .unwrap();
+            sqlx::query("INSERT INTO journal_entries(business_id,posted_on,memo,debit_id,credit_id,paisa,split_count)
+                SELECT b.id,'2026-01-02','Old three-line entry',e.id,a.id,12505,3
+                FROM current_business b JOIN accounts a ON a.business_id=b.id AND a.code='1000'
+                JOIN accounts e ON e.business_id=b.id AND e.code='5300'")
+                .execute(&mut raw)
+                .await
+                .unwrap();
+            sqlx::query("INSERT INTO journal_splits(entry_id,business_id,line_number,account_id,movement)
+                SELECT (SELECT max(id) FROM journal_entries),b.id,1,a.id,12505 FROM current_business b JOIN accounts a ON a.business_id=b.id AND a.code='5300'
+                UNION ALL SELECT (SELECT max(id) FROM journal_entries),b.id,2,a.id,-10000 FROM current_business b JOIN accounts a ON a.business_id=b.id AND a.code='1000'
+                UNION ALL SELECT (SELECT max(id) FROM journal_entries),b.id,3,a.id,-2505 FROM current_business b JOIN accounts a ON a.business_id=b.id AND a.code='2000'")
+                .execute(&mut raw)
+                .await
+                .unwrap();
+            raw.close().await.unwrap();
+
+            let upgraded = open(&path).await.unwrap();
+            let version: i64 = sqlx::query_scalar("PRAGMA user_version")
+                .fetch_one(&upgraded)
+                .await
+                .unwrap();
+            let old_two_line_postings: Vec<(String, i64)> = sqlx::query_as(
+                "SELECT a.code,l.movement FROM journal_lines l JOIN accounts a ON a.id=l.account_id
+                 WHERE l.entry_id=1 ORDER BY a.code",
+            )
+            .fetch_all(&upgraded)
+            .await
+            .unwrap();
+            let original_postings: Vec<(String, i64)> = sqlx::query_as(
+                "SELECT a.code,l.movement FROM journal_lines l JOIN accounts a ON a.id=l.account_id
+                 WHERE l.entry_id=2 ORDER BY l.movement DESC",
+            )
+            .fetch_all(&upgraded)
+            .await
+            .unwrap();
+            let headers: i64 = sqlx::query_scalar("SELECT count(*) FROM journal_headers")
+                .fetch_one(&upgraded)
+                .await
+                .unwrap();
+            assert_eq!(version, SCHEMA_VERSION);
+            assert_eq!(headers, 2);
+            assert_eq!(
+                old_two_line_postings,
+                vec![("1000".into(), 10000), ("3000".into(), -10000)]
+            );
+            assert_eq!(
+                original_postings,
+                vec![
+                    ("5300".into(), 12505),
+                    ("2000".into(), -2505),
+                    ("1000".into(), -10000)
+                ]
+            );
+            upgraded.close().await;
+            std::fs::remove_dir_all(path).unwrap();
+        });
+    }
 
     #[test]
     fn upgrades_preserve_postings_and_balances() {
