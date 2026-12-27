@@ -121,6 +121,19 @@ pub(crate) fn workspace_info(state: State<'_, WorkspaceDb>) -> Result<WorkspaceI
 }
 
 #[tauri::command]
+pub(crate) async fn business_name(state: State<'_, WorkspaceDb>) -> Result<String, String> {
+    database::business_name(&state.pool()?).await
+}
+
+#[tauri::command]
+pub(crate) async fn save_business_name(
+    state: State<'_, WorkspaceDb>,
+    name: String,
+) -> Result<String, String> {
+    database::save_business_name(&state.pool()?, &name).await
+}
+
+#[tauri::command]
 pub(crate) async fn create_workspace_file(
     state: State<'_, WorkspaceDb>,
     path: String,

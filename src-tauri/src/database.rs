@@ -103,6 +103,33 @@ pub(crate) async fn open_file(path: &Path) -> Result<SqlitePool, sqlx::Error> {
     Ok(pool)
 }
 
+/// Return the business profile stored in this exact workspace database.
+pub(crate) async fn business_name(pool: &SqlitePool) -> Result<String, String> {
+    sqlx::query_scalar("SELECT name FROM current_business")
+        .fetch_optional(pool)
+        .await
+        .map_err(|error| format!("Could not read business name: {error}"))?
+        .ok_or_else(|| "This workspace does not have a business profile yet.".into())
+}
+
+/// Update only the current business row; the name travels with its database file.
+pub(crate) async fn save_business_name(pool: &SqlitePool, name: &str) -> Result<String, String> {
+    let name = name.trim();
+    if name.is_empty() || name.chars().count() > 120 {
+        return Err("Enter a business name between 1 and 120 characters.".into());
+    }
+    let result =
+        sqlx::query("UPDATE businesses SET name=?1 WHERE id=(SELECT id FROM current_business)")
+            .bind(name)
+            .execute(pool)
+            .await
+            .map_err(|error| format!("Could not save business name: {error}"))?;
+    if result.rows_affected() != 1 {
+        return Err("This workspace does not have a business profile to update.".into());
+    }
+    Ok(name.to_owned())
+}
+
 /// Create a new database file, then apply the normal forward-only migrations.
 pub(crate) async fn create_file(path: &Path) -> Result<SqlitePool, String> {
     if let Some(parent) = path
@@ -474,6 +501,37 @@ mod tests {
             copied.close().await;
             std::fs::remove_file(source_path).unwrap();
             std::fs::remove_file(copy_path).unwrap();
+        });
+    }
+
+    #[test]
+    fn business_names_belong_to_individual_workspace_files() {
+        tauri::async_runtime::block_on(async {
+            let root = std::env::temp_dir();
+            let first_path = root.join(format!(
+                "hisabiya-name-first-{}.hisabiya",
+                std::process::id()
+            ));
+            let second_path = root.join(format!(
+                "hisabiya-name-second-{}.hisabiya",
+                std::process::id()
+            ));
+            let _ = std::fs::remove_file(&first_path);
+            let _ = std::fs::remove_file(&second_path);
+            let first = create_file(&first_path).await.unwrap();
+            let second = create_file(&second_path).await.unwrap();
+            save_business_name(&first, "First Shop").await.unwrap();
+            save_business_name(&second, "Second Shop").await.unwrap();
+            first.close().await;
+            second.close().await;
+            let first = open_existing_file(&first_path).await.unwrap();
+            let second = open_existing_file(&second_path).await.unwrap();
+            assert_eq!(business_name(&first).await.unwrap(), "First Shop");
+            assert_eq!(business_name(&second).await.unwrap(), "Second Shop");
+            first.close().await;
+            second.close().await;
+            std::fs::remove_file(first_path).unwrap();
+            std::fs::remove_file(second_path).unwrap();
         });
     }
 }

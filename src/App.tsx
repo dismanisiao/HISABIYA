@@ -47,7 +47,8 @@ function App() {
   const [prompt, setPrompt] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [promptResult, setPromptResult] = useState("");
-  const [businessName, setBusinessName] = useState("Kathmandu Mini Mart");
+  const [businessName, setBusinessName] = useState("");
+  const [businessNameMessage, setBusinessNameMessage] = useState("");
   const [workspaceName, setWorkspaceName] = useState(() => isTauri() ? "Loading workspace…" : "Desktop app required");
   const [workspaceError, setWorkspaceError] = useState("");
   const [workspaceGeneration, setWorkspaceGeneration] = useState(0);
@@ -57,7 +58,22 @@ function App() {
     invoke<{ name: string }>("workspace_info")
       .then(info => setWorkspaceName(info.name))
       .catch(error => setWorkspaceError(String(error)));
-  }, []);
+    invoke<string>("business_name")
+      .then(name => setBusinessName(name))
+      .catch(error => setBusinessNameMessage(String(error)));
+  }, [workspaceGeneration]);
+
+  async function saveBusinessName() {
+    if (!isTauri()) return;
+    setBusinessNameMessage("");
+    try {
+      const saved = await invoke<string>("save_business_name", { name: businessName });
+      setBusinessName(saved);
+      setBusinessNameMessage("Business name saved in this workspace file.");
+    } catch (error) {
+      setBusinessNameMessage(String(error));
+    }
+  }
 
   async function chooseWorkspace(action: "new" | "open" | "save") {
     if (!isTauri()) {
@@ -82,6 +98,7 @@ function App() {
         const info = await invoke<{ name: string }>(action === "new" ? "create_workspace_file" : "save_workspace_as", { path: selected });
         setWorkspaceName(info.name);
       }
+      setBusinessName("");
       setWorkspaceGeneration(value => value + 1);
       switchPage("Home");
     } catch (error) {
@@ -413,7 +430,11 @@ function App() {
         {page === "Settings" && (
           <div className="settings-form">
             <label htmlFor="business-name">Business name</label>
-            <input id="business-name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
+            <div className="settings-business-name">
+              <input id="business-name" value={businessName} maxLength={120} onChange={(e) => setBusinessName(e.target.value)} />
+              <button type="button" onClick={() => void saveBusinessName()}>Save business name to this file</button>
+              {businessNameMessage && <div className="workspace-file-error" role="status">{businessNameMessage}</div>}
+            </div>
             <label htmlFor="currency">Currency</label>
             <input id="currency" value="NPR — Nepalese Rupee" readOnly />
             <label htmlFor="application">Application</label>
@@ -424,7 +445,7 @@ function App() {
               <option value="light">Light</option>
               <option value="dark">Dark</option>
             </select>
-            <p>Theme preference is saved on this device. Business profile settings are not saved yet.</p>
+            <p>Theme preference is saved on this device. The business name is saved inside the open accounting file.</p>
             <section className="settings-workspace" aria-labelledby="workspace-files-heading">
               <h2 id="workspace-files-heading">Accounting file</h2>
               <p>Your books are stored in a local HISABIYA workspace file. Changes are saved automatically.</p>

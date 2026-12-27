@@ -716,6 +716,22 @@
   font-weight: var(--font-weight-medium);
 }
 
+.settings-business-name {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-business-name > button {
+  justify-self: start;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 8px;
+  color: rgb(var(--color-text-primary));
+  background: rgb(var(--color-bg));
+  cursor: pointer;
+}
+
 .settings-form :is(input, select) {
   width: 100%;
   min-width: 0;

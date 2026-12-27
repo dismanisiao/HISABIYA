@@ -17,6 +17,8 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             workspace::workspace_info,
+            workspace::business_name,
+            workspace::save_business_name,
             workspace::create_workspace_file,
             workspace::open_workspace_file,
             workspace::save_workspace_as,
