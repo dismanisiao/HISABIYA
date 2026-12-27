@@ -109,6 +109,27 @@ fn purchase_sale_and_reconciliation() {
         assert_eq!(totals, (0, 0, 8));
         assert_eq!(history(&pool).await.unwrap().len(), 3);
         assert_eq!(summary(&pool).await.unwrap().1, "77500");
+
+        // Reconcile the actual purchase and invoice paths to the statement payload.
+        let statements = crate::reports::sme::load(&pool, "", "2025-02-28", "", "")
+            .await
+            .unwrap();
+        let report = serde_json::to_value(statements).unwrap();
+        let current = &report["current"];
+        assert_eq!(current["warnings"], serde_json::json!([]));
+        for (code, expected) in [
+            ("I01", "302500"),
+            ("I02", "222000"),
+            ("I13", "80500"),
+            ("P06", "77500"),
+            ("P21", "2000"),
+            ("E09", "80500"),
+            ("P10", "82500"),
+            ("P24", "82500"),
+            ("F21", "5000"),
+        ] {
+            assert_eq!(current["values"][code], expected, "{code}");
+        }
         pool.close().await;
         std::fs::remove_dir_all(path).unwrap();
     })

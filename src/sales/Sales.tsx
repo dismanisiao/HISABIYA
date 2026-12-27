@@ -17,7 +17,12 @@ type Props = {
     page: "Transactions" | "Inventory" | "Contacts" | "Purchases",
   ) => void;
 };
-type Data = { customers: Contact[]; products: Product[]; history: Invoice[] };
+type Data = {
+  hasSupplier: boolean;
+  customers: Contact[];
+  products: Product[];
+  history: Invoice[];
+};
 
 export default function Sales({ initial, navigate, receive }: Props) {
   const [editing, setEditing] = useState(initial === "new");
@@ -41,6 +46,7 @@ export default function Sales({ initial, navigate, receive }: Props) {
         .then(([contacts, products, history]) => {
           if (active)
             setData({
+              hasSupplier: contacts.some((c) => c.supplier),
               customers: contacts.filter((c) => c.customer),
               products,
               history,
@@ -65,6 +71,7 @@ export default function Sales({ initial, navigate, receive }: Props) {
     setCredit(false);
     refresh();
   }
+  const inStock = data?.products.some((p) => p.quantity > 0);
   const current = data?.history.find((i) => i.id === selected);
   const filtered = data?.history.filter(
     (i) =>
@@ -105,9 +112,30 @@ export default function Sales({ initial, navigate, receive }: Props) {
           close={() => setSelected(undefined)}
         />
       ) : editing ? (
-        !data.customers.length || !data.products.some((p) => p.quantity > 0) ? (
+        !data.customers.length || !inStock ? (
           <div className="empty">
-            You need a customer and available stock to post a sale.
+            {!data.customers.length && (
+              <p>Add a contact with the Customer role to invoice a sale.</p>
+            )}
+            {!data.products.length ? (
+              <p>
+                Add a product with opening stock or record a purchase after
+                adding it.
+              </p>
+            ) : (
+              !inStock && (
+                <p>
+                  {data.customers.length > 0 && "Your customer list is ready. "}
+                  {data.products.length === 1
+                    ? "Your product has"
+                    : "All " + data.products.length + " products have"}{" "}
+                  zero available stock.
+                  {data.hasSupplier
+                    ? " Record a purchase bill to receive stock before selling."
+                    : " Add a supplier in Customers & suppliers, then record the stock received in Purchase bills."}
+                </p>
+              )
+            )}
             <div className="tools">
               {!data.customers.length && (
                 <button onClick={() => navigate("Contacts")}>
@@ -119,11 +147,16 @@ export default function Sales({ initial, navigate, receive }: Props) {
                   Add a product
                 </button>
               ) : (
-                !data.products.some((p) => p.quantity > 0) && (
+                !inStock &&
+                (data.hasSupplier ? (
                   <button onClick={() => navigate("Purchases")}>
                     Record a purchase
                   </button>
-                )
+                ) : (
+                  <button onClick={() => navigate("Contacts")}>
+                    Add a supplier
+                  </button>
+                ))
               )}
               <button onClick={() => setEditing(false)}>
                 Back to invoices
