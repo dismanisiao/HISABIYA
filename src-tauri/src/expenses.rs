@@ -1,5 +1,6 @@
 //! Immediately paid operating expenses. Inventory purchases use a different service.
 use crate::ledger::{error, paisa};
+use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 
 #[derive(serde::Deserialize)]
@@ -13,10 +14,10 @@ pub(crate) struct Expense {
 
 #[tauri::command]
 pub(crate) async fn record_expense(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, WorkspaceDb>,
     expense: Expense,
 ) -> Result<i64, String> {
-    post(pool.inner(), expense).await
+    post(&state.pool()?, expense).await
 }
 
 async fn post(pool: &SqlitePool, expense: Expense) -> Result<i64, String> {
