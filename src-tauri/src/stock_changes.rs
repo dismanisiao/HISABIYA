@@ -407,3 +407,18 @@ mod tests {
         })
     }
 }
+
+#[tauri::command]
+pub(crate) async fn stock_options(pool: tauri::State<'_, SqlitePool>, product: i64)
+    -> Result<Vec<(String,i64,String)>, String> {
+    sqlx::query_as("SELECT 'unit',u.id,u.name||' ('||r.numerator||'/'||r.denominator||')'
+        FROM product_units r JOIN units u ON u.id=r.unit_id JOIN products p ON p.id=r.product_id
+        WHERE p.business_id=(SELECT id FROM current_business) AND p.id=?1
+        UNION ALL SELECT 'sales_return',sale_id,'Sale #'||sale_id||' · '||posted_on
+        FROM sale_items i JOIN sale_register s ON i.sale_id=s.id
+        WHERE s.business_id=(SELECT id FROM current_business) AND i.product_id=?1
+        UNION ALL SELECT 'purchase_return',purchase_id,'Purchase #'||purchase_id||' · '||posted_on
+        FROM purchase_items i JOIN purchase_register p ON i.purchase_id=p.id
+        WHERE p.business_id=(SELECT id FROM current_business) AND i.product_id=?1")
+        .bind(product).fetch_all(pool.inner()).await.map_err(error)
+}

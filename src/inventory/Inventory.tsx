@@ -1,3 +1,4 @@
+import StockAction from "./StockAction";
 import { useEffect, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { money } from "../ledger/format";
@@ -50,7 +51,7 @@ export function StockValue() {
   );
 }
 
-function RegisterRow({ item }: { item: Product }) {
+function RegisterRow({ item, saved }: { item: Product; saved: (message: string) => void }) {
   const [expanded, setExpanded] = useState(false);
   const low = item.quantity <= item.reorder;
   return (
@@ -85,6 +86,7 @@ function RegisterRow({ item }: { item: Product }) {
       {expanded && (
         <tr>
           <td colSpan={5} className="history">
+            <StockAction product={item.id} base={item.unit} saved={saved} />
             <strong>Stock movements · {item.name}</strong>
             {!item.history.length ? (
               <p>No movements recorded.</p>
@@ -230,7 +232,7 @@ export default function Inventory({ add }: { add: boolean }) {
                 </thead>
                 <tbody>
                   {visible.map((item) => (
-                    <RegisterRow key={item.id} item={item} />
+                    <RegisterRow key={item.id} item={item} saved={(note) => { setMessage(note); refresh(); }} />
                   ))}
                 </tbody>
                 <tfoot>
