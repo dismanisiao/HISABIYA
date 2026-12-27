@@ -23,6 +23,8 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/014_organization.sql"),
     include_str!("../migrations/015_stock_changes.sql"),
     include_str!("../migrations/016_restore_starter_mappings.sql"),
+    include_str!("../migrations/017_controls.sql"),
+    include_str!("../migrations/018_audit.sql"),
 ];
 const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
@@ -96,6 +98,55 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sme_template_matches_documentation_and_maps_new_vat_accounts() {
+        tauri::async_runtime::block_on(async {
+            let path = std::env::temp_dir().join(format!("hisabiya-sme-{}", std::process::id()));
+            let pool = open(&path).await.unwrap();
+            let doc = include_str!("../../docs/architecture/accounting/reporting-formulas.md");
+            let rows: Vec<(String, String)> = sqlx::query_as(
+                "SELECT line_code, label FROM report_lines WHERE framework='NFRS_SME_2017'",
+            )
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+            assert_eq!(rows.len(), 99);
+            for (code, label) in rows {
+                assert!(
+                    doc.replace("**", "")
+                        .contains(&format!("| {code} | {label} |"))
+                );
+            }
+            let formulas: Vec<String> = sqlx::query_scalar(
+                "SELECT formula FROM reporting_formulas WHERE code GLOB 'NFRS_SME_2017.*'",
+            )
+            .fetch_all(&pool)
+            .await
+            .unwrap();
+            assert_eq!(formulas.len(), 41);
+            for formula in formulas {
+                assert!(doc.contains(&format!("| {formula} |")));
+            }
+            sqlx::query(
+                "INSERT INTO accounts(business_id,code,name,kind)
+                         SELECT id,'2100','VAT payable','liability' FROM current_business",
+            )
+            .execute(&pool)
+            .await
+            .unwrap();
+            let line: String = sqlx::query_scalar(
+                "SELECT line_code FROM reporting_mappings m JOIN accounts a ON a.id=m.account_id
+                 WHERE a.code='2100' AND m.framework='NFRS_SME_2017'",
+            )
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            assert_eq!(line, "P21");
+            pool.close().await;
+            std::fs::remove_dir_all(path).unwrap();
+        });
+    }
 
     #[test]
     fn upgrades_legacy_double_entry_schema_twelve_without_losing_split_postings() {
