@@ -1,3 +1,4 @@
+import Periods from "./ledger/Periods";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
 import { useSalesSummary } from "./sales/useSalesSummary";
@@ -359,15 +360,6 @@ function App() {
           ← Back to workspace
         </button>
         <h1>{page}</h1>
-        <p className="page-description">{page === "NFRS" ? "Financial reporting for Nepalese businesses." : "Manage your local workspace preferences."}</p>
-
-        {page === "NFRS" && (
-          <section className="page-empty">
-            <strong>NFRS reporting is not available in this build yet</strong>
-            <p>The reporting work is in progress; the existing accounting screens remain available under Reports.</p>
-          </section>
-        )}
-
         {page === "Settings" && (
           <div className="settings-form">
             <label htmlFor="business-name">Business name</label>
@@ -383,6 +375,7 @@ function App() {
               <option value="dark">Dark</option>
             </select>
             <p>Theme preference is saved on this device. Business profile settings are not saved yet.</p>
+            <Periods />
           </div>
         )}
       </div>

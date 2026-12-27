@@ -5,12 +5,14 @@ export const tabs = [
   "Balance Sheet",
   "Reports",
   "Income Statement",
+  "NFRS",
 ] as const;
 export type BookPage = (typeof tabs)[number];
 export function isBookPage(page: string): page is BookPage {
   return tabs.some((tab) => tab === page);
 }
 export function title(page: BookPage) {
+  if (page === "NFRS") return "NFRS for SMEs";
   return page === "Reports" ? "Trial Balance" : page;
 }
 
