@@ -1,5 +1,6 @@
 //! All four accounting views use the same ledger snapshot and integer paisa.
 use sqlx::SqlitePool;
+pub(crate) mod sme;
 
 #[derive(serde::Serialize)]
 pub(crate) struct TrialBalance {
@@ -49,6 +50,16 @@ pub(crate) async fn trial_balance(
 
 async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBalance, sqlx::Error> {
     let mut tx = pool.begin().await?;
+    let result = snapshot(&mut tx, start, end).await?;
+    tx.commit().await?;
+    Ok(result)
+}
+
+async fn snapshot(
+    tx: &mut sqlx::SqliteConnection,
+    start: &str,
+    end: &str,
+) -> Result<TrialBalance, sqlx::Error> {
     // A blank start includes all prior activity. The end date is mandatory.
     let valid: bool = sqlx::query_scalar(
         "SELECT length(?2)=10 AND date(?2,'+0 days') IS ?2
@@ -75,8 +86,6 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
     .bind(end)
     .fetch_all(&mut *tx)
     .await?;
-    tx.commit().await?;
-
     // Group once, then sum integer paisa using wider totals than individual postings.
     let mut grouped = std::collections::HashMap::new();
     for (account, id, date, memo, value) in movements {
