@@ -301,3 +301,7 @@ This is a big project. **Do not try to understand or finish it all today.** Work
 5. **Commit and push** when you're done
 
 When you're ready for the next session, just ask and we'll pick up from here. Good luck — you're building a real accounting system, one step at a time!
+
+## SQLite schema 18
+
+See the [database operations guide](docs/architecture/accounting/operations.md) and [physical ER diagram](docs/architecture/accounting/schema.md).
