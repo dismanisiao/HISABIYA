@@ -1,4 +1,5 @@
 //! Commands for the current business. SQL stays behind the Tauri boundary.
+use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 use tauri::State;
 
@@ -22,8 +23,8 @@ pub(crate) struct Ledger {
 }
 
 #[tauri::command]
-pub(crate) async fn ledger(pool: State<'_, SqlitePool>) -> Result<Ledger, String> {
-    snapshot(pool.inner()).await
+pub(crate) async fn ledger(state: State<'_, WorkspaceDb>) -> Result<Ledger, String> {
+    snapshot(&state.pool()?).await
 }
 
 async fn snapshot(pool: &SqlitePool) -> Result<Ledger, String> {
@@ -79,12 +80,12 @@ pub(crate) fn error(e: sqlx::Error) -> String {
 
 #[tauri::command]
 pub(crate) async fn create_account(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, WorkspaceDb>,
     code: String,
     name: String,
     kind: String,
 ) -> Result<(), String> {
-    add_account(pool.inner(), code, name, kind).await
+    add_account(&state.pool()?, code, name, kind).await
 }
 
 async fn add_account(
@@ -148,13 +149,13 @@ enum Side {
 
 #[tauri::command]
 pub(crate) async fn post_entry(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, WorkspaceDb>,
     date: String,
     memo: String,
     reference: Option<String>,
     lines: Vec<Line>,
 ) -> Result<(), String> {
-    post(pool.inner(), &date, &memo, reference.as_deref(), lines).await
+    post(&state.pool()?, &date, &memo, reference.as_deref(), lines).await
 }
 
 async fn post(

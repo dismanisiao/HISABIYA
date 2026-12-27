@@ -1,5 +1,6 @@
 //! Invoice posting with exact moving-average cost and a single SQLite transaction.
 use crate::ledger::{error, nonnegative_paisa, paisa};
+use crate::workspace::WorkspaceDb;
 use sqlx::{Row, SqliteConnection, SqlitePool};
 use tauri::State;
 
@@ -25,10 +26,10 @@ struct Item {
 
 #[tauri::command]
 pub(crate) async fn post_sale(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, WorkspaceDb>,
     invoice: Invoice,
 ) -> Result<i64, String> {
-    post(pool.inner(), invoice).await
+    post(&state.pool()?, invoice).await
 }
 
 // Round the extended cost once, half up, so the final unit clears the remaining value.
@@ -221,8 +222,8 @@ pub(crate) struct Record {
 }
 
 #[tauri::command]
-pub(crate) async fn sales_history(pool: State<'_, SqlitePool>) -> Result<Vec<Record>, String> {
-    history(pool.inner()).await.map_err(error)
+pub(crate) async fn sales_history(state: State<'_, WorkspaceDb>) -> Result<Vec<Record>, String> {
+    history(&state.pool()?).await.map_err(error)
 }
 
 async fn history(pool: &SqlitePool) -> Result<Vec<Record>, sqlx::Error> {
@@ -271,8 +272,10 @@ mod tests;
 // Sales reflect this month after discounts and before VAT. Receivables carry
 // forward across months and include the VAT owed by credit customers.
 #[tauri::command]
-pub(crate) async fn sales_summary(pool: State<'_, SqlitePool>) -> Result<(String, String), String> {
-    summary(pool.inner()).await.map_err(error)
+pub(crate) async fn sales_summary(
+    state: State<'_, WorkspaceDb>,
+) -> Result<(String, String), String> {
+    summary(&state.pool()?).await.map_err(error)
 }
 
 async fn summary(pool: &SqlitePool) -> Result<(String, String), sqlx::Error> {

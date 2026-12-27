@@ -8,12 +8,18 @@ mod purchases;
 mod reports;
 mod sales;
 mod stock_changes;
+mod workspace;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
+            workspace::workspace_info,
+            workspace::create_workspace_file,
+            workspace::open_workspace_file,
+            workspace::save_workspace_as,
             ledger::ledger,
             payments::payment_register,
             payments::post_payment,
@@ -44,8 +50,10 @@ pub fn run() {
             }
             // Finish migrations before the UI can request business data.
             let directory = app.path().app_local_data_dir()?;
-            let pool = tauri::async_runtime::block_on(database::open(&directory))?;
-            app.manage(pool);
+            let workspace =
+                tauri::async_runtime::block_on(workspace::WorkspaceDb::open(&directory))
+                    .map_err(std::io::Error::other)?;
+            app.manage(workspace);
             Ok(())
         })
         .run(tauri::generate_context!())

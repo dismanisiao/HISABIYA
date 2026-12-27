@@ -1,5 +1,6 @@
 //! Stock corrections and returns share one write lock with their journal.
 use crate::ledger::{error, paisa, write_journal};
+use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -7,13 +8,13 @@ const MAX: i64 = 99_999_999_999_999;
 
 #[tauri::command]
 pub(crate) async fn add_product_unit(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, WorkspaceDb>,
     product: i64,
     name: String,
     numerator: i64,
     denominator: i64,
 ) -> Result<i64, String> {
-    unit(pool.inner(), product, name.trim(), numerator, denominator).await
+    unit(&state.pool()?, product, name.trim(), numerator, denominator).await
 }
 
 async fn unit(
@@ -73,10 +74,10 @@ struct Item {
 
 #[tauri::command]
 pub(crate) async fn post_stock_change(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, WorkspaceDb>,
     change: Change,
 ) -> Result<i64, String> {
-    post(pool.inner(), change).await
+    post(&state.pool()?, change).await
 }
 
 // Cumulative rounding ensures that the final return clears every remaining paisa.
