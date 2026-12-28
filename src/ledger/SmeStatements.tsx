@@ -1,5 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { readDraft, spreadsheet, type Draft } from "./smeDraft";
 import { money } from "./format";
 
@@ -123,6 +123,28 @@ function Equity({
   );
 }
 
+const statements = [
+  ["financial_position", "Balance sheet", "Total assets", "P10"],
+  ["profit_or_loss", "Profit and loss", "Net profit / (loss)", "I13"],
+  ["cash_flows", "Cash flow", "Closing cash", "F21"],
+  ["changes_in_equity", "Changes in equity", "Closing equity", "E09"],
+] as const;
+
+const sections: Record<string, string> = {
+  P01: "Non-current assets",
+  P05: "Current assets",
+  P11: "Equity",
+  P15: "Non-current liabilities",
+  P18: "Current liabilities",
+  I01: "Sales and cost of sales",
+  I04: "Operating income and expenses",
+  I09: "Finance and tax",
+  F01: "Operating activities",
+  F08: "Investing activities",
+  F12: "Financing activities",
+  F18: "Cash and cash equivalents",
+};
+
 function Schedule({
   report,
   notes,
@@ -212,15 +234,22 @@ function Schedule({
         </thead>
         <tbody>
           {lines.map((l) => (
-            <tr key={l.code} className={l.formula ? "book-group" : ""}>
-              <td>
-                <small>{l.code}</small>
-                <Label line={l} period={current} />
-              </td>
-              <td>{l.note}</td>
-              <td>{amount(current.values[l.code])}</td>
-              {prior && <td>{amount(prior.values[l.code])}</td>}
-            </tr>
+            <Fragment key={l.code}>
+              {sections[l.code] && (
+                <tr className="statement-section">
+                  <th colSpan={prior ? 4 : 3}>{sections[l.code]}</th>
+                </tr>
+              )}
+              <tr className={l.formula ? "book-group" : ""}>
+                <td>
+                  <small>{l.code}</small>
+                  <Label line={l} period={current} />
+                </td>
+                <td>{l.note}</td>
+                <td>{amount(current.values[l.code])}</td>
+                {prior && <td>{amount(prior.values[l.code])}</td>}
+              </tr>
+            </Fragment>
           ))}
         </tbody>
       </table>
@@ -453,18 +482,41 @@ export function StatementView({
           <h2>{report.business}</h2>
           <small>Draft · NFRS for SMEs 2017 · NPR</small>
         </div>
-        <select
-          aria-label="Financial statement"
-          value={selected}
-          onChange={(e) => choose(e.target.value)}
-        >
-          {[...options].map(([id, title]) => (
-            <option key={id} value={id}>
-              {title}
-            </option>
-          ))}
-        </select>
+        <small>
+          {dates.start || "Beginning"} – {dates.end}
+        </small>
       </header>
+      <nav aria-label="Financial statements" className="statement-picker">
+        {statements.map(([id, label, metric, code]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={selected === id}
+            onClick={() => choose(id)}
+          >
+            <strong>{label}</strong>
+            <small>{metric}</small>
+            <span>{invalid ? "—" : amount(report.current.values[code])}</span>
+            {report.prior && !invalid && (
+              <small>Prior {amount(report.prior.values[code])}</small>
+            )}
+          </button>
+        ))}
+      </nav>
+      <div className="statement-extras">
+        {[...options]
+          .filter(([id]) => !statements.some(([key]) => key === id))
+          .map(([id, title]) => (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={selected === id}
+              onClick={() => choose(id)}
+            >
+              {title}
+            </button>
+          ))}
+      </div>
       <p role="status">
         {storageError
           ? "Save failed. Your last edit was not applied."
@@ -478,11 +530,6 @@ export function StatementView({
             {disclosures.length} entered
           </span>
         ))}
-        {selected !== "notes" && (
-          <button type="button" onClick={() => choose("notes")}>
-            Review notes
-          </button>
-        )}
       </p>
       <MappingEditor base={base} onMapped={onMapped} />
       <details className="draft-inputs">
@@ -575,6 +622,7 @@ export function StatementView({
             </button>{" "}
             <span role="status">{copied}</span>
           </details>
+          <h3 className="statement-title">{options.get(selected)}</h3>
           <Schedule
             notes={data.current.notes}
             priorNotes={data.prior.notes}

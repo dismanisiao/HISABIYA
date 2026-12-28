@@ -374,3 +374,57 @@
   align-items: center;
 }
 .sme-notes label { display: block; margin-top: var(--space-3); }
+
+.statement-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.book .statement-picker button {
+  display: grid;
+  align-content: start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: var(--space-3);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-bg-elevated));
+  color: rgb(var(--color-text-primary));
+  font-variant-numeric: tabular-nums;
+}
+.book .statement-picker button:is(:hover, [aria-pressed="true"]) {
+  border-color: rgb(var(--color-primary));
+  background: rgb(var(--color-primary-light));
+}
+.book .statement-picker button[aria-pressed="true"] {
+  box-shadow: inset 0 3px rgb(var(--color-primary));
+}
+.statement-picker small {
+  margin-top: var(--space-2);
+  font-weight: 400;
+}
+.statement-picker span {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.statement-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.book .statement-extras button {
+  font-size: var(--text-sm);
+  padding: var(--space-2);
+}
+.book .statement-extras button[aria-pressed="true"],
+.book .statement-section th {
+  color: rgb(var(--color-primary-text));
+  background: rgb(var(--color-primary-light));
+  text-align: left;
+}
+.statement-title { margin-block: var(--space-4) var(--space-2); }
+@container accounting (max-width: 760px) {
+  .statement-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
