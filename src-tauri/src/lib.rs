@@ -10,6 +10,7 @@ mod purchases;
 mod reports;
 mod sales;
 mod stock_changes;
+mod workspace;
 use tauri::Manager;
 
 fn typed(
@@ -21,6 +22,12 @@ fn typed(
 pub fn run() {
     let role = access::Role::current();
     let dispatch = typed(tauri::generate_handler![
+        workspace::workspace_info,
+        workspace::business_name,
+        workspace::save_business_name,
+        workspace::create_workspace_file,
+        workspace::open_workspace_file,
+        workspace::save_workspace_as,
         ledger::ledger,
         periods::review_books,
         periods::add_year,
@@ -48,6 +55,7 @@ pub fn run() {
         ledger::post_entry
     ]);
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(move |request| {
             if !role.allows(request.message.command()) {
                 request
@@ -67,8 +75,10 @@ pub fn run() {
             }
             // Finish migrations before the UI can request business data.
             let directory = app.path().app_local_data_dir()?;
-            let pool = tauri::async_runtime::block_on(database::open(&directory))?;
-            app.manage(pool);
+            let workspace =
+                tauri::async_runtime::block_on(workspace::WorkspaceDb::open(&directory))
+                    .map_err(std::io::Error::other)?;
+            app.manage(workspace);
             Ok(())
         })
         .run(tauri::generate_context!())

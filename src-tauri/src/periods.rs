@@ -11,8 +11,8 @@ pub(crate) struct Review {
 }
 
 #[tauri::command]
-pub(crate) async fn review_books(pool: State<'_, SqlitePool>) -> Result<Review, String> {
-    review(pool.inner()).await.map_err(error)
+pub(crate) async fn review_books(state: State<'_, crate::workspace::WorkspaceDb>) -> Result<Review, String> {
+    review(&state.pool()?).await.map_err(error)
 }
 
 async fn review(pool: &SqlitePool) -> Result<Review, sqlx::Error> {
@@ -32,18 +32,18 @@ async fn review(pool: &SqlitePool) -> Result<Review, sqlx::Error> {
 
 #[tauri::command]
 pub(crate) async fn add_year(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     label: String,
     start: String,
     end: String,
 ) -> Result<(), String> {
-    sqlx::query("INSERT INTO fiscal_years(business_id,label,start_date,end_date) VALUES((SELECT id FROM current_business),?,?,?)").bind(label.trim()).bind(start).bind(end).execute(pool.inner()).await.map_err(|_|"Check the label and dates. Years cannot overlap.")?;
+    sqlx::query("INSERT INTO fiscal_years(business_id,label,start_date,end_date) VALUES((SELECT id FROM current_business),?,?,?)").bind(label.trim()).bind(start).bind(end).execute(&state.pool()?).await.map_err(|_|"Check the label and dates. Years cannot overlap.")?;
     Ok(())
 }
 
 #[tauri::command]
 pub(crate) async fn close_year(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, crate::workspace::WorkspaceDb>,
     year: i64,
     end: String,
     reopen: bool,
@@ -62,7 +62,7 @@ pub(crate) async fn close_year(
     .bind(end)
     .bind(from)
     .bind(reopen)
-    .execute(pool.inner())
+    .execute(&state.pool()?)
     .await
     .map_err(error)?;
     if result.rows_affected() != 1 {

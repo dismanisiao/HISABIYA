@@ -1,5 +1,6 @@
 //! Supplier bills post inventory, settlement and optional recoverable VAT atomically.
 use crate::ledger::{error, nonnegative_paisa, paisa};
+use crate::workspace::WorkspaceDb;
 use sqlx::{Row, SqlitePool};
 use tauri::State;
 
@@ -21,8 +22,11 @@ struct Item {
 }
 
 #[tauri::command]
-pub(crate) async fn post_purchase(pool: State<'_, SqlitePool>, bill: Bill) -> Result<i64, String> {
-    post(pool.inner(), bill).await
+pub(crate) async fn post_purchase(
+    state: State<'_, WorkspaceDb>,
+    bill: Bill,
+) -> Result<i64, String> {
+    post(&state.pool()?, bill).await
 }
 
 pub(crate) async fn post(pool: &SqlitePool, bill: Bill) -> Result<i64, String> {
@@ -186,8 +190,10 @@ pub(crate) struct Receipt {
 }
 
 #[tauri::command]
-pub(crate) async fn purchase_history(pool: State<'_, SqlitePool>) -> Result<Vec<Receipt>, String> {
-    history(pool.inner()).await.map_err(error)
+pub(crate) async fn purchase_history(
+    state: State<'_, WorkspaceDb>,
+) -> Result<Vec<Receipt>, String> {
+    history(&state.pool()?).await.map_err(error)
 }
 
 async fn history(pool: &SqlitePool) -> Result<Vec<Receipt>, sqlx::Error> {

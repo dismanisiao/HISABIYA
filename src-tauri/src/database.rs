@@ -29,10 +29,20 @@ const MIGRATIONS: &[&str] = &[
 const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
-    // Use the app's data directory so upgrades leave the user's records intact.
+    // Keep the legacy app-managed database location available during migration.
     std::fs::create_dir_all(directory)?;
+    open_file(&directory.join("hisabiya.sqlite3")).await
+}
+
+pub(crate) async fn open_file(path: &Path) -> Result<SqlitePool, sqlx::Error> {
+    if let Some(parent) = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent)?;
+    }
     let options = SqliteConnectOptions::new()
-        .filename(directory.join("hisabiya.sqlite3"))
+        .filename(path)
         .create_if_missing(true)
         .foreign_keys(true);
     let pool = SqlitePoolOptions::new()
@@ -93,6 +103,125 @@ pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     }
     tx.commit().await?;
     Ok(pool)
+}
+
+/// Return the business profile stored in this exact workspace database.
+pub(crate) async fn business_name(pool: &SqlitePool) -> Result<String, String> {
+    sqlx::query_scalar("SELECT name FROM current_business")
+        .fetch_optional(pool)
+        .await
+        .map_err(|error| format!("Could not read business name: {error}"))?
+        .ok_or_else(|| "This workspace does not have a business profile yet.".into())
+}
+
+/// Update only the current business row; the name travels with its database file.
+pub(crate) async fn save_business_name(pool: &SqlitePool, name: &str) -> Result<String, String> {
+    let name = name.trim();
+    if name.is_empty() || name.chars().count() > 120 {
+        return Err("Enter a business name between 1 and 120 characters.".into());
+    }
+    let result =
+        sqlx::query("UPDATE businesses SET name=?1 WHERE id=(SELECT id FROM current_business)")
+            .bind(name)
+            .execute(pool)
+            .await
+            .map_err(|error| format!("Could not save business name: {error}"))?;
+    if result.rows_affected() != 1 {
+        return Err("This workspace does not have a business profile to update.".into());
+    }
+    Ok(name.to_owned())
+}
+
+/// Create a new database file, then apply the normal forward-only migrations.
+pub(crate) async fn create_file(path: &Path) -> Result<SqlitePool, String> {
+    if let Some(parent) = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
+    }
+    std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)
+        .map_err(|error| format!("Could not create workspace file: {error}"))?;
+    match open_file(path).await {
+        Ok(pool) => Ok(pool),
+        Err(error) => {
+            let _ = std::fs::remove_file(path);
+            Err(error.to_string())
+        }
+    }
+}
+
+/// Validate a selected document before allowing the migration runner to touch it.
+pub(crate) async fn open_existing_file(path: &Path) -> Result<SqlitePool, String> {
+    if !path.is_file() {
+        return Err("The selected workspace file does not exist.".into());
+    }
+    let probe = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect_with(
+            SqliteConnectOptions::new()
+                .filename(path)
+                .create_if_missing(false)
+                .foreign_keys(true),
+        )
+        .await
+        .map_err(|error| format!("Could not read this workspace file: {error}"))?;
+    let version: i64 = sqlx::query_scalar("PRAGMA user_version")
+        .fetch_one(&probe)
+        .await
+        .map_err(|error| error.to_string())?;
+    let has_businesses: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='businesses')",
+    )
+    .fetch_one(&probe)
+    .await
+    .map_err(|error| error.to_string())?;
+    probe.close().await;
+    if !has_businesses || version == 0 {
+        return Err("This file is not a HISABIYA workspace.".into());
+    }
+    if version > SCHEMA_VERSION {
+        return Err("This workspace was created by a newer version of HISABIYA.".into());
+    }
+    open_file(path).await.map_err(|error| error.to_string())
+}
+
+/// Make a consistent SQLite snapshot and atomically publish it without replacement.
+pub(crate) async fn save_copy(pool: &SqlitePool, destination: &Path) -> Result<(), String> {
+    if destination.exists() {
+        return Err("A file already exists at the selected location.".into());
+    }
+    if let Some(parent) = destination
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
+    }
+    let file_name = destination
+        .file_name()
+        .ok_or_else(|| "Choose a file name for this workspace.".to_owned())?
+        .to_string_lossy();
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|error| error.to_string())?
+        .as_nanos();
+    let temporary =
+        destination.with_file_name(format!(".{file_name}.{}.{}.tmp", std::process::id(), nonce));
+    if let Err(error) = sqlx::query("VACUUM INTO ?1")
+        .bind(temporary.to_string_lossy().into_owned())
+        .execute(pool)
+        .await
+    {
+        let _ = std::fs::remove_file(&temporary);
+        return Err(error.to_string());
+    }
+    let result = std::fs::hard_link(&temporary, destination)
+        .map_err(|error| format!("Could not create workspace file: {error}"));
+    let _ = std::fs::remove_file(&temporary);
+    result
 }
 
 #[cfg(test)]
@@ -319,6 +448,141 @@ mod tests {
             pool.close().await;
             assert!(matches!(open(&path).await, Err(sqlx::Error::Protocol(_))));
             std::fs::remove_dir_all(path).unwrap();
+        });
+    }
+
+    #[test]
+    fn new_workspace_is_a_single_portable_file_and_reopens_with_its_data() {
+        tauri::async_runtime::block_on(async {
+            let path = std::env::temp_dir()
+                .join(format!("hisabiya-portable-{}.hisabiya", std::process::id()));
+            let _ = std::fs::remove_file(&path);
+            let pool = open_file(&path).await.unwrap();
+            sqlx::query("INSERT INTO businesses(name) VALUES ('Portable shop')")
+                .execute(&pool)
+                .await
+                .unwrap();
+            pool.close().await;
+            assert!(path.is_file());
+            let reopened = open_existing_file(&path).await.unwrap();
+            let name: String =
+                sqlx::query_scalar("SELECT name FROM businesses WHERE name='Portable shop'")
+                    .fetch_one(&reopened)
+                    .await
+                    .unwrap();
+            assert_eq!(name, "Portable shop");
+            reopened.close().await;
+            std::fs::remove_file(path).unwrap();
+        });
+    }
+
+    #[test]
+    fn opening_unrelated_sqlite_does_not_mutate_it_and_create_never_overwrites() {
+        tauri::async_runtime::block_on(async {
+            let path = std::env::temp_dir().join(format!(
+                "hisabiya-unrelated-{}.hisabiya",
+                std::process::id()
+            ));
+            let _ = std::fs::remove_file(&path);
+            let unrelated = SqlitePoolOptions::new()
+                .connect_with(
+                    SqliteConnectOptions::new()
+                        .filename(&path)
+                        .create_if_missing(true),
+                )
+                .await
+                .unwrap();
+            sqlx::query("CREATE TABLE notes(value TEXT)")
+                .execute(&unrelated)
+                .await
+                .unwrap();
+            unrelated.close().await;
+            assert!(open_existing_file(&path).await.is_err());
+            assert!(create_file(&path).await.is_err());
+            let check = SqlitePoolOptions::new()
+                .connect_with(
+                    SqliteConnectOptions::new()
+                        .filename(&path)
+                        .create_if_missing(false),
+                )
+                .await
+                .unwrap();
+            let notes: i64 =
+                sqlx::query_scalar("SELECT count(*) FROM sqlite_master WHERE name='notes'")
+                    .fetch_one(&check)
+                    .await
+                    .unwrap();
+            let businesses: i64 =
+                sqlx::query_scalar("SELECT count(*) FROM sqlite_master WHERE name='businesses'")
+                    .fetch_one(&check)
+                    .await
+                    .unwrap();
+            assert_eq!((notes, businesses), (1, 0));
+            check.close().await;
+            std::fs::remove_file(path).unwrap();
+        });
+    }
+
+    #[test]
+    fn save_as_creates_an_independent_copy_without_overwriting() {
+        tauri::async_runtime::block_on(async {
+            let root = std::env::temp_dir();
+            let source_path = root.join(format!("hisabiya-copy-source-{}.db", std::process::id()));
+            let copy_path = root.join(format!(
+                "hisabiya-copy-dest-{}.hisabiya",
+                std::process::id()
+            ));
+            let _ = std::fs::remove_file(&source_path);
+            let _ = std::fs::remove_file(&copy_path);
+            let source = open_file(&source_path).await.unwrap();
+            sqlx::query("INSERT INTO businesses(name) VALUES ('Before copy')")
+                .execute(&source)
+                .await
+                .unwrap();
+            save_copy(&source, &copy_path).await.unwrap();
+            sqlx::query("INSERT INTO businesses(name) VALUES ('After copy')")
+                .execute(&source)
+                .await
+                .unwrap();
+            let copied = open_existing_file(&copy_path).await.unwrap();
+            let names: Vec<String> = sqlx::query_scalar("SELECT name FROM businesses WHERE name IN ('Before copy','After copy') ORDER BY name").fetch_all(&copied).await.unwrap();
+            assert_eq!(names, vec!["Before copy"]);
+            assert!(save_copy(&source, &copy_path).await.is_err());
+            source.close().await;
+            copied.close().await;
+            std::fs::remove_file(source_path).unwrap();
+            std::fs::remove_file(copy_path).unwrap();
+        });
+    }
+
+    #[test]
+    fn business_names_belong_to_individual_workspace_files() {
+        tauri::async_runtime::block_on(async {
+            let root = std::env::temp_dir();
+            let first_path = root.join(format!(
+                "hisabiya-name-first-{}.hisabiya",
+                std::process::id()
+            ));
+            let second_path = root.join(format!(
+                "hisabiya-name-second-{}.hisabiya",
+                std::process::id()
+            ));
+            let _ = std::fs::remove_file(&first_path);
+            let _ = std::fs::remove_file(&second_path);
+            let first = create_file(&first_path).await.unwrap();
+            let second = create_file(&second_path).await.unwrap();
+            save_business_name(&first, "First Shop").await.unwrap();
+            save_business_name(&second, "Second Shop").await.unwrap();
+            first.close().await;
+            second.close().await;
+            let first = open_existing_file(&first_path).await.unwrap();
+            let second = open_existing_file(&second_path).await.unwrap();
+            assert_eq!(business_name(&first).await.unwrap(), "First Shop");
+            assert_eq!(business_name(&second).await.unwrap(), "Second Shop");
+            first.close().await;
+            second.close().await;
+            std::fs::remove_file(first_path).unwrap();
+            std::fs::remove_file(second_path).unwrap();
         });
     }
 }

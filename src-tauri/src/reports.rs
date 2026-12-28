@@ -1,4 +1,5 @@
 //! All four accounting views use the same ledger snapshot and integer paisa.
+use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 pub(crate) mod sme;
 
@@ -38,11 +39,11 @@ struct AccountRow {
 
 #[tauri::command]
 pub(crate) async fn trial_balance(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, WorkspaceDb>,
     start: String,
     end: String,
 ) -> Result<TrialBalance, String> {
-    calculate(pool.inner(), &start, &end).await.map_err(|e| {
+    calculate(&state.pool()?, &start, &end).await.map_err(|e| {
         log::error!("Trial balance: {e}");
         "Could not load account balances. Check the date range.".into()
     })

@@ -1,5 +1,6 @@
 //! Cash/bank settlements affect only receivables or payables, never profit or stock.
 use crate::ledger::{error, paisa};
+use crate::workspace::WorkspaceDb;
 use sqlx::{Row, SqlitePool};
 use tauri::State;
 
@@ -49,8 +50,8 @@ pub(crate) struct Register {
 }
 
 #[tauri::command]
-pub(crate) async fn payment_register(pool: State<'_, SqlitePool>) -> Result<Register, String> {
-    register(pool.inner()).await.map_err(error)
+pub(crate) async fn payment_register(state: State<'_, WorkspaceDb>) -> Result<Register, String> {
+    register(&state.pool()?).await.map_err(error)
 }
 
 async fn register(pool: &SqlitePool) -> Result<Register, sqlx::Error> {
@@ -111,10 +112,10 @@ async fn register(pool: &SqlitePool) -> Result<Register, sqlx::Error> {
 
 #[tauri::command]
 pub(crate) async fn post_payment(
-    pool: State<'_, SqlitePool>,
+    state: State<'_, WorkspaceDb>,
     payment: Payment,
 ) -> Result<i64, String> {
-    post(pool.inner(), payment).await
+    post(&state.pool()?, payment).await
 }
 
 pub(crate) async fn post(pool: &SqlitePool, p: Payment) -> Result<i64, String> {

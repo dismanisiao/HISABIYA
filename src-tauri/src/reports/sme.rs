@@ -42,12 +42,12 @@ struct AccountMapping {
 
 #[tauri::command]
 pub(crate) async fn map_sme_account(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
     business_key: String,
     code: String,
     line: String,
 ) -> Result<(), String> {
-    assign(&pool, &business_key, &code, &line)
+    assign(&state.pool()?, &business_key, &code, &line)
         .await
         .map_err(|e| {
             log::error!("SME mapping: {e}");
@@ -89,13 +89,13 @@ async fn assign(
 
 #[tauri::command]
 pub(crate) async fn sme_statements(
-    pool: tauri::State<'_, SqlitePool>,
+    state: tauri::State<'_, crate::workspace::WorkspaceDb>,
     start: String,
     end: String,
     prior_start: String,
     prior_end: String,
 ) -> Result<Statements, String> {
-    load(&pool, &start, &end, &prior_start, &prior_end)
+    load(&state.pool()?, &start, &end, &prior_start, &prior_end)
         .await
         .map_err(|e| {
             log::error!("SME statements: {e}");

@@ -41,6 +41,9 @@ impl Role {
 
     pub(crate) fn allows(self, command: &str) -> bool {
         match command {
+            "workspace_info" | "business_name" => self != Self::Denied,
+            "open_workspace_file" | "create_workspace_file" | "save_workspace_as"
+            | "save_business_name" => self == Self::Owner,
             "ledger" | "review_books" | "payment_register" | "sales_summary" | "sales_history"
             | "purchase_history" | "list_contacts" | "products" | "stock_value"
             | "stock_options" | "trial_balance" | "sme_statements" => self != Self::Denied,
@@ -67,4 +70,25 @@ fn enforce_policy() {
     assert!(!Role::parse(policy, 99).allows("ledger"));
     assert!(!Role::parse("bad", 10).allows("ledger"));
     assert!(!Role::Owner.allows("unknown"));
+}
+
+#[test]
+fn workspace_permissions() {
+    for command in ["workspace_info", "business_name"] {
+        assert!(Role::Viewer.allows(command));
+        assert!(Role::Bookkeeper.allows(command));
+        assert!(Role::Owner.allows(command));
+        assert!(!Role::Denied.allows(command));
+    }
+    for command in [
+        "open_workspace_file",
+        "create_workspace_file",
+        "save_workspace_as",
+        "save_business_name",
+    ] {
+        assert!(Role::Owner.allows(command));
+        assert!(!Role::Bookkeeper.allows(command));
+        assert!(!Role::Viewer.allows(command));
+        assert!(!Role::Denied.allows(command));
+    }
 }
