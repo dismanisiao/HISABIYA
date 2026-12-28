@@ -10,6 +10,7 @@ mod sales;
 mod stock_changes;
 mod workspace;
 use tauri::Manager;
+use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -52,10 +53,23 @@ pub fn run() {
             }
             // Finish migrations before the UI can request business data.
             let directory = app.path().app_local_data_dir()?;
-            let workspace =
-                tauri::async_runtime::block_on(workspace::WorkspaceDb::open(&directory))
-                    .map_err(std::io::Error::other)?;
-            app.manage(workspace);
+            match tauri::async_runtime::block_on(workspace::WorkspaceDb::open(&directory)) {
+                Ok(workspace) => {
+                    app.manage(workspace);
+                }
+                Err(error) => {
+                    eprintln!("Could not open HISABIYA workspace: {error}");
+                    if let Some(window) = app.get_webview_window("main") {
+                        let _ = window.hide();
+                    }
+                    let handle = app.handle().clone();
+                    app.dialog()
+                        .message(format!("{error}\n\nClose HISABIYA and retry after correcting the problem. If the file was moved, restore it to its original location."))
+                        .title("Cannot open accounting file")
+                        .kind(MessageDialogKind::Error)
+                        .show(move |_| handle.exit(1));
+                }
+            }
             Ok(())
         })
         .run(tauri::generate_context!())

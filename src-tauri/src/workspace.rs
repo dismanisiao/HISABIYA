@@ -29,24 +29,29 @@ impl WorkspaceDb {
         std::fs::create_dir_all(config_dir).map_err(|error| error.to_string())?;
         let legacy = config_dir.join("hisabiya.sqlite3");
         let remembered = config_dir.join("active-workspace.txt");
-        if let Ok(value) = std::fs::read_to_string(&remembered) {
-            let path = PathBuf::from(value.trim());
-            if path.is_file()
-                && path
-                    .extension()
-                    .is_some_and(|extension| extension == "hisabiya")
-            {
-                if let Ok(pool) = database::open_existing_file(&path).await {
-                    return Ok(Self {
-                        active: Mutex::new(Active { pool, path }),
-                        config_dir: config_dir.to_owned(),
-                    });
+        match std::fs::read_to_string(&remembered) {
+            Ok(value) => {
+                let path = PathBuf::from(value.trim());
+                if path.extension().is_none_or(|ext| ext != "hisabiya") {
+                    return Err(format!(
+                        "Invalid workspace reference in {}",
+                        remembered.display()
+                    ));
                 }
+                let pool = database::open_existing_file(&path)
+                    .await
+                    .map_err(|error| format!("{}\n{error}", path.display()))?;
+                return Ok(Self {
+                    active: Mutex::new(Active { pool, path }),
+                    config_dir: config_dir.to_owned(),
+                });
             }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("{}\n{error}", remembered.display())),
         }
         let pool = database::open(config_dir)
             .await
-            .map_err(|error| error.to_string())?;
+            .map_err(|error| format!("{}\n{error}", legacy.display()))?;
         Ok(Self {
             active: Mutex::new(Active { pool, path: legacy }),
             config_dir: config_dir.to_owned(),
@@ -181,6 +186,26 @@ mod tests {
             PathBuf::from("/tmp/Books.hisabiya")
         );
         assert!(with_extension("/tmp/Books.sqlite").is_err());
+    }
+
+    #[test]
+    fn newer_workspace_never_silently_opens_other_books() {
+        tauri::async_runtime::block_on(async {
+            let root = std::env::temp_dir().join(format!("future-books-{}", std::process::id()));
+            std::fs::create_dir(&root).unwrap();
+            let path = root.join("Future.hisabiya");
+            let pool = database::create_file(&path).await.unwrap();
+            sqlx::query("PRAGMA user_version=99")
+                .execute(&pool)
+                .await
+                .unwrap();
+            pool.close().await;
+            std::fs::write(root.join("active-workspace.txt"), path.to_str().unwrap()).unwrap();
+            let error = WorkspaceDb::open(&root).await.err().unwrap();
+            assert!(error.contains("schema 99") && error.contains("Future.hisabiya"));
+            assert!(!root.join("hisabiya.sqlite3").exists());
+            std::fs::remove_dir_all(root).unwrap();
+        });
     }
 
     #[test]

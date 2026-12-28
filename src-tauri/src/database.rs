@@ -23,8 +23,16 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/014_organization.sql"),
     include_str!("../migrations/015_stock_changes.sql"),
     include_str!("../migrations/016_restore_starter_mappings.sql"),
+    include_str!("../migrations/017_controls.sql"),
+    include_str!("../migrations/018_audit.sql"),
 ];
 const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
+
+fn incompatible(version: i64) -> String {
+    format!(
+        "This database uses schema {version}. This build supports versions up to {SCHEMA_VERSION}. Open it with a compatible HISABIYA build. Do not change the version manually."
+    )
+}
 
 pub(crate) async fn open(directory: &Path) -> Result<SqlitePool, sqlx::Error> {
     // Keep the legacy app-managed database location available during migration.
@@ -48,23 +56,37 @@ pub(crate) async fn open_file(path: &Path) -> Result<SqlitePool, sqlx::Error> {
         .connect_with(options)
         .await?;
 
-    // Acquire a write lock before reading the version, including on concurrent launches.
+    // VACUUM INTO needs a separate connection outside the transaction.
+    // The reserved lock keeps other writers out until the upgrade finishes.
     let mut connection = pool.acquire().await?;
     let mut tx = connection.begin_with("BEGIN IMMEDIATE").await?;
     let version: i64 = sqlx::query_scalar("PRAGMA user_version")
         .fetch_one(&mut *tx)
         .await?;
     if !(0..=SCHEMA_VERSION).contains(&version) {
-        return Err(sqlx::Error::Protocol(format!(
-            "Unsupported HISABIYA schema version {version}"
-        )));
+        return Err(sqlx::Error::Protocol(incompatible(version)));
+    }
+    if (1..SCHEMA_VERSION).contains(&version) {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|e| sqlx::Error::Protocol(e.to_string()))?
+            .as_nanos();
+        let mut name = path.as_os_str().to_owned();
+        name.push(format!(".v{version}-{stamp}.bak"));
+        let backup = Path::new(&name);
+        save_copy(&pool, backup).await.map_err(|error| {
+            sqlx::Error::Protocol(format!(
+                "Upgrade stopped because the backup at {} failed: {error}",
+                backup.display()
+            ))
+        })?;
     }
 
     // Schema 12 was used by another branch for journal_splits. That layout
     // does not have the journal_headers created by our schema-12 migration,
     // but user_version alone makes the regular runner believe it is present.
     // Detect that known legacy shape and apply this branch's journal-lines
-    // conversion before continuing with migrations 13–16.
+    // conversion before continuing with migrations 13–18.
     if version == 12 {
         let has_headers: bool = sqlx::query_scalar(
             "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='journal_headers')",
@@ -182,7 +204,7 @@ pub(crate) async fn open_existing_file(path: &Path) -> Result<SqlitePool, String
         return Err("This file is not a HISABIYA workspace.".into());
     }
     if version > SCHEMA_VERSION {
-        return Err("This workspace was created by a newer version of HISABIYA.".into());
+        return Err(incompatible(version));
     }
     open_file(path).await.map_err(|error| error.to_string())
 }
@@ -350,6 +372,28 @@ mod tests {
                 db.close().await.unwrap();
 
                 let pool = open(&path).await.unwrap();
+                let backup = std::fs::read_dir(&path)
+                    .unwrap()
+                    .map(|entry| entry.unwrap().path())
+                    .find(|file| file.extension().is_some_and(|ext| ext == "bak"))
+                    .expect("missing pre-upgrade backup");
+                let mut original = sqlx::SqliteConnection::connect_with(
+                    &SqliteConnectOptions::new().filename(backup).read_only(true),
+                )
+                .await
+                .unwrap();
+                let saved_version: i64 = sqlx::query_scalar("PRAGMA user_version")
+                    .fetch_one(&mut original)
+                    .await
+                    .unwrap();
+                assert_eq!(saved_version, version as i64);
+                let saved_amount: i64 =
+                    sqlx::query_scalar("SELECT paisa FROM journal_entries WHERE memo='Capital'")
+                        .fetch_one(&mut original)
+                        .await
+                        .unwrap();
+                assert_eq!(saved_amount, 12345);
+                original.close().await.unwrap();
                 let lines: Vec<(String,i64)> = sqlx::query_as(
                     "SELECT code,movement FROM journal_lines JOIN accounts ON accounts.id=account_id ORDER BY code"
                 ).fetch_all(&pool).await.unwrap();
