@@ -1,4 +1,3 @@
-import Periods from "./ledger/Periods";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
 import { useSalesSummary } from "./sales/useSalesSummary";
@@ -450,7 +449,6 @@ function App() {
               {!isTauri() && <p>Open and create workspace files are available in the desktop app.</p>}
               {workspaceError && <div className="workspace-file-error" role="alert">{workspaceError}<button type="button" aria-label="Dismiss message" onClick={() => setWorkspaceError("")}>×</button></div>}
             </section>
-            <Periods />
           </div>
         )}
       </div>
