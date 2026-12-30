@@ -99,7 +99,7 @@ const sections: NavSection[] = [
       {
         title: "Nepal reporting",
         links: [
-          { target: "NFRS", icon: "nfrs", label: "NFRS statements", status: "In progress" },
+          { target: "NFRS", icon: "nfrs", label: "NFRS statements" },
         ],
       },
     ],

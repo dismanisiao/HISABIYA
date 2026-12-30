@@ -38,6 +38,7 @@ pub fn run() {
             stock_changes::post_stock_change,
             stock_changes::add_product_unit,
             reports::trial_balance,
+            reports::nfrs::nfrs_snapshot,
             ledger::create_account,
             expenses::record_expense,
             ledger::post_entry

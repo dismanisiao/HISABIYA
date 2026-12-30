@@ -1,4 +1,5 @@
 //! All four accounting views use the same ledger snapshot and integer paisa.
+pub(crate) mod nfrs;
 use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 
