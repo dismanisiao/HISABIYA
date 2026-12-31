@@ -1,3 +1,4 @@
+import { Notes } from "./Notes";
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { localDate } from "../ledger/format";
@@ -24,6 +25,7 @@ const tabs = [
   "Changes in equity",
   "Financial position",
   "Review inputs",
+  "Notes",
 ];
 const today = localDate();
 const year = Number(today.slice(0, 4));
@@ -108,6 +110,7 @@ function Viewer({
     end: year - 1 + "-12-31",
   });
   const [compare, setCompare] = useState(false);
+  const [target, setTarget] = useState<number>();
   const [tab, setTab] = useState(0);
   const [nature, setNature] = useState(false);
   const [thousands, setThousands] = useState(false);
@@ -193,7 +196,10 @@ function Viewer({
           <button
             key={label}
             aria-pressed={tab === i}
-            onClick={() => setTab(i)}
+            onClick={() => {
+              setTarget(undefined);
+              setTab(i);
+            }}
           >
             {label}
           </button>
@@ -227,6 +233,7 @@ function Viewer({
                     "Statement of Changes in Equity",
                     "Statement of Financial Position",
                     "Reporting inputs",
+                    "Notes to Financial Statements",
                   ][tab]
                 }
               </h2>
@@ -257,7 +264,14 @@ function Viewer({
             {!reports[0].available && (
               <p>No journal history through this date.</p>
             )}
-            {tab === 3 ? (
+            {tab === 4 ? (
+              <Notes
+                business={s.business}
+                reports={reports}
+                thousands={thousands}
+                target={target}
+              />
+            ) : tab === 3 ? (
               <div className="review">
                 <p>
                   Preview only. Leaving NFRS or refreshing clears these choices.
@@ -424,6 +438,10 @@ function Viewer({
               )
             ) : (
               <Statement
+                openNote={(number) => {
+                  setTarget(number);
+                  setTab(4);
+                }}
                 reports={reports}
                 position={tab === 2}
                 nature={showNature}

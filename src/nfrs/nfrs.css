@@ -227,3 +227,28 @@
     border-bottom-color: black;
   }
 }
+.nfrs button.note-link {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: rgb(var(--color-primary-text));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nfrs .notes h3 {
+  margin: 24px 0 8px;
+  scroll-margin-top: 24px;
+}
+.nfrs .notes h3:focus {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 4px;
+}
+.nfrs .notes p {
+  max-width: 78ch;
+  line-height: 1.6;
+}
+@media print {
+  .nfrs button.note-link { text-decoration: none; }
+  .nfrs .notes h3:focus { outline: none; }
+  .nfrs .notes section { break-inside: avoid; }
+}

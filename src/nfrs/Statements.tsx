@@ -1,3 +1,4 @@
+import { noteNumbers } from "./notes";
 import {
   operating,
   costs,
@@ -89,12 +90,14 @@ function lines(position: boolean, nature: boolean, detail: boolean): Line[] {
   return result;
 }
 export function Statement({
+  openNote,
   reports,
   position,
   nature,
   thousands,
   detail,
 }: {
+  openNote: (number: number) => void;
   reports: Report[];
   position: boolean;
   nature: boolean;
@@ -146,12 +149,10 @@ export function Statement({
               !sources.some((a) => a.length)
             )
               return null;
-            const notes = new Set(
-              sources
-                .flat()
-                .map((a) => (a.a[4] === a.line ? a.a[5] : null))
-                .filter(Boolean),
-            );
+            const notes = noteNumbers([
+              ...sources[0].map((a) => a.line),
+              ...(keys?.includes("P13") ? ["P13"] : []),
+            ]);
             return (
               <tr key={i} className={total ? "total" : ""}>
                 <td>
@@ -187,7 +188,18 @@ export function Statement({
                     title
                   )}
                 </td>
-                <td>{[...notes].join(", ")}</td>
+                <td>
+                  {notes.map((number) => (
+                    <button
+                      className="note-link"
+                      key={number}
+                      aria-label={`Open note ${number} for ${title}`}
+                      onClick={() => openNote(number)}
+                    >
+                      {number}
+                    </button>
+                  ))}
+                </td>
                 {reports.map((r, j) => (
                   <td key={j}>
                     {!r.available
