@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Page } from "./Sidebar";
+import type { Page } from "./pages";
 
 type Command = { title: string; detail: string; category: string; page: string };
 

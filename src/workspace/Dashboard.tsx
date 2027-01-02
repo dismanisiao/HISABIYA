@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { money } from "../ledger/format";
-import type { Page } from "./Sidebar";
+import type { Page } from "./pages";
 import "./dashboard.css";
 
 type TrendPoint = { period: string; label: string; revenue: string; expenses: string };
@@ -28,7 +28,6 @@ type DashboardPrefs = {
   trend: boolean;
   breakdown: boolean;
   recent: boolean;
-  railOpen: boolean;
 };
 
 const metricLabels: Record<MetricKey, string> = {
@@ -45,7 +44,6 @@ const defaultPrefs: DashboardPrefs = {
   trend: true,
   breakdown: true,
   recent: true,
-  railOpen: true,
 };
 const presets: Record<Exclude<Preset, "custom">, MetricKey[]> = {
   owner: ["revenue", "profit", "receivables", "inventory_value"],
@@ -173,11 +171,10 @@ function CustomizeDialog({ prefs, setPrefs, close }: { prefs: DashboardPrefs; se
   );
 }
 
-export function Dashboard({ businessName, workspacePath, onOpenCommands, onAction, onNavigate }: {
+export function Dashboard({ businessName, workspacePath, onOpenCommands, onNavigate }: {
   businessName: string;
   workspacePath: string;
   onOpenCommands: () => void;
-  onAction: (title: string) => void;
   onNavigate: (page: Page) => void;
 }) {
   const [data, setData] = useState<DashboardData | null>(null);
@@ -185,7 +182,6 @@ export function Dashboard({ businessName, workspacePath, onOpenCommands, onActio
   const [error, setError] = useState("");
   const [customize, setCustomize] = useState(false);
   const [prefs, setPrefs] = useState(() => readPrefs(workspacePath));
-  const [mobileRail, setMobileRail] = useState(false);
   const currentMonth = new Date().toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
   useEffect(() => {
@@ -206,21 +202,14 @@ export function Dashboard({ businessName, workspacePath, onOpenCommands, onActio
   }, []);
   useEffect(() => { void Promise.resolve().then(refresh); }, [refresh]);
 
-  const attentionCount = useMemo(() => {
-    if (!data) return 0;
-    return (BigInt(data.receivables) > 0n ? 1 : 0) + (BigInt(data.payables) > 0n ? 1 : 0) + data.low_stock.length;
-  }, [data]);
-
-  const railClass = prefs.railOpen ? "dashboard-shell rail-open" : "dashboard-shell rail-closed";
   return (
-    <div className={railClass}>
+    <div className="dashboard-shell">
       <section className="dashboard-main" role="region" aria-label="Dashboard overview">
         <header className="dashboard-header">
           <div><span className="dashboard-kicker">{businessName || "YOUR BUSINESS"}</span><h1>Overview</h1><p>Your books at a glance, based on posted activity.</p></div>
           <div className="dashboard-header-actions">
             <button className="dashboard-command-button" onClick={onOpenCommands}><span>⌕</span><span>Search actions</span><kbd>Ctrl/⌘ K</kbd></button>
             <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
-            <button className="dashboard-icon-button dashboard-rail-toggle" aria-label={prefs.railOpen ? "Collapse side panel" : "Show side panel"} aria-expanded={prefs.railOpen} onClick={() => { if (window.innerWidth <= 1200) setMobileRail(value => !value); else setPrefs({ ...prefs, railOpen: !prefs.railOpen }); }}>{prefs.railOpen ? "›" : "‹"}</button>
           </div>
         </header>
 
@@ -236,15 +225,6 @@ export function Dashboard({ businessName, workspacePath, onOpenCommands, onActio
         {error && <div className="dashboard-error" role="alert"><span>{error}</span><button onClick={() => void refresh()}>Retry</button></div>}
         <footer className="dashboard-footer"><span>Amounts in NPR · Accounting totals use posted journal entries.</span><button onClick={() => void refresh()} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button></footer>
       </section>
-
-      <aside className={`dashboard-rail${mobileRail ? " mobile-open" : ""}`} aria-label="Dashboard tools">
-        <header className="rail-header"><div><span className="dashboard-kicker">WORKSPACE</span><h2>At a glance</h2></div><button className="dashboard-icon-button rail-close" onClick={() => setMobileRail(false)} aria-label="Close side panel">×</button></header>
-        <section className="rail-section"><div className="rail-section-title"><h3>Quick actions</h3></div><div className="rail-actions"><button onClick={() => onAction("Create sales invoice")}><span>＋</span>New sales invoice</button><button onClick={() => onAction("Record purchase from supplier")}><span>＋</span>Record purchase</button><button onClick={() => onAction("Receive customer payment")}><span>↙</span>Receive payment</button><button onClick={() => onAction("Pay supplier")}><span>↗</span>Pay supplier</button><button onClick={() => onAction("Add new product")}><span>＋</span>Add product</button></div></section>
-        <section className="rail-section rail-attention"><div className="rail-section-title"><h3>Needs attention</h3>{attentionCount > 0 && <span className="attention-count">{attentionCount}</span>}</div>{loading ? <div className="dashboard-skeleton rail-skeleton" /> : data && attentionCount > 0 ? <ul>{BigInt(data.receivables) > 0n && <li><button onClick={() => onNavigate("Sales")}><span className="attention-mark" /><span><strong>Customer balances</strong><small>{amount(data.receivables)} open</small></span><b>›</b></button></li>}{BigInt(data.payables) > 0n && <li><button onClick={() => onNavigate("Purchases")}><span className="attention-mark amber" /><span><strong>Supplier balances</strong><small>{amount(data.payables)} open</small></span><b>›</b></button></li>}{data.low_stock.map(item => <li key={item.id}><button onClick={() => onNavigate("Inventory")}><span className="attention-mark red" /><span><strong>{item.name}</strong><small>{item.quantity} left · reorder at {item.reorder_level}</small></span><b>›</b></button></li>)}</ul> : <div className="rail-all-clear"><span>✓</span><strong>All caught up</strong><p>No open balances or low-stock alerts.</p></div>}</section>
-        {data && <section className="rail-summary"><span>OPEN RECEIVABLES</span><strong>{amount(data.receivables)}</strong><span>OPEN PAYABLES</span><strong>{amount(data.payables)}</strong></section>}
-        <div className="rail-file"><span className="rail-file-dot" /><span>Live workspace data</span></div>
-      </aside>
-      <button className="mobile-rail-fab" onClick={() => setMobileRail(true)} aria-label="Open quick actions and attention panel">Tools{attentionCount > 0 && <b>{attentionCount}</b>}</button>
       {customize && <CustomizeDialog prefs={prefs} setPrefs={setPrefs} close={() => setCustomize(false)} />}
     </div>
   );

@@ -2,7 +2,7 @@ import Nfrs from "./nfrs/Nfrs";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
 import Sales from "./sales/Sales";
-import { Sidebar, type Page } from "./workspace/Sidebar";
+import type { Page } from "./workspace/pages";
 import Purchases from "./purchases/Purchases";
 import Contacts from "./contacts/Contacts";
 import Inventory from "./inventory/Inventory";
@@ -177,26 +177,7 @@ function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Dialog focus management: return focus to sidebar active button when closed.
-  useEffect(() => {
-    const dialog = discard.current;
-    if (!dialog) return;
-
-    function onClose() {
-      const active = document.activeElement;
-      if (dialog?.contains(active)) {
-        const sidebarButton = document.querySelector<HTMLButtonElement>(
-          ".workspace-sidebar button[aria-current='page']"
-        );
-        sidebarButton?.focus();
-      }
-    }
-
-    dialog.addEventListener("close", onClose);
-    return () => dialog.removeEventListener("close", onClose);
-  }, []);
-
-  // Protect data-entry forms when switching modules from either navigation area.
+  // Protect data-entry forms when switching modules.
   function navigate(next: Page) {
     if (page === next) return;
     const editor = main.current?.querySelector("form[data-editor]");
@@ -243,10 +224,6 @@ function App() {
         businessName={businessName}
         workspacePath={workspacePath}
         onOpenCommands={() => { setPrompt(""); setCommandOpen(true); }}
-        onAction={title => {
-          const command = commands.find(item => item.title === title);
-          if (command) executeCommand(command);
-        }}
         onNavigate={navigate}
       />
     );
@@ -315,7 +292,6 @@ function App() {
         Skip to main content
       </a>
       <div className="app-shell">
-        <Sidebar page={page} navigate={navigate} />
         <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}-${workspacePath}`} aria-label={page}>
           {renderPage()}
         </main>

@@ -6,7 +6,6 @@
 @import './contacts/contacts.css';
 @import './inventory/inventory.css';
 @import './trade/trade.css';
-@import './workspace/sidebar.css';
 
 :root {
   /* ── Brand ────────────────────────────────────────────────────────── */

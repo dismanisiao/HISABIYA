@@ -79,7 +79,6 @@
 @media print {
   body:has(.invoice)
     :is(
-      .workspace-sidebar,
       .sales > nav,
       .sales > header,
       .sales > .tools,
