@@ -246,3 +246,9 @@
   .dashboard-header-actions { flex-wrap: wrap; margin-top: 14px; }
   .report-list { left: 0; }
 }
+@media (max-width: 440px) {
+  .dashboard-header-actions { display: grid; grid-template-columns: 1fr 1fr 38px; }
+  .report-menu summary { justify-content: center; }
+}
+.report-menu .settings-trigger { width: 38px; justify-content: center; padding: 0; }
+.settings-list { left: auto; right: 0; width: min(220px, 100%); }

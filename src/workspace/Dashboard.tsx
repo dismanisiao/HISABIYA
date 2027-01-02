@@ -263,7 +263,26 @@ export function Dashboard({ businessName, workspacePath, onNavigate }: {
           <div className="dashboard-header-actions">
             <button className="dashboard-secondary-button" onClick={() => onNavigate("Contacts")}>Customer</button>
             <ReportMenu navigate={onNavigate} />
-            <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
+            <HeaderMenu>
+              <summary className="dashboard-secondary-button settings-trigger" aria-label="Settings" title="Settings">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <circle cx="4" cy="10" r="1.7" />
+                  <circle cx="10" cy="10" r="1.7" />
+                  <circle cx="16" cy="10" r="1.7" />
+                </svg>
+              </summary>
+              <nav className="report-list settings-list" aria-label="Settings">
+                <button onClick={event => {
+                  const menu = event.currentTarget.closest("details");
+                  if (menu) {
+                    menu.open = false;
+                    menu.querySelector("summary")?.focus();
+                  }
+                  setCustomize(true);
+                }}>Customize dashboard</button>
+                <button onClick={() => onNavigate("Settings")}>Workspace settings</button>
+              </nav>
+            </HeaderMenu>
           </div>
         </header>
 
