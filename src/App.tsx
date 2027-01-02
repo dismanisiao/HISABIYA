@@ -1,3 +1,4 @@
+import Nfrs from "./nfrs/Nfrs";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
 import { useSalesSummary } from "./sales/useSalesSummary";
@@ -403,6 +404,7 @@ function App() {
 
   function renderPage() {
     if (page === "Home") return renderHome();
+    if (page === "NFRS") return <Nfrs />;
     if (page === "Payments") return <Payments initial={paymentTarget} />;
     if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
     if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;
@@ -418,14 +420,7 @@ function App() {
           ← Back to workspace
         </button>
         <h1>{page}</h1>
-        <p className="page-description">{page === "NFRS" ? "Financial reporting for Nepalese businesses." : "Manage your local workspace preferences."}</p>
-
-        {page === "NFRS" && (
-          <section className="page-empty">
-            <strong>NFRS reporting is not available in this build yet</strong>
-            <p>The reporting work is in progress; the existing accounting screens remain available under Reports.</p>
-          </section>
-        )}
+        <p className="page-description">Manage your local workspace preferences.</p>
 
         {page === "Settings" && (
           <div className="settings-form">

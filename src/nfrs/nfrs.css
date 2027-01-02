@@ -1,0 +1,254 @@
+.nfrs {
+  overflow: auto;
+  flex: 1;
+  padding: 20px 24px;
+  color: rgb(var(--color-text-primary));
+  font-size: 14px;
+}
+.nfrs :is(header, .tools, nav, fieldset) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nfrs h1 {
+  font-size: 22px;
+  margin: 0 auto 0 0;
+}
+.nfrs :is(button, select, input:not([type="checkbox"])) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid rgb(var(--color-border-hover));
+  background: rgb(var(--color-bg));
+  padding: 7px;
+  border-radius: 5px;
+}
+.nfrs :is(button, summary, select) {
+  cursor: pointer;
+}
+.nfrs button:hover,
+.nfrs tr:hover {
+  background: rgb(var(--color-bg-tertiary));
+}
+.nfrs fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.nfrs legend {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.nfrs .tools {
+  margin: 18px 0;
+  align-items: flex-end;
+}
+.nfrs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+.nfrs nav {
+  gap: 4px;
+}
+.nfrs nav select {
+  margin-left: auto;
+}
+.nfrs nav button {
+  border-radius: 6px 6px 0 0;
+  padding: 9px 13px;
+}
+.nfrs button[aria-pressed="true"] {
+  background: rgb(var(--color-primary));
+  color: white;
+}
+.nfrs article {
+  background: rgb(var(--color-bg));
+  border: 1px solid rgb(var(--color-border));
+  padding: 18px;
+  overflow: auto;
+}
+.nfrs .caption {
+  text-align: center;
+  font-size: 13px;
+  margin: 5px auto 20px;
+}
+.nfrs h2 {
+  font-size: 19px;
+  margin: 5px 0;
+}
+.nfrs .warning {
+  background: rgb(var(--color-warning-light));
+  border-left: 3px solid rgb(var(--color-warning));
+  padding: 10px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+.nfrs table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.nfrs :is(th, td) {
+  text-align: right;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+.nfrs td:not(:first-child) {
+  white-space: nowrap;
+}
+.nfrs :is(th, td):first-child {
+  text-align: left;
+  min-width: 220px;
+}
+.nfrs .statement :is(th, td):nth-child(2) {
+  text-align: center;
+}
+.nfrs :is(thead, .group) {
+  background: rgb(var(--color-bg-tertiary));
+}
+.nfrs .total {
+  font-weight: 700;
+  background: rgb(var(--color-primary-light));
+  color: rgb(var(--color-primary-text));
+}
+.nfrs .total td {
+  border-bottom: 3px double rgb(var(--color-border-hover));
+}
+.nfrs summary {
+  color: rgb(var(--color-primary-text));
+}
+.nfrs details div {
+  padding: 5px 0 0 14px;
+  font-size: 12px;
+}
+.nfrs .review label {
+  display: flex;
+}
+.nfrs .review table {
+  margin-top: 16px;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body:has(.nfrs),
+  body:has(.nfrs) :is(#root, .app-shell, .app-main, .nfrs, .nfrs article) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    background: white;
+    color: black;
+    border: 0;
+  }
+  .app-shell:has(.nfrs) > :not(.app-main),
+  .app-main:has(.nfrs) > :not(.nfrs),
+  .nfrs :is(header, nav, .tools, details div) {
+    display: none;
+  }
+  .nfrs,
+  .nfrs table,
+  .nfrs * {
+    font-family: Georgia, serif;
+    color: black !important;
+    background: white !important;
+  }
+  .nfrs table {
+    font-size: 8.5pt;
+  }
+  .nfrs :is(td, th) {
+    padding: 1px 4px;
+    line-height: 1.05;
+    border-right: 1px solid #ddd;
+  }
+  .nfrs summary {
+    display: block;
+  }
+  .nfrs tr {
+    break-inside: avoid;
+  }
+  .nfrs .group {
+    break-after: avoid;
+  }
+  .nfrs .total {
+    break-before: avoid;
+  }
+}
+@media print {
+  .nfrs .caption,
+  .nfrs .warning {
+    margin: 0 0 5px;
+    padding: 2px;
+    font-size: 9pt;
+    line-height: 1.1;
+  }
+  .nfrs h2 {
+    margin: 3px;
+    font-size: 13pt;
+    line-height: 1.15;
+  }
+  body:has(.nfrs) .skip-link {
+    display: none;
+  }
+  .nfrs .statement tr:not(.total) td:first-child:after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px dotted #bbb;
+    margin: 0 4px;
+  }
+  .nfrs .statement tr:not(.total) td:first-child {
+    display: flex;
+    align-items: baseline;
+  }
+  .nfrs .statement :is(td, th):first-child {
+    min-width: 0;
+  }
+  .nfrs :is(h3, .caption) {
+    break-after: avoid;
+  }
+  .nfrs thead {
+    display: table-header-group;
+  }
+}
+@media print {
+  html:has(.nfrs) {
+    color-scheme: light;
+    background: white !important;
+  }
+  .nfrs :is(td, th, .warning) {
+    border-color: #aaa;
+  }
+  .nfrs .total td {
+    border-bottom-color: black;
+  }
+}
+.nfrs button.note-link {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: rgb(var(--color-primary-text));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nfrs .notes h3 {
+  margin: 24px 0 8px;
+  scroll-margin-top: 24px;
+}
+.nfrs .notes h3:focus {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 4px;
+}
+.nfrs .notes p {
+  max-width: 78ch;
+  line-height: 1.6;
+}
+@media print {
+  .nfrs button.note-link { text-decoration: none; }
+  .nfrs .notes h3:focus { outline: none; }
+  .nfrs .notes section { break-inside: avoid; }
+}

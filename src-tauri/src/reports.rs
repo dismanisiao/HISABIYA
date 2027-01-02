@@ -1,4 +1,5 @@
 //! All four accounting views use the same ledger snapshot and integer paisa.
+pub(crate) mod nfrs;
 use crate::workspace::WorkspaceDb;
 use sqlx::SqlitePool;
 
@@ -67,6 +68,8 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
     let accounts: Vec<(i64,String,String,String)> = sqlx::query_as(
         "SELECT id,code,name,kind FROM accounts WHERE business_id=(SELECT id FROM current_business) ORDER BY code"
     ).fetch_all(&mut *tx).await?;
+    // Fetch through the end date without a lower bound. Earlier unpaid bills
+    // still contribute to closing liabilities even in a single-month report.
     let movements: Vec<(i64, i64, String, String, i64)> = sqlx::query_as(
         "SELECT l.account_id,j.id,j.posted_on,j.memo,l.movement FROM journal_lines l
          JOIN journal_headers j ON j.id=l.entry_id
@@ -115,6 +118,8 @@ async fn calculate(pool: &SqlitePool, start: &str, end: &str) -> Result<TrialBal
         } else {
             -1
         };
+        // Financial position uses the cumulative balance. Period income uses
+        // activity alone so prior earnings do not enter this period again.
         let normal = closing * direction;
         let activity = (debit - credit) * direction;
         let group = groups
