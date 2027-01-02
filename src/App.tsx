@@ -41,6 +41,7 @@ function App() {
   const main = useRef<HTMLElement>(null);
   const discard = useRef<HTMLDialogElement>(null);
   const [destination, setDestination] = useState<Page>("Home");
+  const [reportTab, setReportTab] = useState(0);
   const [page, setPage] = useState<Page>("Home");
   const [paymentTarget, setPaymentTarget] = useState<Target>({direction:"receipt"});
   const [salesView, setSalesView] = useState<"new" | "credit" | "all">("all");
@@ -198,6 +199,7 @@ function App() {
     setNewBill(false);
     setPaymentTarget({direction:"receipt"});
     setSalesView("all");
+    setReportTab(0);
     setPage(next);
     setCommandOpen(false);
   }
@@ -224,14 +226,17 @@ function App() {
       <Dashboard
         businessName={businessName}
         workspacePath={workspacePath}
-        onNavigate={navigate}
+        onNavigate={(next, tab = 0) => {
+          navigate(next);
+          setReportTab(tab);
+        }}
       />
     );
   }
 
   function renderPage() {
     if (page === "Home") return renderHome();
-    if (page === "NFRS") return <Nfrs />;
+    if (page === "NFRS") return <Nfrs initialTab={reportTab} />;
     if (page === "Payments") return <Payments initial={paymentTarget} />;
     if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
     if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;

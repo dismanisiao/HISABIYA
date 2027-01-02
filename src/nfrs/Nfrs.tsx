@@ -1,3 +1,4 @@
+import { tabs } from "./tabs";
 import { Notes } from "./Notes";
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
@@ -20,13 +21,6 @@ import "./nfrs.css";
 
 const groupsLong = { ...groups.fixed, ...groups.long },
   groupsShort = { ...groups.current, ...groups.due };
-const tabs = [
-  "Profit or loss",
-  "Changes in equity",
-  "Financial position",
-  "Review inputs",
-  "Notes",
-];
 const today = localDate();
 const year = Number(today.slice(0, 4));
 function dates(p: Period, set: (p: Period) => void, label: string) {
@@ -61,7 +55,7 @@ function breakdown(fields: string[]) {
   });
   return { change, purchases, wages };
 }
-export default function Nfrs() {
+export default function Nfrs({ initialTab = 0 }: { initialTab?: number }) {
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [error, setError] = useState("");
   const [version, refresh] = useState(0);
@@ -86,7 +80,7 @@ export default function Nfrs() {
   return (
     <section className="nfrs">
       {snapshot ? (
-        <Viewer snapshot={snapshot} reload={reload} />
+        <Viewer initialTab={initialTab} snapshot={snapshot} reload={reload} />
       ) : error ? (
         <p role="alert">
           {error} <button onClick={reload}>Retry</button>
@@ -98,9 +92,11 @@ export default function Nfrs() {
   );
 }
 function Viewer({
+  initialTab,
   snapshot: s,
   reload,
 }: {
+  initialTab: number;
   snapshot: Snapshot;
   reload: () => void;
 }) {
@@ -111,7 +107,7 @@ function Viewer({
   });
   const [compare, setCompare] = useState(false);
   const [target, setTarget] = useState<number>();
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState(initialTab);
   const [nature, setNature] = useState(false);
   const [thousands, setThousands] = useState(false);
   const [review, setReview] = useState<Review>({

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { tabs } from "../nfrs/tabs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { money } from "../ledger/format";
@@ -171,10 +173,62 @@ function CustomizeDialog({ prefs, setPrefs, close }: { prefs: DashboardPrefs; se
   );
 }
 
+type Navigate = (page: Page, tab?: number) => void;
+
+function HeaderMenu({ children }: { children: ReactNode }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function dismiss(event: Event) {
+      const root = menu.current;
+      if (root?.open && event.target instanceof Node && !root.contains(event.target)) root.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+
+  return (
+    <details ref={menu} className="report-menu" onKeyDown={event => {
+      if (event.key === "Escape") {
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      {children}
+    </details>
+  );
+}
+
+function ReportMenu({ navigate }: { navigate: Navigate }) {
+  return (
+    <HeaderMenu>
+      <summary className="dashboard-secondary-button">
+        Report
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </summary>
+      <nav className="report-list" aria-label="Reports">
+        <div className="dashboard-kicker">Financial reports</div>
+        <button onClick={() => navigate("Reports")}>Trial balance</button>
+        <button onClick={() => navigate("Income Statement")}>Income statement</button>
+        <button onClick={() => navigate("Balance Sheet")}>Balance sheet</button>
+        <div className="dashboard-kicker">NFRS statements</div>
+        {tabs.map((label, index) => (
+          <button key={label} onClick={() => navigate("NFRS", index)}>{label}</button>
+        ))}
+      </nav>
+    </HeaderMenu>
+  );
+}
+
 export function Dashboard({ businessName, workspacePath, onNavigate }: {
   businessName: string;
   workspacePath: string;
-  onNavigate: (page: Page) => void;
+  onNavigate: Navigate;
 }) {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -208,6 +262,7 @@ export function Dashboard({ businessName, workspacePath, onNavigate }: {
           <div><span className="dashboard-kicker">{businessName || "YOUR BUSINESS"}</span><h1>Overview</h1><p>Your books at a glance, based on posted activity.</p></div>
           <div className="dashboard-header-actions">
             <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
+            <ReportMenu navigate={onNavigate} />
           </div>
         </header>
 
