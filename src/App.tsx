@@ -1,12 +1,13 @@
 import Nfrs from "./nfrs/Nfrs";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
-import { useSalesSummary } from "./sales/useSalesSummary";
 import Sales from "./sales/Sales";
 import { Sidebar, type Page } from "./workspace/Sidebar";
 import Purchases from "./purchases/Purchases";
 import Contacts from "./contacts/Contacts";
-import Inventory, { StockValue } from "./inventory/Inventory";
+import Inventory from "./inventory/Inventory";
+import { Dashboard } from "./workspace/Dashboard";
+import { CommandPalette } from "./workspace/CommandPalette";
 import Accounting from "./ledger/Accounting";
 import { isBookPage } from "./ledger/statements";
 import Ledger from "./ledger/Ledger";
@@ -40,24 +41,23 @@ function App() {
   const discard = useRef<HTMLDialogElement>(null);
   const [destination, setDestination] = useState<Page>("Home");
   const [page, setPage] = useState<Page>("Home");
-  const salesSummary = useSalesSummary(page === "Home");
   const [paymentTarget, setPaymentTarget] = useState<Target>({direction:"receipt"});
   const [salesView, setSalesView] = useState<"new" | "credit" | "all">("all");
   const [newBill, setNewBill] = useState(false);
   const [addingProduct, setAddingProduct] = useState(false);
   const [prompt, setPrompt] = useState("");
-  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
-  const [promptResult, setPromptResult] = useState("");
+  const [commandOpen, setCommandOpen] = useState(false);
   const [businessName, setBusinessName] = useState("");
   const [businessNameMessage, setBusinessNameMessage] = useState("");
   const [workspaceName, setWorkspaceName] = useState(() => isTauri() ? "Loading workspace…" : "Desktop app required");
+  const [workspacePath, setWorkspacePath] = useState("");
   const [workspaceError, setWorkspaceError] = useState("");
   const [workspaceGeneration, setWorkspaceGeneration] = useState(0);
 
   useEffect(() => {
     if (!isTauri()) return;
-    invoke<{ name: string }>("workspace_info")
-      .then(info => setWorkspaceName(info.name))
+    invoke<{ name: string; path: string }>("workspace_info")
+      .then(info => { setWorkspaceName(info.name); setWorkspacePath(info.path); })
       .catch(error => setWorkspaceError(String(error)));
     invoke<string>("business_name")
       .then(name => setBusinessName(name))
@@ -91,13 +91,15 @@ function App() {
       if (action === "open") {
         selected = await open({ multiple: false, filters: [{ name: "HISABIYA workspace", extensions: ["hisabiya"] }] });
         if (!selected) return;
-        const info = await invoke<{ name: string }>("open_workspace_file", { path: selected });
+        const info = await invoke<{ name: string; path: string }>("open_workspace_file", { path: selected });
         setWorkspaceName(info.name);
+        setWorkspacePath(info.path);
       } else {
         selected = await save({ defaultPath: action === "new" ? "My Business.hisabiya" : workspaceName, filters: [{ name: "HISABIYA workspace", extensions: ["hisabiya"] }] });
         if (!selected) return;
-        const info = await invoke<{ name: string }>(action === "new" ? "create_workspace_file" : "save_workspace_as", { path: selected });
+        const info = await invoke<{ name: string; path: string }>(action === "new" ? "create_workspace_file" : "save_workspace_as", { path: selected });
         setWorkspaceName(info.name);
+        setWorkspacePath(info.path);
       }
       setBusinessName("");
       setWorkspaceGeneration(value => value + 1);
@@ -143,7 +145,7 @@ function App() {
 
   const matches = useMemo(() => {
     const query = prompt.trim().toLowerCase();
-    if (!query) return [];
+    if (!query) return commands.slice(0, 8);
     const words = query.split(/\s+/).filter(Boolean);
     return commands
       .map((item) => {
@@ -164,23 +166,16 @@ function App() {
       const isMac = navigator.platform.includes("Mac");
       const ctrlOrCmd = isMac ? event.metaKey : event.ctrlKey;
 
-      if (ctrlOrCmd && event.key === "k") {
+      if (ctrlOrCmd && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSuggestionsOpen(true);
+        setPrompt("");
+        setCommandOpen(true);
       }
-
-      if (event.key === "Escape") {
-        if (discard.current?.open) {
-          discard.current.close();
-        }
-        if (suggestionsOpen) {
-          setSuggestionsOpen(false);
-        }
-      }
+      if (event.key === "Escape") setCommandOpen(false);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [suggestionsOpen]);
+  }, []);
 
   // Dialog focus management: return focus to sidebar active button when closed.
   useEffect(() => {
@@ -222,8 +217,7 @@ function App() {
     setPaymentTarget({direction:"receipt"});
     setSalesView("all");
     setPage(next);
-    setSuggestionsOpen(false);
-    setPromptResult("");
+    setCommandOpen(false);
   }
 
   // Jump directly to the selected outstanding invoice or bill.
@@ -240,165 +234,21 @@ function App() {
     setNewBill(command.page === "Purchases");
 
     setPrompt("");
-    setSuggestionsOpen(false);
-  }
-
-  function submitPrompt() {
-    if (!prompt.trim()) return;
-    const exact = commands.find(
-      (item) => item.title.toLowerCase() === prompt.trim().toLowerCase()
-    );
-    if (exact) {
-      executeCommand(exact);
-      return;
-    }
-    setSuggestionsOpen(false);
-    setPromptResult("Choose a suggested action to open a workspace area.");
+    setCommandOpen(false);
   }
 
   function renderHome() {
-    // Time-aware greeting based on the user's local time
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-
     return (
-      <div className="workspace-home">
-        <header className="workspace-top">
-          <div>
-            <div className="eyebrow">YOUR WORKSPACE</div>
-            <h1>{greeting}, welcome to Hisabiya.</h1>
-            <p>Your business, organized in one place.</p>
-          </div>
-        </header>
-
-        <section className="composer-section">
-          <div className="composer-label">Find an action</div>
-          <div className="chat-composer">
-            <textarea
-              value={prompt}
-              onChange={(event) => {
-                setPrompt(event.target.value);
-                setSuggestionsOpen(true);
-                setPromptResult("");
-              }}
-              onFocus={() => setSuggestionsOpen(true)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape") setSuggestionsOpen(false);
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  if (suggestionsOpen && matches.length > 0) {
-                    executeCommand(matches[0]);
-                  } else {
-                    submitPrompt();
-                  }
-                }
-              }}
-              placeholder="Search actions, e.g. create sales invoice..."
-              rows={2}
-            />
-
-            <div className="composer-footer">
-              <span>Search for a task and choose a suggested action</span>
-              <button className="send-btn" onClick={submitPrompt} aria-label="Submit command">
-                ↑
-              </button>
-            </div>
-
-            {suggestionsOpen && matches.length > 0 && (
-              <div className="suggestions">
-                <div className="suggestions-label">SUGGESTED ACTIONS</div>
-                {matches.map((item) => (
-                  <button key={item.title} onClick={() => executeCommand(item)}>
-                    <span>
-                      <strong>{item.title}</strong>
-                      <small>{item.detail}</small>
-                    </span>
-                    <span className="suggestion-tag">{item.category}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          {promptResult && <div className="demo-notice">{promptResult}</div>}
-          <div className="prompt-chips" aria-label="Quick actions">
-            {[
-              { label: "New sale", title: "Create sales invoice" },
-              { label: "Inventory", title: "Check inventory stock" },
-              { label: "Income statement", title: "Show income statement" },
-            ].map(({ label, title }) => (
-              <button
-                className="prompt-chip"
-                key={title}
-                onClick={() => {
-                  const command = commands.find((item) => item.title === title);
-                  if (command) executeCommand(command);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Business Overview */}
-        <section className="hisabiya-overview">
-          <div className="hisabiya-overview-header">
-            <div>
-              <h2>Business overview</h2>
-              <p>Your business at a glance</p>
-            </div>
-
-            <span className="hisabiya-period">
-              This month
-            </span>
-          </div>
-
-          <div className="hisabiya-overview-grid">
-            {[
-              {
-                title: "Sales",
-                icon: "↗",
-                description: "This month · excluding VAT",
-                amount: salesSummary?.[0] ?? "—",
-              },
-              {
-                title: "Expenses",
-                icon: "↘",
-                description: "Business spending",
-              },
-              {
-                title: "Inventory value",
-                icon: "▣",
-                description: "Current stock value",
-              },
-              {
-                title: "Receivables",
-                icon: "◎",
-                description: "All outstanding credit sales",
-                amount: salesSummary?.[1] ?? "—",
-              },
-            ].map((item) => (
-              <div className="hisabiya-overview-card" key={item.title}>
-                <div className="hisabiya-card-top">
-                  <span>{item.title}</span>
-                  <span className="hisabiya-card-icon">
-                    {item.icon}
-                  </span>
-                </div>
-
-                <div className="hisabiya-card-middle">
-                  {item.title === "Inventory value" ? <StockValue /> : (
-                    <>
-                      <strong className="stock-total">{item.amount ?? "—"}</strong>
-                      <p>{item.description}{item.amount ? "" : " · No records yet"}</p>
-                    </>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
+      <Dashboard
+        businessName={businessName}
+        workspacePath={workspacePath}
+        onOpenCommands={() => { setPrompt(""); setCommandOpen(true); }}
+        onAction={title => {
+          const command = commands.find(item => item.title === title);
+          if (command) executeCommand(command);
+        }}
+        onNavigate={navigate}
+      />
     );
   }
 
@@ -466,7 +316,7 @@ function App() {
       </a>
       <div className="app-shell">
         <Sidebar page={page} navigate={navigate} />
-        <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}`} aria-label={page}>
+        <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}-${workspacePath}`} aria-label={page}>
           {renderPage()}
         </main>
         <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
@@ -481,6 +331,14 @@ function App() {
           </div>
         </dialog>
       </div>
+      <CommandPalette
+        open={commandOpen}
+        query={prompt}
+        matches={matches}
+        onQuery={setPrompt}
+        onClose={() => setCommandOpen(false)}
+        onSelect={command => executeCommand(command)}
+      />
     </>
   );
 }
