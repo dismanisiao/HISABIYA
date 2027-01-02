@@ -1,0 +1,15 @@
+export type Page =
+  | "Home"
+  | "Transactions"
+  | "Payments"
+  | "Sales"
+  | "Purchases"
+  | "Accounts"
+  | "Inventory"
+  | "Contacts"
+  | "Balance Sheet"
+  | "Income Statement"
+  | "Reports"
+  | "NFRS"
+  | "Settings"
+  | "About";

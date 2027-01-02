@@ -75,9 +75,9 @@ function ContactRow({
 }
 
 const groups = ["All", "Customers", "Suppliers"] as const;
-export default function Contacts() {
+export default function Contacts({ customersOnly = false }: { customersOnly?: boolean }) {
   const [contacts, setContacts] = useState<Contact[]>();
-  const [group, setGroup] = useState<(typeof groups)[number]>("All");
+  const [group, setGroup] = useState<(typeof groups)[number]>(customersOnly ? "Customers" : "All");
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Contact | "new" | null>(null);
   const [busy, setBusy] = useState(false);

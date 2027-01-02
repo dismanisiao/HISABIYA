@@ -408,33 +408,6 @@
   top: var(--space-4);
 }
 
-/* ── Compact mode tooltip for sidebar icons ────────────────────────── */
-.workspace-sidebar.compact button:hover::after,
-.workspace-sidebar.compact .sidebar-brand button:hover::after {
-  position: absolute;
-  left: calc(var(--sidebar-compact-width) + var(--space-2));
-  top: 50%;
-  transform: translateY(-50%);
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-medium);
-  background-color: rgb(var(--color-bg-elevated));
-  border: 1px solid rgb(var(--color-border));
-  border-radius: var(--radius-sm);
-  color: rgb(var(--color-text-primary));
-  white-space: nowrap;
-  box-shadow: var(--shadow-lg);
-  z-index: 20;
-}
-
-.workspace-sidebar.compact button[aria-label]:hover::after {
-  content: attr(aria-label);
-}
-
-.workspace-sidebar.compact .sidebar-brand button:hover::after {
-  content: "Hisabiya";
-}
-
 /* ── Responsive ───────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .workspace-home {
@@ -856,3 +829,20 @@
   border: 1px solid #d88; border-radius: 8px; color: #8b1e1e; background: #fff5f5; font-size: var(--text-sm);
 }
 .workspace-file-error button { border: 0; color: inherit; background: transparent; font-size: 20px; cursor: pointer; }
+
+.page-back {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 10px 16px 4px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 50%;
+  background: rgb(var(--color-bg-elevated));
+  color: rgb(var(--color-text-primary));
+  cursor: pointer;
+}
+.page-back:hover { color: rgb(var(--color-primary)); border-color: currentColor; }
+@media print { .page-back { display: none; } }
