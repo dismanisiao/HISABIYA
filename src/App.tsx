@@ -42,6 +42,7 @@ function App() {
   const discard = useRef<HTMLDialogElement>(null);
   const [destination, setDestination] = useState<Page>("Home");
   const [reportTab, setReportTab] = useState(0);
+  const [customersOnly, setCustomersOnly] = useState(false);
   const [page, setPage] = useState<Page>("Home");
   const [paymentTarget, setPaymentTarget] = useState<Target>({direction:"receipt"});
   const [salesView, setSalesView] = useState<"new" | "credit" | "all">("all");
@@ -200,6 +201,7 @@ function App() {
     setPaymentTarget({direction:"receipt"});
     setSalesView("all");
     setReportTab(0);
+    setCustomersOnly(false);
     setPage(next);
     setCommandOpen(false);
   }
@@ -229,6 +231,7 @@ function App() {
         onNavigate={(next, tab = 0) => {
           navigate(next);
           setReportTab(tab);
+          setCustomersOnly(next === "Contacts");
         }}
       />
     );
@@ -240,7 +243,7 @@ function App() {
     if (page === "Payments") return <Payments initial={paymentTarget} />;
     if (page === "Sales") return <Sales receive={id => settle({direction:"receipt",id})} initial={salesView} navigate={navigate} />;
     if (page === "Purchases") return <Purchases pay={id => settle({direction:"payment",id})} navigate={navigate} newBill={newBill} />;
-    if (page === "Contacts") return <Contacts />;
+    if (page === "Contacts") return <Contacts customersOnly={customersOnly} />;
     if (page === "Inventory") return <Inventory add={addingProduct} />;
     if (isBookPage(page)) return <Accounting page={page} />;
     if (page === "Transactions") return <Ledger />;

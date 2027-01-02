@@ -261,8 +261,9 @@ export function Dashboard({ businessName, workspacePath, onNavigate }: {
         <header className="dashboard-header">
           <div><span className="dashboard-kicker">{businessName || "YOUR BUSINESS"}</span><h1>Overview</h1><p>Your books at a glance, based on posted activity.</p></div>
           <div className="dashboard-header-actions">
-            <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
+            <button className="dashboard-secondary-button" onClick={() => onNavigate("Contacts")}>Customer</button>
             <ReportMenu navigate={onNavigate} />
+            <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
           </div>
         </header>
 
