@@ -829,3 +829,20 @@
   border: 1px solid #d88; border-radius: 8px; color: #8b1e1e; background: #fff5f5; font-size: var(--text-sm);
 }
 .workspace-file-error button { border: 0; color: inherit; background: transparent; font-size: 20px; cursor: pointer; }
+
+.page-back {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 10px 16px 4px;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 50%;
+  background: rgb(var(--color-bg-elevated));
+  color: rgb(var(--color-text-primary));
+  cursor: pointer;
+}
+.page-back:hover { color: rgb(var(--color-primary)); border-color: currentColor; }
+@media print { .page-back { display: none; } }

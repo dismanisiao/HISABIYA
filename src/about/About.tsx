@@ -1,9 +1,6 @@
-export default function About({ back }: { back: () => void }) {
+export default function About() {
   return (
     <div className="content-page">
-      <button className="back-btn" onClick={back}>
-        ← Back
-      </button>
       <h1>About HISABIYA</h1>
       <p className="page-description">
         Local-first accounting and inventory management for small businesses

@@ -40,7 +40,8 @@ const commands = [
 function App() {
   const main = useRef<HTMLElement>(null);
   const discard = useRef<HTMLDialogElement>(null);
-  const [destination, setDestination] = useState<Page>("Home");
+  const history = useRef<{ page: Page; reportTab: number; customersOnly: boolean }[]>([]);
+  const [destination, setDestination] = useState<{ page: Page; back: boolean }>({ page: "Home", back: false });
   const [reportTab, setReportTab] = useState(0);
   const [customersOnly, setCustomersOnly] = useState(false);
   const [page, setPage] = useState<Page>("Home");
@@ -181,27 +182,30 @@ function App() {
   }, []);
 
   // Protect data-entry forms when switching modules.
-  function navigate(next: Page) {
+  function navigate(next: Page, back = false) {
     if (page === next) return;
     const editor = main.current?.querySelector("form[data-editor]");
     if (editor) {
       // A disabled submit button can also mean an incomplete journal.
       const busy = editor.getAttribute("aria-busy");
       if (busy === "true" || (busy === null && editor.querySelector("button[type=submit]:disabled, button:not([type]):disabled"))) return;
-      setDestination(next);
+      setDestination({ page: next, back });
       discard.current?.showModal();
       return;
     }
-    switchPage(next);
+    switchPage(next, back);
   }
 
-  function switchPage(next: Page) {
+  function switchPage(next: Page, back = false) {
+    const previous = back ? history.current.pop() : undefined;
+    if (next === "Home") history.current = [];
+    else if (!back) history.current.push({ page, reportTab, customersOnly });
     setAddingProduct(false);
     setNewBill(false);
     setPaymentTarget({direction:"receipt"});
     setSalesView("all");
-    setReportTab(0);
-    setCustomersOnly(false);
+    setReportTab(previous?.reportTab ?? 0);
+    setCustomersOnly(previous?.customersOnly ?? false);
     setPage(next);
     setCommandOpen(false);
   }
@@ -247,13 +251,10 @@ function App() {
     if (page === "Inventory") return <Inventory add={addingProduct} />;
     if (isBookPage(page)) return <Accounting page={page} />;
     if (page === "Transactions") return <Ledger />;
-    if (page === "About") return <About back={() => navigate("Home")} />;
+    if (page === "About") return <About />;
 
     return (
       <div className="content-page">
-        <button className="back-btn" onClick={() => navigate("Home")}>
-          ← Back to workspace
-        </button>
         <h1>{page}</h1>
         <p className="page-description">Manage your local workspace preferences.</p>
 
@@ -301,6 +302,15 @@ function App() {
       </a>
       <div className="app-shell">
         <main id="main" ref={main} className="app-main" key={`${isBookPage(page) ? "book" : page}-${workspaceGeneration}-${workspacePath}`} aria-label={page}>
+          {page !== "Home" && (
+            <button className="page-back" aria-label="Go back" title="Go back"
+              onClick={() => navigate(history.current.at(-1)?.page ?? "Home", true)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 12H4m7-7-7 7 7 7" />
+              </svg>
+            </button>
+          )}
           {renderPage()}
         </main>
         <dialog ref={discard} className="discard-dialog" aria-labelledby="discard-title">
@@ -310,7 +320,7 @@ function App() {
             <button autoFocus onClick={() => discard.current?.close()}>Keep editing</button>
             <button onClick={() => {
               discard.current?.close();
-              switchPage(destination);
+              switchPage(destination.page, destination.back);
             }}>Discard and leave</button>
           </div>
         </dialog>
