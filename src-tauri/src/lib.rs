@@ -1,4 +1,5 @@
 mod contacts;
+mod dashboard;
 mod database;
 mod expenses;
 mod inventory;
@@ -16,6 +17,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
+            dashboard::dashboard_data,
             workspace::workspace_info,
             workspace::business_name,
             workspace::save_business_name,
