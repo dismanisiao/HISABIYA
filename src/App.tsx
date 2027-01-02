@@ -1,3 +1,4 @@
+import { ActionBar } from "./workspace/ActionBar";
 import Nfrs from "./nfrs/Nfrs";
 import Payments from "./payments/Payments";
 import type { Target } from "./payments/model";
@@ -223,7 +224,6 @@ function App() {
       <Dashboard
         businessName={businessName}
         workspacePath={workspacePath}
-        onOpenCommands={() => { setPrompt(""); setCommandOpen(true); }}
         onNavigate={navigate}
       />
     );
@@ -307,6 +307,7 @@ function App() {
           </div>
         </dialog>
       </div>
+      <ActionBar onHome={page === "Home" ? undefined : () => navigate("Home")} onSearch={value => { setPrompt(value); setCommandOpen(true); }} />
       <CommandPalette
         open={commandOpen}
         query={prompt}

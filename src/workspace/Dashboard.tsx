@@ -171,10 +171,9 @@ function CustomizeDialog({ prefs, setPrefs, close }: { prefs: DashboardPrefs; se
   );
 }
 
-export function Dashboard({ businessName, workspacePath, onOpenCommands, onNavigate }: {
+export function Dashboard({ businessName, workspacePath, onNavigate }: {
   businessName: string;
   workspacePath: string;
-  onOpenCommands: () => void;
   onNavigate: (page: Page) => void;
 }) {
   const [data, setData] = useState<DashboardData | null>(null);
@@ -208,7 +207,6 @@ export function Dashboard({ businessName, workspacePath, onOpenCommands, onNavig
         <header className="dashboard-header">
           <div><span className="dashboard-kicker">{businessName || "YOUR BUSINESS"}</span><h1>Overview</h1><p>Your books at a glance, based on posted activity.</p></div>
           <div className="dashboard-header-actions">
-            <button className="dashboard-command-button" onClick={onOpenCommands}><span>⌕</span><span>Search actions</span><kbd>Ctrl/⌘ K</kbd></button>
             <button className="dashboard-secondary-button" onClick={() => setCustomize(true)}>Customize</button>
           </div>
         </header>
